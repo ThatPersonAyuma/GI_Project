@@ -1,0 +1,59 @@
+{
+  "exportTimestamp": "2026-11-24T01-03-24",
+  "bodyType": "male",
+  "standardAnimations": {
+    "exported": [
+      "spellcast",
+      "thrust",
+      "walk",
+      "slash",
+      "shoot",
+      "hurt",
+      "climb",
+      "idle",
+      "jump",
+      "sit",
+      "emote",
+      "run",
+      "watering",
+      "combat",
+      "1h_slash",
+      "1h_backslash",
+      "1h_halfslash"
+    ],
+    "failed": []
+  },
+  "customAnimations": {
+    "exported": [
+      "slash_128",
+      "backslash_128",
+      "halfslash_128"
+    ],
+    "failed": []
+  },
+  "frameSize": 64,
+  "frameCounts": {},
+  "performance": {
+    "exportKind": "splitAnimations",
+    "totalMs": 899.9,
+    "phasesMs": {
+      "render_composite_extractAnimationFromCanvas": 2.6,
+      "pngEncode": 851.6,
+      "zipFile": 5.4,
+      "drawAndSlice": 35.8,
+      "staticFiles": 1.8
+    },
+    "counters": {
+      "pngEncodeCount": 20,
+      "totalPngBytes": 534783,
+      "drawAndSliceCount": 3,
+      "zipFileEntryCount": 20,
+      "renderExtractAnimationFromCanvasCalls": 17,
+      "renderSingleItemCalls": 0,
+      "renderSingleItemAnimationCalls": 0,
+      "extractFramesFromAnimationBatchCount": 0,
+      "renderSliceCanvasForCustomAnimCalls": 0
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+  }
+}

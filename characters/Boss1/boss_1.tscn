@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://dovpf8s0qks16"]
+
+[ext_resource type="Script" uid="uid://ccniuqis0wtos" path="res://characters/Boss1/boss_1.gd" id="1_87py5"]
+[ext_resource type="Texture2D" uid="uid://bvugrmkfuwctb" path="res://assets/boss/stage1/boss1_128.png" id="2_arqqe"]
+[ext_resource type="Script" uid="uid://1so7aeg6fw3o" path="res://characters/Boss1/States/finite_state_machine.gd" id="3_ftvk1"]
+[ext_resource type="Script" uid="uid://drachbyk554q3" path="res://characters/Boss1/States/enter.gd" id="3_jx07e"]
+[ext_resource type="Script" uid="uid://c3t0vqkvuow5e" path="res://characters/Boss1/States/wandering.gd" id="4_arqqe"]
+[ext_resource type="Script" uid="uid://c7w2wucr57up1" path="res://characters/Boss1/States/evade.gd" id="5_luikf"]
+[ext_resource type="Script" uid="uid://ed7syn0oi7st" path="res://characters/Boss1/States/range.gd" id="6_ftvk1"]
+[ext_resource type="Script" uid="uid://br13clchcmx6v" path="res://characters/Boss1/States/jump.gd" id="7_oae5f"]
+[ext_resource type="Script" uid="uid://dcf7gt2tbubet" path="res://characters/Boss1/States/melee.gd" id="8_vogp0"]
+[ext_resource type="Script" uid="uid://c54djaxhg12n3" path="res://characters/Boss1/States/spawn.gd" id="9_rf5an"]
+[ext_resource type="Script" uid="uid://x618eh3mb57j" path="res://characters/Boss1/States/spit.gd" id="10_k0d37"]
+[ext_resource type="Script" uid="uid://b6al336eyyiqa" path="res://characters/Boss1/States/phase_change.gd" id="11_cr8ni"]
+[ext_resource type="Script" uid="uid://d00wh134hbqya" path="res://characters/Boss1/States/exit.gd" id="12_xuusj"]
+[ext_resource type="Script" uid="uid://cyracjkei43px" path="res://characters/Boss1/States/chase.gd" id="13_din7n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx07e"]
+atlas = ExtResource("2_arqqe")
+region = Rect2(0, 0, 129, 129)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n6ldc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx07e")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_idoaj"]
+size = Vector2(66, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jx07e"]
+size = Vector2(50, 92)
+
+[sub_resource type="Animation" id="Animation_luikf"]
+resource_name = "jump"
+
+[sub_resource type="Animation" id="Animation_n6ldc"]
+resource_name = "melee"
+
+[sub_resource type="Animation" id="Animation_ftvk1"]
+resource_name = "range"
+
+[sub_resource type="Animation" id="Animation_oae5f"]
+resource_name = "spawn"
+
+[sub_resource type="Animation" id="Animation_vogp0"]
+resource_name = "spit"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_idoaj"]
+_data = {
+&"jump": SubResource("Animation_luikf"),
+&"melee": SubResource("Animation_n6ldc"),
+&"range": SubResource("Animation_ftvk1"),
+&"spawn": SubResource("Animation_oae5f"),
+&"spit": SubResource("Animation_vogp0")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_luikf"]
+radius = 75.026665
+
+[node name="Boss1" type="CharacterBody2D" unique_id=2146386389]
+script = ExtResource("1_87py5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1472839157]
+sprite_frames = SubResource("SpriteFrames_n6ldc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=150789263]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_idoaj")
+
+[node name="MeleeAttack" type="Area2D" parent="." unique_id=272879344]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttack" unique_id=1238416646]
+position = Vector2(1, 45)
+shape = SubResource("RectangleShape2D_jx07e")
+
+[node name="ColorRect" type="ColorRect" parent="MeleeAttack" unique_id=1627958417]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_right = 25.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+pivot_offset = Vector2(25, 0)
+color = Color(1, 0, 0, 0.60784316)
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=425954790 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_ftvk1")
+initial_state = NodePath("Enter")
+metadata/_custom_type_script = "uid://doejhfgthu4ky"
+
+[node name="Enter" type="Node" parent="FiniteStateMachine" unique_id=1506480945]
+script = ExtResource("3_jx07e")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Wander" type="Node" parent="FiniteStateMachine" unique_id=487771589]
+script = ExtResource("4_arqqe")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Evade" type="Node" parent="FiniteStateMachine" unique_id=1001479755]
+script = ExtResource("5_luikf")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Range" type="Node" parent="FiniteStateMachine" unique_id=1324111186]
+script = ExtResource("6_ftvk1")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Jump" type="Node" parent="FiniteStateMachine" unique_id=1690945084]
+script = ExtResource("7_oae5f")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Melee" type="Node" parent="FiniteStateMachine" unique_id=539582410]
+script = ExtResource("8_vogp0")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Spawn" type="Node" parent="FiniteStateMachine" unique_id=1173589883]
+script = ExtResource("9_rf5an")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Spit" type="Node" parent="FiniteStateMachine" unique_id=2027540762]
+script = ExtResource("10_k0d37")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="PhaseChange" type="Node" parent="FiniteStateMachine" unique_id=42472085]
+script = ExtResource("11_cr8ni")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Exit" type="Node" parent="FiniteStateMachine" unique_id=1780123009]
+script = ExtResource("12_xuusj")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Chase" type="Node" parent="FiniteStateMachine" unique_id=1062154635]
+script = ExtResource("13_din7n")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=130212747]
+libraries/ = SubResource("AnimationLibrary_idoaj")
+
+[node name="MeleeArea" type="Area2D" parent="." unique_id=763665196]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeArea" unique_id=1255487182]
+shape = SubResource("CircleShape2D_luikf")
+
+[connection signal="body_entered" from="MeleeAttack" to="FiniteStateMachine/Melee" method="_on_melee_attack_body_entered"]
+[connection signal="body_exited" from="MeleeAttack" to="FiniteStateMachine/Melee" method="_on_melee_attack_body_exited"]
+[connection signal="body_entered" from="MeleeArea" to="FiniteStateMachine/Melee" method="_on_melee_area_body_entered"]
+[connection signal="body_exited" from="MeleeArea" to="FiniteStateMachine/Melee" method="_on_melee_area_body_exited"]
