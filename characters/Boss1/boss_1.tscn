@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://b6al336eyyiqa" path="res://characters/Boss1/States/phase_change.gd" id="11_cr8ni"]
 [ext_resource type="Script" uid="uid://d00wh134hbqya" path="res://characters/Boss1/States/exit.gd" id="12_xuusj"]
 [ext_resource type="Script" uid="uid://cyracjkei43px" path="res://characters/Boss1/States/chase.gd" id="13_din7n"]
+[ext_resource type="Texture2D" uid="uid://bdidcfjpy5pux" path="res://assets/boss/stage1/red_circle.png" id="15_oae5f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jx07e"]
 atlas = ExtResource("2_arqqe")
@@ -36,8 +37,131 @@ size = Vector2(66, 70)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jx07e"]
 size = Vector2(50, 92)
 
+[sub_resource type="Animation" id="Animation_rf5an"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("JumpHitbox/TextureRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("JumpHitbox/TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("JumpHitbox:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="Animation" id="Animation_luikf"]
 resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("JumpHitbox/TextureRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("JumpHitbox/TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.4, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -20), Vector2(0, -20), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("JumpHitbox:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.9, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_n6ldc"]
 resource_name = "melee"
@@ -53,6 +177,7 @@ resource_name = "spit"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_idoaj"]
 _data = {
+&"RESET": SubResource("Animation_rf5an"),
 &"jump": SubResource("Animation_luikf"),
 &"melee": SubResource("Animation_n6ldc"),
 &"range": SubResource("Animation_ftvk1"),
@@ -63,7 +188,15 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_luikf"]
 radius = 75.026665
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ftvk1"]
+radius = 264.15335
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k0d37"]
+radius = 40.0
+
 [node name="Boss1" type="CharacterBody2D" unique_id=2146386389]
+collision_layer = 8
+collision_mask = 3
 script = ExtResource("1_87py5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1472839157]
@@ -109,6 +242,7 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Evade" type="Node" parent="FiniteStateMachine" unique_id=1001479755]
 script = ExtResource("5_luikf")
+id = null
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Range" type="Node" parent="FiniteStateMachine" unique_id=1324111186]
@@ -147,9 +281,37 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 libraries/ = SubResource("AnimationLibrary_idoaj")
 
 [node name="MeleeArea" type="Area2D" parent="." unique_id=763665196]
+visible = false
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeArea" unique_id=1255487182]
 shape = SubResource("CircleShape2D_luikf")
+
+[node name="RangeArea" type="Area2D" parent="." unique_id=514800308]
+visible = false
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea" unique_id=134956710]
+shape = SubResource("CircleShape2D_ftvk1")
+
+[node name="JumpHitbox" type="Area2D" parent="." unique_id=1616495260]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JumpHitbox" unique_id=404145497]
+shape = SubResource("CircleShape2D_k0d37")
+
+[node name="TextureRect" type="TextureRect" parent="JumpHitbox" unique_id=929765653]
+visible = false
+offset_left = -45.0
+offset_top = -43.0
+offset_right = 388.0
+offset_bottom = 390.0
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("15_oae5f")
 
 [connection signal="body_entered" from="MeleeAttack" to="FiniteStateMachine/Melee" method="_on_melee_attack_body_entered"]
 [connection signal="body_exited" from="MeleeAttack" to="FiniteStateMachine/Melee" method="_on_melee_attack_body_exited"]

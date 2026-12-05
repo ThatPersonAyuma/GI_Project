@@ -31,6 +31,7 @@ static var KEY_ACTIONS: Array[KeyAction] = [
 
 func _ready():
 	Global.Player = self
+	print("player position: ", global_position)
 
 func _physics_process(delta: float) -> void:
 

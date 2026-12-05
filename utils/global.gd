@@ -52,3 +52,25 @@ class ANIM_NAMES:
 	static var JUMP = "jump" 
 	static var SPAWN = "spawn" 
 	static var SPIT = "spit" 
+	static var EVADE = "evade" 
+class BOSS_CONFIG:
+	static var DMG_FIRE_BALL = 20
+	static var DMG_OIL_BURNING = 3
+	static var DUR_OIL = 6 
+signal CHASING(idx: int)
+static func aim_smart(boss, prediction_weight: float = 1.0):
+	if not is_instance_valid(Global.Player):
+		return null
+
+	var player_pos: Vector2 = Global.Player.global_position
+	var player_vel: Vector2 = Global.Player.velocity
+	var distance: float = boss.global_position.distance_to(player_pos)
+	
+	# Semakin jauh jaraknya, semakin besar waktu antisipasinya (maksimal 0.5 detik)
+	var lead_time: float = clamp(distance / 800.0, 0.1, 0.5)
+	
+	# Hitung offset prediksi dan batasi maksimal sejauh 120 pixel agar tidak terlalu ekstrem
+	var lead_offset: Vector2 = (player_vel * lead_time * prediction_weight).limit_length(120.0)
+	var predicted_pos: Vector2 = player_pos + lead_offset
+	
+	return predicted_pos

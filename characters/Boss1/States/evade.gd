@@ -2,7 +2,9 @@ extends State
 @onready var boss := $"../.."
 
 func enter():
-	pass
+	boss.anim_player.play(Global.ANIM_NAMES.EVADE)
+	await boss.anim_player.animation_finished
+	transition("Wander")
 
 func update(delta: float):
 	pass

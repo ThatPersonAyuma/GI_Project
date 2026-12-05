@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://brtf4telw6mdy"]
+
+[ext_resource type="Script" uid="uid://bq3k215ad02s3" path="res://stages/Stage1/fire_bullet.gd" id="1_emf24"]
+[ext_resource type="Texture2D" uid="uid://dfj524mxcnn4p" path="res://assets/boss/stage1/Fire Effect and Bullet 16x16_2.png" id="2_51u46"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kx1ei"]
+size = Vector2(6, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6f73"]
+atlas = ExtResource("2_51u46")
+region = Rect2(0, 176, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wootn"]
+atlas = ExtResource("2_51u46")
+region = Rect2(16, 176, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtc56"]
+atlas = ExtResource("2_51u46")
+region = Rect2(32, 176, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5fh5"]
+atlas = ExtResource("2_51u46")
+region = Rect2(48, 176, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a4kpw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6f73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wootn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtc56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5fh5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="FireBall" type="Area2D" unique_id=626180896]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_emf24")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=435132511]
+shape = SubResource("RectangleShape2D_kx1ei")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1808908326]
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_a4kpw")
+frame_progress = 0.22872981
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
