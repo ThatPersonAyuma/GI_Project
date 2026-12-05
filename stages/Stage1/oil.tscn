@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://ddxgqdtvnl3ao"]
+
+[ext_resource type="Script" uid="uid://ciul3he78fj00" path="res://stages/Stage1/oil.gd" id="1_hv6xc"]
+[ext_resource type="PackedScene" uid="uid://bx7vv0qykdr03" path="res://stages/Stage1/fire_burning.tscn" id="1_s5hvs"]
+[ext_resource type="Texture2D" uid="uid://bsy584unqm27i" path="res://assets/boss/stage1/Oil.png" id="2_r7pqt"]
+[ext_resource type="Texture2D" uid="uid://bdidcfjpy5pux" path="res://assets/boss/stage1/red_circle.png" id="3_if0na"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qu026"]
+radius = 40.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1rwn"]
+atlas = ExtResource("2_r7pqt")
+region = Rect2(0, 0, 90, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22h7o"]
+atlas = ExtResource("2_r7pqt")
+region = Rect2(90, 0, 90, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7erk"]
+atlas = ExtResource("2_r7pqt")
+region = Rect2(180, 0, 90, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r23dq"]
+atlas = ExtResource("2_r7pqt")
+region = Rect2(270, 0, 90, 88)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s5hvs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1rwn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22h7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7erk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r23dq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Oil" type="Area2D" unique_id=261361873]
+script = ExtResource("1_hv6xc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1229498520]
+shape = SubResource("CircleShape2D_qu026")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1247515139]
+sprite_frames = SubResource("SpriteFrames_s5hvs")
+frame_progress = 0.76647854
+
+[node name="Node" type="Node" parent="." unique_id=795251974]
+
+[node name="TextureRect" type="TextureRect" parent="Node" unique_id=1593441862]
+visible = false
+modulate = Color(1, 1, 1, 0.58431375)
+offset_left = -44.000004
+offset_top = -44.0
+offset_right = 389.0
+offset_bottom = 389.0
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("3_if0na")
+
+[node name="AnimatedSprite2D2" parent="Node" unique_id=1426038399 instance=ExtResource("1_s5hvs")]
+visible = false
+position = Vector2(16, 8)
+frame_progress = 0.036617562
+
+[node name="AnimatedSprite2D4" parent="Node" unique_id=455562768 instance=ExtResource("1_s5hvs")]
+visible = false
+position = Vector2(9, -24)
+frame_progress = 0.081063494
+
+[node name="AnimatedSprite2D3" parent="Node" unique_id=1557530102 instance=ExtResource("1_s5hvs")]
+visible = false
+position = Vector2(-20, -3)
+frame_progress = 0.5741209
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

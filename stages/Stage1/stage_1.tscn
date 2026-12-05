@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://cgc4hmmlibmej"]
 
+[ext_resource type="PackedScene" uid="uid://opjblt87pfpe" path="res://stages/Stage1/stage_1_map.tscn" id="1_ayd5p"]
 [ext_resource type="PackedScene" uid="uid://c6remsrq5i0cu" path="res://characters/mc/mc.tscn" id="1_pfjju"]
 [ext_resource type="PackedScene" uid="uid://dovpf8s0qks16" path="res://characters/Boss1/boss_1.tscn" id="2_ayd5p"]
 
 [node name="Stage1" type="Node2D" unique_id=1247086850]
 
+[node name="Stage1Map" parent="." unique_id=792131227 instance=ExtResource("1_ayd5p")]
+position = Vector2(-263, -229)
+
 [node name="MC" parent="." unique_id=1558161574 instance=ExtResource("1_pfjju")]
-position = Vector2(333, 190)
+position = Vector2(19, 69)
 
 [node name="Camera2D" type="Camera2D" parent="MC" unique_id=1018443633]
 
 [node name="Boss1" parent="." unique_id=2146386389 instance=ExtResource("2_ayd5p")]
-position = Vector2(514, 184)
