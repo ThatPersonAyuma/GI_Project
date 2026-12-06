@@ -2,7 +2,7 @@ extends CharacterBody2D # Ganti ke Node2D jika root-mu Node2D (hapus move_and_sl
 
 signal finished # Sinyal ke Boss saat slime mati dan kembali ke pool
 
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var hitbox: Area2D = $HitBox
 @onready var trigger_shape: CollisionShape2D = $Trigger/CollisionShape2D
 @onready var main_collider: CollisionShape2D = $CollisionShape2D
@@ -44,7 +44,6 @@ func _physics_process(delta: float) -> void:
 	if not is_attacking and is_instance_valid(Global.Player):
 		var dir := global_position.direction_to(Global.Player.global_position)
 		velocity = dir * SPEED
-		anim.flip_h = dir.x < 0
 		move_and_slide()
 	else:
 		velocity = Vector2.ZERO

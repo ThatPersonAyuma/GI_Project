@@ -66,6 +66,7 @@ func _process(_delta: float) -> void:
 
 	if is_exploding:
 		get_overlap()
+		get_overlap_oil()
 
 # --------------------------------------------------
 # ACTIVATION & POOLING
@@ -161,6 +162,12 @@ func get_overlap() -> void:
 		if overlap == Global.Player:
 			damage_player()
 			break
+
+func get_overlap_oil() -> void:
+	for overlap in hitbox.get_overlapping_areas():
+		if overlap.has_method("set_on_fire"):
+			overlap.set_on_fire()
+
 
 func damage_player() -> void:
 	if player_damaged or not is_instance_valid(Global.Player):

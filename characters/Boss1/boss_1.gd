@@ -106,8 +106,5 @@ func take_damage(amount: int):
 	health = max(0, health-amount)
 	# Play get hurt
 
-
-
-
 func _on_melee_attack_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
