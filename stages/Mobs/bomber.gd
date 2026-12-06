@@ -8,6 +8,12 @@ signal finished
 @export var CHASE_DURATION: float = 5.0
 @export var CHASE_SPEED: float = 150.0
 
+@export_group("Steering")
+@export var separation_radius: float = 40.0
+@export var separation_weight: float = 2.5
+
+const MOB_GROUP := &"mobs"
+
 @export_group("References")
 @onready var animate_sprite: AnimatedSprite2D = $AnimatedSprite2D2
 @onready var hitbox: Area2D = $HitBox
@@ -102,6 +108,7 @@ func start() -> void:
 	player_damaged = false
 	is_exploding = false
 	chase = true
+	add_to_group(MOB_GROUP)
 
 	animate_sprite.play(ANIMATION_NAME.DEFAULT)
 
@@ -124,8 +131,10 @@ func chase_player(delta: float) -> void:
 	if not is_instance_valid(Global.Player):
 		return
 
-	var direction := (Global.Player.global_position - global_position).normalized()
-	global_position += direction * CHASE_SPEED * delta
+	# Steering: seek ke player + separation supaya bomber tidak menumpuk dengan mob lain
+	var desired := Steering.seek(global_position, Global.Player.global_position, CHASE_SPEED)
+	desired += Steering.separation(self, MOB_GROUP, separation_radius) * CHASE_SPEED * separation_weight
+	global_position += desired.limit_length(CHASE_SPEED) * delta
 
 func update_progress() -> void:
 	if chase_timer.is_stopped():
@@ -144,6 +153,7 @@ func explode() -> void:
 	chase = false
 	is_exploding = true
 	player_damaged = false
+	remove_from_group(MOB_GROUP)
 
 	chase_timer.stop()
 
@@ -199,6 +209,7 @@ func restart() -> void:
 	chase = false
 	is_exploding = false
 	player_damaged = false
+	remove_from_group(MOB_GROUP)
 
 	health = MAX_HEALTH
 

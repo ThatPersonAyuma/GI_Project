@@ -81,3 +81,23 @@ static func aim_smart(boss, prediction_weight: float = 1.0):
 	var predicted_pos: Vector2 = player_pos + lead_offset
 	
 	return predicted_pos
+
+signal mc_health_change(current_amount: float)
+signal mc_energy_change(current_amount: float)
+
+signal mc_loaded
+
+signal boss_stage_configured(stage_id, mods)
+
+func configure_stage(stage_id,mods):
+	if (stage_id>=1 and stage_id<=3):
+		var filename = ""
+		match  stage_id:
+			1:
+				filename = "res://stages/Stage1/stage_1.tscn"
+			2:
+				filename = "res://stages/Stage2/stage_2.tscn"
+			3:
+				filename = ""
+		get_tree().change_scene_to_file(filename)
+	

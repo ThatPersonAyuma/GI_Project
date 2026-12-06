@@ -1,125 +1,95 @@
-[gd_scene load_steps=9 format=3 uid="uid://cu0rfns8m4w5y"]
+[gd_scene format=3 uid="uid://cu0rfns8m4w5y"]
 
-[ext_resource type="Script" path="res://stages/Stage2/mitro_cycle_2.gd" id="1"]
+[ext_resource type="Script" uid="uid://dims3etucv5kj" path="res://stages/Stage2/stage_2.gd" id="1"]
 [ext_resource type="PackedScene" path="res://stages/Stage2/gua_batu_map.tscn" id="2"]
-[ext_resource type="Script" path="res://stages/Stage2/test_target.gd" id="3"]
-[ext_resource type="Texture2D" path="res://assets/boss/stage2/phase2_128.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/stages/stage_2/effects/efek_mitro_batu.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/stages/stage_2/effects/pecahan_batu.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/mc/standard/idle.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/stages/stage_2/debug/ayunan_uji.png" id="8"]
+[ext_resource type="PackedScene" uid="uid://c6remsrq5i0cu" path="res://characters/mc/mc.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://dkr4dy1cpp7a1" path="res://characters/Boss2/boss_2.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://ce1oy2xd8n72g" path="res://stages/HUD/HUD.tscn" id="5"]
 
 [node name="Stage2" type="Node2D" unique_id=2035237325]
 texture_filter = 1
 script = ExtResource("1")
 
-[node name="GuaBatu" parent="." instance=ExtResource("2")]
+[node name="GuaBatu" parent="." unique_id=533890141 instance=ExtResource("2")]
 
-[node name="Attack" type="Sprite2D" parent="."]
-visible = false
-texture = ExtResource("5")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
-region_filter_clip_enabled = true
-
-[node name="Followup" type="Sprite2D" parent="."]
-visible = false
-texture = ExtResource("5")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
-region_filter_clip_enabled = true
-
-[node name="Rockfall" type="Sprite2D" parent="."]
-visible = false
-texture = ExtResource("5")
-region_enabled = true
-region_rect = Rect2(192, 0, 96, 96)
-region_filter_clip_enabled = true
-
-[node name="RockDebris" type="Node2D" parent="."]
-visible = false
-
-[node name="RockA" type="Sprite2D" parent="RockDebris"]
-position = Vector2(-22, -11)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("6")
-
-[node name="RockB" type="Sprite2D" parent="RockDebris"]
-position = Vector2(19, 6)
-flip_h = true
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6")
-
-[node name="RockC" type="Sprite2D" parent="RockDebris"]
-position = Vector2(-4, 24)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6")
-
-[node name="Mitro" type="Sprite2D" parent="."]
-position = Vector2(480, 345)
-scale = Vector2(0.76, 0.76)
-texture = ExtResource("4")
-
-[node name="TestTarget" type="Node2D" parent="." unique_id=859089575]
+[node name="MC" parent="." unique_id=761623109 instance=ExtResource("3")]
 position = Vector2(480, 490)
-script = ExtResource("3")
 
-[node name="TargetSprite" type="Sprite2D" parent="TestTarget"]
-position = Vector2(0, -5)
-region_enabled = true
-region_rect = Rect2(0, 128, 64, 64)
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("7")
-
-[node name="SwingSprite" type="Sprite2D" parent="TestTarget"]
-visible = false
-scale = Vector2(0.91, 0.91)
-texture = ExtResource("8")
+[node name="Boss2" parent="." unique_id=160971442 node_paths=PackedStringArray("target") instance=ExtResource("4")]
+position = Vector2(480, 345)
+target = NodePath("../MC")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=457667520]
 position = Vector2(480, 350)
 
-[node name="HUD" type="Node2D" parent="."]
+[node name="PlayerHUD" parent="." unique_id=1512578016 instance=ExtResource("5")]
+offset = Vector2(0, -33)
+transform = Transform2D(1, 0, 0, 1, 0, -33)
 
-[node name="Title" type="Label" parent="HUD"]
-offset_left = 40.0
-offset_top = 10.0
-offset_right = 920.0
-offset_bottom = 38.0
-theme_override_font_sizes/font_size = 23
-text = "MITRO  /  GUA BATU  /  CYCLE 2"
+[node name="StageHUD" type="CanvasLayer" parent="." unique_id=1422484178]
 
-[node name="Health" type="Label" parent="HUD"]
-offset_left = 40.0
-offset_top = 44.0
-offset_right = 920.0
-offset_bottom = 66.0
-theme_override_font_sizes/font_size = 18
-text = ""
+[node name="Layout" type="Control" parent="StageHUD" unique_id=1556919906]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Status" type="Label" parent="HUD"]
-offset_left = 40.0
-offset_top = 74.0
-offset_right = 920.0
-offset_bottom = 96.0
-theme_override_font_sizes/font_size = 16
-text = ""
+[node name="BossStatus" type="VBoxContainer" parent="StageHUD/Layout" unique_id=1563266837]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -254.0
+offset_top = 16.0
+offset_right = -20.0
+mouse_filter = 2
 
-[node name="Controls" type="Label" parent="HUD"]
-offset_left = 40.0
-offset_top = 665.0
-offset_right = 920.0
-offset_bottom = 690.0
-theme_override_font_sizes/font_size = 17
-text = "Target uji: WASD Gerak  /  Shift Lari  /  Space Dodge  /  J Serang  /  R Ulang"
+[node name="BossName" type="Label" parent="StageHUD/Layout/BossStatus" unique_id=426393157]
+layout_mode = 2
+text = "Mitro"
+horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="HUD"]
+[node name="BossHP" type="ProgressBar" parent="StageHUD/Layout/BossStatus" unique_id=1857863318]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="Attack" type="Label" parent="StageHUD/Layout/BossStatus" unique_id=460429348]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Bersiap"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="StageHUD/Layout/BossStatus" unique_id=562575172]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="StageHUD/Layout" unique_id=122579553]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+offset_bottom = -7.0
+theme_override_font_sizes/font_size = 13
+text = "WASD Gerak  /  Space Dash  /  J Melee  /  K Shoot  /  L Spellcast  /  R Ulang"
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="StageHUD/Layout" unique_id=1160085756]
 visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -24.0
+offset_right = 185.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 29
 horizontal_alignment = 1
 vertical_alignment = 1
-offset_left = 280.0
-offset_top = 287.0
-offset_right = 680.0
-offset_bottom = 399.0
-theme_override_font_sizes/font_size = 29
-text = ""

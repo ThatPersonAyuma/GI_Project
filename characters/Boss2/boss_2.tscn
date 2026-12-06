@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://dkr4dy1cpp7a1"]
+
+[ext_resource type="Script" uid="uid://ba3ogvwllabyq" path="res://characters/Boss2/mitro_cycle_2.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ckbtiquli67m5" path="res://assets/boss/stage2/phase2_128.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bxorvn1sewgvv" path="res://assets/stages/stage_2/effects/efek_mitro_emas.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cy4k7ag5ioebn" path="res://assets/stages/stage_2/effects/pecahan_emas.png" id="6"]
+[ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="9_fsm"]
+[ext_resource type="Script" uid="uid://cno5kmtdfc2fk" path="res://characters/Boss2/States/enter.gd" id="10_enter"]
+[ext_resource type="Script" uid="uid://b0kqya8qrghqj" path="res://characters/Boss2/States/wander.gd" id="11_wander"]
+[ext_resource type="Script" uid="uid://d3vj0w275h835" path="res://characters/Boss2/States/attack.gd" id="12_attack"]
+[ext_resource type="Script" uid="uid://b7i2ptb45tqr2" path="res://characters/Boss2/States/evaluate.gd" id="13_evaluate"]
+[ext_resource type="Script" uid="uid://uskdkdkbww15" path="res://characters/Boss2/States/exit.gd" id="14_exit"]
+[ext_resource type="Script" uid="uid://dyvs6ss0fun4r" path="res://characters/Boss2/States/recovery.gd" id="15_recovery"]
+[ext_resource type="Script" uid="uid://ddg4okyfl4ml6" path="res://characters/Boss2/States/dash.gd" id="16_dash"]
+[ext_resource type="Texture2D" uid="uid://dq2ydrovvn5hb" path="res://assets/stages/stage_2/effects/efek_dash_mitro.png" id="17_dash_fx"]
+
+[sub_resource type="CircleShape2D" id="MitroBody"]
+radius = 29.0
+
+[node name="Boss2" type="CharacterBody2D" unique_id=1215141472]
+texture_filter = 1
+collision_layer = 8
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="BodyCollision" type="CollisionShape2D" parent="." unique_id=853517308]
+shape = SubResource("MitroBody")
+
+[node name="Attack" type="Sprite2D" parent="." unique_id=1979646014]
+visible = false
+top_level = true
+texture = ExtResource("5")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Attack2" type="Sprite2D" parent="." unique_id=2097956855]
+visible = false
+top_level = true
+texture = ExtResource("5")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Attack3" type="Sprite2D" parent="." unique_id=159359592]
+visible = false
+top_level = true
+texture = ExtResource("5")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Attack4" type="Sprite2D" parent="." unique_id=498901683]
+visible = false
+top_level = true
+texture = ExtResource("5")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Followup" type="Sprite2D" parent="." unique_id=1425522075]
+visible = false
+top_level = true
+texture = ExtResource("5")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Rockfall" type="Sprite2D" parent="." unique_id=629757458]
+visible = false
+top_level = true
+texture = ExtResource("5")
+region_enabled = true
+region_rect = Rect2(192, 0, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="RockDebris" type="Node2D" parent="." unique_id=1298263945]
+visible = false
+top_level = true
+
+[node name="RockA" type="Sprite2D" parent="RockDebris" unique_id=1725087606]
+position = Vector2(-22, -11)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6")
+
+[node name="RockB" type="Sprite2D" parent="RockDebris" unique_id=2008098775]
+position = Vector2(19, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+flip_h = true
+
+[node name="RockC" type="Sprite2D" parent="RockDebris" unique_id=839563010]
+position = Vector2(-4, 24)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+
+[node name="DashEffect" type="Sprite2D" parent="." unique_id=1844246686]
+visible = false
+texture = ExtResource("17_dash_fx")
+hframes = 2
+
+[node name="Mitro" type="Sprite2D" parent="." unique_id=711103898]
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("4")
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1449539705 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("9_fsm")
+initial_state = NodePath("Enter")
+
+[node name="Enter" type="Node" parent="FiniteStateMachine" unique_id=1931535484]
+script = ExtResource("10_enter")
+
+[node name="Wander" type="Node" parent="FiniteStateMachine" unique_id=1452516606]
+script = ExtResource("11_wander")
+
+[node name="Dash" type="Node" parent="FiniteStateMachine" unique_id=344227951]
+script = ExtResource("16_dash")
+
+[node name="BatuJatuh" type="Node" parent="FiniteStateMachine" unique_id=1130122517]
+script = ExtResource("12_attack")
+
+[node name="Hentakan" type="Node" parent="FiniteStateMachine" unique_id=930676954]
+script = ExtResource("12_attack")
+
+[node name="BatuBerderet" type="Node" parent="FiniteStateMachine" unique_id=441364998]
+script = ExtResource("12_attack")
+
+[node name="RetakanSilang" type="Node" parent="FiniteStateMachine" unique_id=486542437]
+script = ExtResource("12_attack")
+
+[node name="Recovery" type="Node" parent="FiniteStateMachine" unique_id=378404048]
+script = ExtResource("15_recovery")
+
+[node name="Evaluate" type="Node" parent="FiniteStateMachine" unique_id=242956072]
+script = ExtResource("13_evaluate")
+
+[node name="Exit" type="Node" parent="FiniteStateMachine" unique_id=994368437]
+script = ExtResource("14_exit")
