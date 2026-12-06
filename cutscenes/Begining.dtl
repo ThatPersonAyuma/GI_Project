@@ -1,0 +1,13 @@
+audio "res://assets/Background Music/Epic Cinematic Dramatic Background Music NO COPYRIGHT Royalty Free Dramatic Music For Videos â_¢ EMW.mp3"
+[background arg="res://assets/Scenery Timelines/Monster Merah di Hutan Senja (background Scene).png" fade="0.0"]
+(Suara berat menggema dari dalam kegelapan hutan yang rusak)
+[wait time="3.0"]
+join "Mitro boss" left
+"Mitro boss": "Hutan ditebang... hewan dibantai... kerajaan tetangga dihancurkan. Semua demi keserakahan Majakala. Dari luka alam inilah aku lahir!"
+leave "Mitro boss"
+join "Putri Yelena" (cemas idle) right
+"Putri Yelena" (cemas talk): (Menatap ngeri dari kejauhan) \
+"Tidak... kekejaman Paman telah membangunkan sesuatu yang mengerikan."
+join "Putri Yelena" (cemas idle) right
+leave "Putri Yelena"
+jump BAB 2/

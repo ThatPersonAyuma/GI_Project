@@ -1,0 +1,76 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "",
+"suffix": ""
+},
+&"default_portrait": "normal idle",
+&"description": "",
+&"display_name": "Gilang",
+&"mirror": false,
+&"nicknames": ["Main Character"],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"angry idle": {
+"export_overrides": {
+"image": "\"res://assets/mc/MC (idle angry).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"angry talk": {
+"export_overrides": {
+"image": "\"res://assets/mc/MC (talk angry).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"heroic idle": {
+"export_overrides": {
+"image": "\"res://assets/mc/MC (idle Heroic).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"heroic talk": {
+"export_overrides": {
+"image": "\"res://assets/mc/MC (talk Heroic).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"normal idle": {
+"export_overrides": {
+"image": "\"res://assets/mc/Mr G (idle) 1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"normal talk": {
+"export_overrides": {
+"image": "\"res://assets/mc/MC (talk normal).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

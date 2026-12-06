@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dj8q5l8emavkr"]
 
 [ext_resource type="PackedScene" uid="uid://cnd4vxrmegyg0" path="res://stages/Stage1/bomber.tscn" id="1_7t7s2"]
+[ext_resource type="Script" uid="uid://b2hce0rs27mfl" path="res://stages/temp.gd" id="1_visvt"]
 [ext_resource type="PackedScene" uid="uid://c6remsrq5i0cu" path="res://characters/mc/mc.tscn" id="2_visvt"]
 
 [node name="Node2D" type="Node2D" unique_id=840917043]
+script = ExtResource("1_visvt")
 
 [node name="bomber" parent="." unique_id=2131255089 instance=ExtResource("1_7t7s2")]
 scale = Vector2(2, 2)
