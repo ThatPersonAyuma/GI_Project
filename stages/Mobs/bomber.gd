@@ -1,5 +1,6 @@
+extends CharacterBody2D
 
-extends Node2D
+signal finished
 
 @export_group("Configuration")
 @export var MAX_HEALTH: int = 1
@@ -10,14 +11,12 @@ extends Node2D
 @export_group("References")
 @onready var animate_sprite: AnimatedSprite2D = $AnimatedSprite2D2
 @onready var hitbox: Area2D = $HitBox
-@onready var hurtbox: CollisionShape2D = $HurtBox/CollisionShape2D
+@onready var hurtbox: CollisionShape2D = $CollisionShape2D
 @onready var progress_bar: ProgressBar = $ProgressBar
-
 
 class ANIMATION_NAME:
 	static var DEFAULT = "default"
 	static var EXPLOSION = "explosion"
-
 
 var health: int
 var player_damaged := false
@@ -29,10 +28,8 @@ var is_active := false
 var chase_timer: Timer
 var explosion_timer: Timer
 
-
 func _ready() -> void:
 	CHASE_DURATION = Global.BOSS_CONFIG.DUR_EXPLO_CHASE
-
 	health = MAX_HEALTH
 
 	# Chase timer
@@ -52,9 +49,8 @@ func _ready() -> void:
 	progress_bar.max_value = CHASE_DURATION
 	progress_bar.value = 0
 
-	set_active(false)
-	spawn(self.global_position)
-
+	# Mulai dalam keadaan nonaktif di dalam pool
+	restart()
 
 # --------------------------------------------------
 # PROCESS
@@ -64,7 +60,6 @@ func _physics_process(delta: float) -> void:
 	if chase and not is_exploding:
 		chase_player(delta)
 
-
 func _process(_delta: float) -> void:
 	if chase:
 		update_progress()
@@ -72,9 +67,8 @@ func _process(_delta: float) -> void:
 	if is_exploding:
 		get_overlap()
 
-
 # --------------------------------------------------
-# ACTIVATION
+# ACTIVATION & POOLING
 # --------------------------------------------------
 
 func set_active(value: bool) -> void:
@@ -87,6 +81,13 @@ func set_active(value: bool) -> void:
 	hitbox.set_deferred("monitoring", value and is_exploding)
 	hurtbox.set_deferred("disabled", not value or is_exploding)
 
+func setup(glob_pos: Vector2) -> void:
+	spawn(glob_pos)
+
+func spawn(glob_pos: Vector2) -> void:
+	restart()
+	global_position = glob_pos
+	start()
 
 func start() -> void:
 	if is_active:
@@ -114,13 +115,6 @@ func start() -> void:
 
 	chase_timer.start(CHASE_DURATION)
 
-
-func spawn(glob_pos: Vector2) -> void:
-	global_position = glob_pos
-	restart()
-	start()
-
-
 # --------------------------------------------------
 # CHASE
 # --------------------------------------------------
@@ -129,21 +123,14 @@ func chase_player(delta: float) -> void:
 	if not is_instance_valid(Global.Player):
 		return
 
-	var direction := (
-		Global.Player.global_position - global_position
-	).normalized()
-
+	var direction := (Global.Player.global_position - global_position).normalized()
 	global_position += direction * CHASE_SPEED * delta
-
 
 func update_progress() -> void:
 	if chase_timer.is_stopped():
 		return
 
-	progress_bar.value = (
-		CHASE_DURATION - chase_timer.time_left
-	)
-
+	progress_bar.value = CHASE_DURATION - chase_timer.time_left
 
 # --------------------------------------------------
 # EXPLOSION
@@ -164,9 +151,7 @@ func explode() -> void:
 	progress_bar.visible = false
 
 	animate_sprite.play(ANIMATION_NAME.EXPLOSION)
-
 	explosion_timer.start(EXPLOSION_DURATION)
-
 
 func get_overlap() -> void:
 	if player_damaged:
@@ -177,20 +162,12 @@ func get_overlap() -> void:
 			damage_player()
 			break
 
-
 func damage_player() -> void:
-	if player_damaged:
+	if player_damaged or not is_instance_valid(Global.Player):
 		return
 
-	if not is_instance_valid(Global.Player):
-		return
-
-	Global.Player.take_damage(
-		Global.BOSS_CONFIG.DMG_EXPLOSION
-	)
-
+	Global.Player.take_damage(Global.BOSS_CONFIG.DMG_EXPLOSION)
 	player_damaged = true
-
 
 # --------------------------------------------------
 # HEALTH
@@ -201,10 +178,8 @@ func take_damage(dmg: int) -> void:
 		return
 
 	health -= dmg
-
 	if health <= 0:
 		explode()
-
 
 # --------------------------------------------------
 # RESET
@@ -229,16 +204,15 @@ func restart() -> void:
 	animate_sprite.play(ANIMATION_NAME.DEFAULT)
 
 	set_active(false)
-
+	finished.emit()
 
 # --------------------------------------------------
 # SIGNALS
 # --------------------------------------------------
 
 func _on_trigger_area_body_entered(body: Node2D) -> void:
-	if body == Global.Player:
+	if is_active and body == Global.Player:
 		explode()
-
 
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if is_exploding and body == Global.Player:

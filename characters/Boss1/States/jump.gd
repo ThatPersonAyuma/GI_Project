@@ -28,15 +28,8 @@ func teleport():
 	if target_pos == null:
 		return
 
-	print("===== TELEPORT =====")
-	print("Stage Global: ", boss.get_parent().global_position)
-	print("Player Global: ", Global.Player.global_position)
-	print("Target Global: ", target_pos)
-	print("Boss Before: ", boss.global_position)
-
 	boss.global_position = target_pos
 
-	print("Boss After: ", boss.global_position)
 
 func update(delta: float):
 	pass
