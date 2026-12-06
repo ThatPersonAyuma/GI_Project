@@ -35,6 +35,10 @@ window/size/viewport_height=720
 window/stretch/scale=2.0
 window/stretch/scale_mode="integer"
 
+[dotnet]
+
+project/assembly_name="GI_Project"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/finite_state_machine/plugin.cfg")
