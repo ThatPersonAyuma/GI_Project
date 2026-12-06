@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cu0rfns8m4w5y"]
+[gd_scene load_steps=15 format=3 uid="uid://cu0rfns8m4w5y"]
 
 [ext_resource type="Script" path="res://stages/Stage2/mitro_cycle_2.gd" id="1"]
 [ext_resource type="PackedScene" path="res://stages/Stage2/gua_batu_map.tscn" id="2"]
@@ -8,6 +8,13 @@
 [ext_resource type="Texture2D" path="res://assets/stages/stage_2/effects/pecahan_batu.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/mc/standard/idle.png" id="7"]
 [ext_resource type="Texture2D" path="res://assets/stages/stage_2/debug/ayunan_uji.png" id="8"]
+
+[ext_resource type="Script" path="res://addons/finite_state_machine/finite_state_machine.gd" id="9_fsm"]
+[ext_resource type="Script" path="res://stages/Stage2/States/enter.gd" id="10_enter"]
+[ext_resource type="Script" path="res://stages/Stage2/States/wander.gd" id="11_wander"]
+[ext_resource type="Script" path="res://stages/Stage2/States/attack.gd" id="12_attack"]
+[ext_resource type="Script" path="res://stages/Stage2/States/evaluate.gd" id="13_evaluate"]
+[ext_resource type="Script" path="res://stages/Stage2/States/exit.gd" id="14_exit"]
 
 [node name="Stage2" type="Node2D" unique_id=2035237325]
 texture_filter = 1
@@ -78,6 +85,28 @@ texture = ExtResource("8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=457667520]
 position = Vector2(480, 350)
+
+[node name="FiniteStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("9_fsm")
+initial_state = NodePath("Enter")
+
+[node name="Enter" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("10_enter")
+
+[node name="Wander" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("11_wander")
+
+[node name="BatuJatuh" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("12_attack")
+
+[node name="Hentakan" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("12_attack")
+
+[node name="Evaluate" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("13_evaluate")
+
+[node name="Exit" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("14_exit")
 
 [node name="HUD" type="Node2D" parent="."]
 

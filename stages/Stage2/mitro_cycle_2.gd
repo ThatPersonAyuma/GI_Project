@@ -19,12 +19,14 @@ const ACTION_NAMES := ["Batu jatuh", "Hentakan", "Batu jatuh + guguran", "Hentak
 
 @onready var target = $TestTarget
 @onready var camera: Camera2D = $Camera2D
+@onready var fsm: FiniteStateMachine = $FiniteStateMachine
 
 var policy := Policy.new()
 var boss_hp := 180
 var elapsed := 0.0
 var action := -1
 var state := ""
+var next_action_count := 2
 var round_start_hp := 100
 var round_start_boss_hp := 180
 var recent_rounds: Array[bool] = []
@@ -39,25 +41,19 @@ var updates := 0
 func _ready() -> void:
 	get_viewport().size_changed.connect(_fit_camera)
 	_fit_camera()
-	_begin_round("normal", 2)
-	_update_presentation()
 
 func _fit_camera() -> void:
 	var viewport_size := get_viewport_rect().size
 	camera.zoom = Vector2.ONE * minf(viewport_size.x / 960.0, viewport_size.y / 700.0)
 
 func take_damage(amount: int) -> void:
-	if boss_hp <= 0 or target.hp <= 0:
+	if boss_hp <= 0 or target.hp <= 0 or fsm.current_state.name not in [&"BatuJatuh", &"Hentakan"]:
 		return
 	boss_hp = maxi(0, boss_hp - amount)
 	if boss_hp == 0:
-		_finish_round(true)
-		_update_presentation()
+		fsm.transition("Evaluate")
 
-func _physics_process(delta: float) -> void:
-	if target.hp <= 0 or boss_hp <= 0:
-		return
-
+func advance_attack(delta: float) -> bool:
 	var dodging: bool = target.step(delta, BOUNDS)
 	var previous := elapsed
 	elapsed += delta
@@ -75,16 +71,13 @@ func _physics_process(delta: float) -> void:
 		if not dodging and target.player.distance_to(rockfall_center) <= ROCKFALL_RADIUS:
 			target.take_damage(8)
 
-	if target.hp == 0:
-		_finish_round(true)
-	elif elapsed >= ROUND_TIME:
-		_finish_round(false)
-
 	_update_presentation()
+	return target.hp <= 0 or elapsed >= ROUND_TIME
 
-func _begin_round(next_state: String, action_count: int) -> void:
-	state = next_state
-	action = policy.choose(state, action_count)
+func begin_round() -> void:
+	if state.is_empty():
+		state = _observe_state("normal", false)
+	action = policy.choose(state, next_action_count)
 	round_start_hp = target.hp
 	round_start_boss_hp = boss_hp
 	target.dodges = 0
@@ -99,8 +92,9 @@ func _begin_round(next_state: String, action_count: int) -> void:
 	rockfall_center = (mitro_position + offset * 78).clamp(BOUNDS.position + Vector2.ONE * ROCKFALL_RADIUS, BOUNDS.end - Vector2.ONE * ROCKFALL_RADIUS)
 	if action >= 2:
 		rockfall_cooldown = 3
+	_update_presentation()
 
-func _finish_round(terminal: bool) -> void:
+func evaluate_round(terminal: bool) -> void:
 	var damage_taken: int = round_start_hp - target.hp
 	var damage_dealt := round_start_boss_hp - boss_hp
 
@@ -116,17 +110,26 @@ func _finish_round(terminal: bool) -> void:
 		habit = "dodge"
 	elif target.running_time >= 0.85:
 		habit = "lari"
-	var distance := "dekat" if target.player.distance_to(mitro_position) <= 116 else "jauh"
 	var can_use_rockfall := recent_rounds.count(true) >= CLEAN_ROUNDS_FOR_ROCKFALL and rockfall_cooldown == 0
-	var next_state := "%s/%s/%s" % [habit, distance, "guguran siap" if can_use_rockfall else "guguran terkunci"]
-	var action_count := 4 if can_use_rockfall else 2
+	var next_state := _observe_state(habit, can_use_rockfall)
+	next_action_count = 4 if can_use_rockfall else 2
 	last_reward = damage_taken / 16.0 - damage_dealt / 36.0
 	if action >= 2:
 		last_reward -= 0.1
-	policy.learn(state, action, last_reward, next_state, 0 if terminal else action_count)
+	policy.learn(state, action, last_reward, next_state, 0 if terminal else next_action_count)
 	updates += 1
-	if not terminal:
-		_begin_round(next_state, action_count)
+	state = next_state
+
+func _observe_state(habit: String, can_use_rockfall: bool) -> String:
+	var distance := "dekat" if target.player.distance_to(mitro_position) <= 116 else "jauh"
+	return "%s/%s/%s" % [habit, distance, "guguran siap" if can_use_rockfall else "guguran terkunci"]
+
+func finish_presentation() -> void:
+	_update_presentation()
+	$Attack.hide()
+	$Followup.hide()
+	$Rockfall.hide()
+	$RockDebris.hide()
 
 func _update_presentation() -> void:
 	var attack_radius := 116.0 if action % 2 == 1 else 58.0
