@@ -368,6 +368,8 @@ animation = &"attack"
 autoplay = "run"
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1195308030]
+collision_layer = 0
+collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1829484]
@@ -378,6 +380,9 @@ shape = SubResource("RectangleShape2D_4c6dv")
 libraries/ = SubResource("AnimationLibrary_3l3df")
 
 [node name="Trigger" type="Area2D" parent="." unique_id=909006380]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=1165016801]
 position = Vector2(0, 0.5)

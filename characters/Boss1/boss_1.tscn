@@ -127,6 +127,9 @@ tracks/6/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_k0d37"]
+resource_name = "dash"
+
 [sub_resource type="Animation" id="Animation_luikf"]
 resource_name = "jump"
 tracks/0/type = "value"
@@ -244,6 +247,7 @@ resource_name = "spit"
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_idoaj"]
 _data = {
 &"RESET": SubResource("Animation_rf5an"),
+&"dash": SubResource("Animation_k0d37"),
 &"jump": SubResource("Animation_luikf"),
 &"melee": SubResource("Animation_n6ldc"),
 &"range": SubResource("Animation_ftvk1"),
@@ -321,9 +325,8 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 script = ExtResource("4_arqqe")
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
-[node name="Evade" type="Node" parent="FiniteStateMachine" unique_id=1001479755]
+[node name="Dash" type="Node" parent="FiniteStateMachine" unique_id=1001479755]
 script = ExtResource("5_luikf")
-id = null
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Range" type="Node" parent="FiniteStateMachine" unique_id=1324111186]
@@ -340,10 +343,7 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Spawn" type="Node" parent="FiniteStateMachine" unique_id=1173589883]
 script = ExtResource("9_rf5an")
-max_pool_size = null
-spawn_count_range = null
-spawn_radius = null
-id = null
+spawn_mode = 1
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Spit" type="Node" parent="FiniteStateMachine" unique_id=2027540762]
@@ -387,7 +387,9 @@ shape = SubResource("CircleShape2D_ftvk1")
 [connection signal="body_exited" from="MeleeArea" to="FiniteStateMachine/Melee" method="_on_melee_area_body_exited"]
 [connection signal="body_entered" from="RangeArea" to="FiniteStateMachine/Range" method="_on_range_area_body_entered"]
 [connection signal="body_entered" from="RangeArea" to="FiniteStateMachine/Jump" method="_on_range_area_body_entered"]
+[connection signal="body_entered" from="RangeArea" to="FiniteStateMachine/Spawn" method="_on_range_area_body_entered"]
 [connection signal="body_entered" from="RangeArea" to="FiniteStateMachine/Spit" method="_on_range_area_body_entered"]
 [connection signal="body_exited" from="RangeArea" to="FiniteStateMachine/Range" method="_on_range_area_body_exited"]
 [connection signal="body_exited" from="RangeArea" to="FiniteStateMachine/Jump" method="_on_range_area_body_exited"]
+[connection signal="body_exited" from="RangeArea" to="FiniteStateMachine/Spawn" method="_on_range_area_body_exited"]
 [connection signal="body_exited" from="RangeArea" to="FiniteStateMachine/Spit" method="_on_range_area_body_exited"]
