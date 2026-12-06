@@ -17,6 +17,8 @@ func enter():
 		return
 	boss.anim_player.play(Global.ANIM_NAMES.SPIT)
 	await boss.anim_player.animation_finished
+	if get_parent().current_state != self:
+		return
 	transition("Wander")
 
 func update(delta: float):
@@ -27,3 +29,11 @@ func physics_update(delta: float):
 	
 func exit():
 	pass
+
+
+func _on_range_area_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_range_area_body_exited(body: Node2D) -> void:
+	pass # Replace with function body.

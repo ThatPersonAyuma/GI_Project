@@ -53,12 +53,15 @@ class ANIM_NAMES:
 	static var SPAWN = "spawn" 
 	static var SPIT = "spit" 
 	static var EVADE = "evade" 
+	
 class BOSS_CONFIG:
 	static var DMG_FIRE_BALL = 20
 	static var DMG_OIL_BURNING = 3
 	static var DUR_OIL = 6 
 	static var DMG_EXPLOSION = 30
 	static var DUR_EXPLO_CHASE = 6
+	static var NUM_FIREBALL = 6
+	static var DMG_BLUE_SLIME = 10
 signal CHASING(idx: int)
 static func aim_smart(boss, prediction_weight: float = 1.0):
 	if not is_instance_valid(Global.Player):

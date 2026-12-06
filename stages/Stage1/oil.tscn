@@ -51,8 +51,9 @@ script = ExtResource("1_hv6xc")
 shape = SubResource("CircleShape2D_qu026")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1247515139]
+modulate = Color(1, 1, 1, 0.78431374)
 sprite_frames = SubResource("SpriteFrames_s5hvs")
-frame_progress = 0.76647854
+frame_progress = 0.5618923
 
 [node name="Node" type="Node" parent="." unique_id=795251974]
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dkuhd12lrq2qy"]
 
 [ext_resource type="Texture2D" uid="uid://b1jkuuvyms87c" path="res://assets/small_slime/blue_slime/Slime1_Attack_full.png" id="1_bvwio"]
+[ext_resource type="Script" uid="uid://bddgcjtheimym" path="res://stages/Mobs/blue_slime.gd" id="1_hxmiu"]
 [ext_resource type="Texture2D" uid="uid://b13af46miguyu" path="res://assets/small_slime/blue_slime/Slime1_Death_full.png" id="2_hxmiu"]
 [ext_resource type="Texture2D" uid="uid://oyqm0jphcfw2" path="res://assets/small_slime/blue_slime/Slime1_Hurt_full.png" id="3_ebtkl"]
 [ext_resource type="Texture2D" uid="uid://dcg06yycmexll" path="res://assets/small_slime/blue_slime/Slime1_Run_full.png" id="4_awufa"]
@@ -172,7 +173,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"attack",
-"speed": 6.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -207,7 +208,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"death",
-"speed": 6.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -227,7 +228,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"hurt",
-"speed": 6.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -256,34 +257,134 @@ animations = [{
 }],
 "loop": true,
 "name": &"run",
-"speed": 6.0
+"speed": 15.0
 }]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sriw4"]
-size = Vector2(19, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c6dv"]
 size = Vector2(38, 24)
 
-[node name="BlueSlime" type="Node2D" unique_id=1515749805]
+[sub_resource type="Animation" id="Animation_ebtkl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+
+[sub_resource type="Animation" id="Animation_awufa"]
+resource_name = "attack"
+length = 0.67
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"attack", &"run"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.47),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"calculate_dmg"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_di0vv"]
+resource_name = "death"
+length = 0.67
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"death"]
+}
+
+[sub_resource type="Animation" id="Animation_b3t11"]
+resource_name = "default"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+
+[sub_resource type="Animation" id="Animation_ogjdk"]
+resource_name = "hurt"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3l3df"]
+_data = {
+&"RESET": SubResource("Animation_ebtkl"),
+&"attack": SubResource("Animation_awufa"),
+&"death": SubResource("Animation_di0vv"),
+&"default": SubResource("Animation_b3t11"),
+&"hurt": SubResource("Animation_ogjdk")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxmiu"]
+size = Vector2(22, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sriw4"]
+size = Vector2(19, 15)
+
+[node name="BlueSlime" type="CharacterBody2D" unique_id=1247031133]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_hxmiu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=62621052]
 sprite_frames = SubResource("SpriteFrames_n371l")
 animation = &"attack"
 autoplay = "run"
-frame = 9
-frame_progress = 1.0
-
-[node name="HurtBox" type="Area2D" parent="." unique_id=2031691840]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1779229246]
-position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_sriw4")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1195308030]
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1829484]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_4c6dv")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1212679778]
+libraries/ = SubResource("AnimationLibrary_3l3df")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=909006380]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=1165016801]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_hxmiu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1779229246]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_sriw4")
+
+[connection signal="body_entered" from="Trigger" to="." method="_on_trigger_body_entered"]

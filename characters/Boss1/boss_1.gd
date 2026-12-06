@@ -68,7 +68,6 @@ func _physics_process(delta: float) -> void:
 	pass
 	
 func _process(delta: float) -> void:
-	print("Boss pos: ", global_position)
 	pass
 
 func decide_next(options: Array[Global.TransitionOption]):
