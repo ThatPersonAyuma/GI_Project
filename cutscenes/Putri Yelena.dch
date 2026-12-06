@@ -1,0 +1,76 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "",
+"suffix": ""
+},
+&"default_portrait": "Yelena idle",
+&"description": "",
+&"display_name": "Putri Yelena",
+&"mirror": false,
+&"nicknames": ["Putri Yelena"],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"Yelena idle": {
+"export_overrides": {
+"image": "\"res://assets/Putri Yelena/Yelena (idle normal).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"cemas idle": {
+"export_overrides": {
+"image": "\"res://assets/Putri Yelena/Yelena (idle cemas).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"cemas talk": {
+"export_overrides": {
+"image": "\"res://assets/Putri Yelena/Yelena (Talk cemas).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy idle": {
+"export_overrides": {
+"image": "\"res://assets/Putri Yelena/Yelena (Idle Happy).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy talk": {
+"export_overrides": {
+"image": "\"res://assets/Putri Yelena/Yelena (Talk Happy).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"normal talk": {
+"export_overrides": {
+"image": "\"res://assets/Putri Yelena/Yelena (talk normal).png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

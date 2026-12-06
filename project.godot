@@ -17,16 +17,34 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Dialogic="*uid://ds2q0uclmolvu"
 Global="*uid://csn68a0cdo45c"
+Dialogic="*uid://ds2q0uclmolvu"
 
 [dialogic]
 
-directories/dch_directory={}
+directories/dch_directory={
+"MC Mr G": "res://cutscenes/MC Mr G.dch",
+"Mitro boss": "res://cutscenes/Mitro boss.dch",
+"Putri Yelena": "res://cutscenes/Putri Yelena.dch"
+}
 directories/dtl_directory={
+"BAB 2": "res://cutscenes/BAB 2.dtl",
+"BAB 4": "res://cutscenes/BAB 4.dtl",
+"Bad ending": "res://cutscenes/Bad ending.dtl",
+"Begining": "res://cutscenes/Begining.dtl",
+"Stage 1": "res://cutscenes/Stage 1.dtl",
+"Stage 2": "res://cutscenes/Stage 2.dtl",
+"Stage 3": "res://cutscenes/Stage 3.dtl",
+"good ending": "res://cutscenes/good ending.dtl",
 "prolog": "res://cutscenes/prolog.dtl"
 }
-layout/style_directory={}
+layout/style_directory={
+"": "res://cutscenes/style.tres",
+"style": "res://cutscenes/style.tres"
+}
+glossary/default_case_sensitive=true
+layout/style_list=["res://cutscenes/style.tres"]
+layout/default_style="res://cutscenes/style.tres"
 
 [display]
 
@@ -37,7 +55,7 @@ window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/finite_state_machine/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/dialogic/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/finite_state_machine/plugin.cfg")
 
 [input]
 

@@ -1,0 +1,2 @@
+[background arg="res://assets/Scenery Timelines/game_over_1280x720.png" fade="0.0"]
+[wait time="4.0"]

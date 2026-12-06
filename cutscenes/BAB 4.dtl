@@ -1,0 +1,14 @@
+[background arg="res://assets/Scenery Timelines/Bab 4.png" fade="0.0"]
+(MC melihat Mitro menyeret Putri Yelena keluar dari reruntuhan)
+[wait time="2.5"]
+join "MC Mr G" (heroic idle) left
+"MC Mr G" (heroic talk): "Berhenti di situ, monster! Lepaskan Putri Yelena!"
+join "MC Mr G" (heroic idle) center
+join "Mitro boss" center
+"Mitro boss": (Menoleh sekilas) \
+"Jangan ikut campur, manusia! Urusan ini bukan milikmu!"
+"MC Mr G" (heroic talk): "Aku nggak akan membiarkan siapa pun dijadikan tumbal. Akan kukejar kamu sampai ke ujung hutan!"
+join "MC Mr G" (heroic idle) center
+join "Putri Yelena" (cemas idle) right
+"Putri Yelena" (cemas talk): "Tolong Selamatkan aku!!!"
+join "Putri Yelena" (cemas idle) center

@@ -1,0 +1,10 @@
+join "MC Mr G" (normal idle) left
+"MC Mr G" (normal talk): "Putri Yelena, Akhirnya kamu selamat"
+join "MC Mr G" (normal idle) left
+join "Putri Yelena" (happy idle) right
+"Putri Yelena" (happy talk): "Terimakasih, wahai petualang yang tampan dan pemberani (>.<)"
+join "Putri Yelena" (happy talk) right
+leave "Putri Yelena"
+leave "MC Mr G"
+[background arg="res://assets/Scenery Timelines/tamat_good_ending_1280x720.png" fade="0.0"]
+[wait time="1.5"]

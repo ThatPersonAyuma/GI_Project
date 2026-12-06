@@ -1,0 +1,10 @@
+join "Putri Yelena" (cemas idle) left
+"Putri Yelena" (cemas talk): (Teriak dari kejauhan) \
+"Hati-hati! Dia memanggil sekutunya!"
+join "Putri Yelena" (cemas idle) left
+join "Mitro boss" center
+"Mitro boss": "Majulah kalau berani! Sekarang nyawa penjaga hutan ini ada di tanganku!"
+join "MC Mr G" (heroic idle) right
+"MC Mr G" (heroic talk): (Menghunus senjata) \
+"Badag, Putri Yelena, dan hutan ini semuanya akan kuselamatkan sekarang juga!"
+join "MC Mr G" (heroic idle) right

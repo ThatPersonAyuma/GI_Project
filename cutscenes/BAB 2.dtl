@@ -1,0 +1,11 @@
+[background arg="res://assets/Scenery Timelines/Konfrontasi Putri Elf dan Monster Mitro (bab 3).png" fade="0.0"]
+(Istana Majakala runtuh di tengah bencana. Mitro muncul di hadapan Putri Yelena)
+[wait time="2.5"]
+join "Mitro boss" left
+"Mitro boss": "Majakala harus membayar dosanya! Darah kerajaanmu akan jadi tumbal untuk memulihkan alam ini, Putri Yelena!"
+join "Putri Yelena" (cemas idle) right
+"Putri Yelena" (cemas talk): "Lepaskan aku! Bukan begini caranya memulihkan hutan!"
+join "Putri Yelena" (cemas idle) right
+leave "Putri Yelena"
+leave "Mitro boss"
+jump BAB 4/
