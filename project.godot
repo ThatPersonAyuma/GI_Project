@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*uid://csn68a0cdo45c"
 Dialogic="*uid://ds2q0uclmolvu"
+Global="*uid://csn68a0cdo45c"
 
 [dialogic]
 
@@ -36,7 +36,10 @@ directories/dtl_directory={
 "Stage 2": "res://cutscenes/Stage 2.dtl",
 "Stage 3": "res://cutscenes/Stage 3.dtl",
 "good ending": "res://cutscenes/good ending.dtl",
-"prolog": "res://cutscenes/prolog.dtl"
+"prolog": "res://cutscenes/prolog.dtl",
+"stage1": "res://cutscenes/prestages/stage1.dtl",
+"stage2": "res://cutscenes/prestages/stage2.dtl",
+"stage3": "res://cutscenes/prestages/stage3.dtl"
 }
 layout/style_directory={
 "": "res://cutscenes/style.tres",
@@ -45,6 +48,15 @@ layout/style_directory={
 glossary/default_case_sensitive=true
 layout/style_list=["res://cutscenes/style.tres"]
 layout/default_style="res://cutscenes/style.tres"
+variables={
+"MitroNyawit": {
+"adaptasi_mitro": 10,
+"efek_boss": "Anda Mendapatkan Berkah"
+},
+"prestage1": 0,
+"prestage2": 0,
+"prestage3": 0
+}
 
 [display]
 
@@ -55,7 +67,7 @@ window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/dialogic/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/finite_state_machine/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/finite_state_machine/plugin.cfg")
 
 [input]
 

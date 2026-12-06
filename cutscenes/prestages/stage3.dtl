@@ -21,6 +21,7 @@ MC: (Para Mitra mengepung dan Badag disandera. Bagaimana aku membuka celah?)
 		set {MitroNyawit.tekanan_mitra} += 0.25
 		MC: Aku mendarat di tengah arena—semua mata langsung mengunci ke arahku dan Badag!
 
-[signal: eval_fuzzy_stage_3]
+[signal arg="eval_fuzzy_stage_3"]
+set {MitroNyawit.prestage3} = 1.0
 Narasi: {MitroNyawit.efek_boss}
-[signal: start_boss_stage_3]
+[signal arg="start_boss_stage_3"]

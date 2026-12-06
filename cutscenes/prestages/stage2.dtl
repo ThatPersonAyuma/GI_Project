@@ -20,9 +20,10 @@ MC: (Mitro mulai membaca ritme seranganku. Apa langkahku sebelum bentrok?)
 	- Mengintai saja tanpa mengambil emas
 		set {MitroNyawit.adaptasi_mitro} -= 0.20
 		MC: Aku menahan diri, membaca celah gerak Mitro tanpa memancing perhatiannya.
+[signal arg="efs_2"]
 
 [signal: eval_fuzzy_stage_2]
+set {prestage1} = 1.0
 Narasi: {MitroNyawit.efek_boss}
 [signal: start_boss_stage_2]
 jump stage_3_preboss
-

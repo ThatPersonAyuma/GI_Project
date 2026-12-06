@@ -22,9 +22,8 @@ MC: (Sebelum masuk ke area genangan sawit, jalur mana yang kuambil?)
 		set {MitroNyawit.kesiapan_mc} -= 0.20
 		MC: Lompatan antar dahan hampir bikin terpeleset, tapi jaraknya memangkas waktu!
 
-[signal: eval_fuzzy_stage_1]
+[signal arg="eval_fuzzy_stage_1"]
+set {MitroNyawit.prestage1} = 1.0
 Narasi: {MitroNyawit.efek_boss}
-[signal: start_boss_stage_1]
+[signal arg="start_boss_stage_1"]
 jump stage_2_preboss
-
-
