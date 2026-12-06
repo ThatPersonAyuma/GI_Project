@@ -5,19 +5,25 @@ const DISCOUNT := 0.8
 const EXPLORATION := 0.2
 
 var table: Dictionary = {}
+var total_actions: int
+
+func _init(action_count: int) -> void:
+	total_actions = action_count
 
 func _values(state: String) -> PackedFloat32Array:
 	if not table.has(state):
-		table[state] = PackedFloat32Array([0, 0, 0, 0])
+		var values := PackedFloat32Array()
+		values.resize(total_actions)
+		table[state] = values
 	return table[state]
 
-func choose(state: String, action_count: int) -> int:
+func choose(state: String, action_count: int, first_action: int = 0) -> int:
 	if randf() < EXPLORATION:
-		return randi_range(0, action_count - 1)
+		return randi_range(first_action, action_count - 1)
 
 	var values := _values(state)
-	var best: Array[int] = [0]
-	for action in range(1, action_count):
+	var best: Array[int] = [first_action]
+	for action in range(first_action + 1, action_count):
 		if values[action] > values[best[0]]:
 			best = [action]
 		elif values[action] == values[best[0]]:
