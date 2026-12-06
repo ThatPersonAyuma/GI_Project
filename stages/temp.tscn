@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dj8q5l8emavkr"]
+
+[ext_resource type="PackedScene" uid="uid://cnd4vxrmegyg0" path="res://stages/Stage1/bomber.tscn" id="1_7t7s2"]
+[ext_resource type="PackedScene" uid="uid://c6remsrq5i0cu" path="res://characters/mc/mc.tscn" id="2_visvt"]
+
+[node name="Node2D" type="Node2D" unique_id=840917043]
+
+[node name="bomber" parent="." unique_id=2131255089 instance=ExtResource("1_7t7s2")]
+scale = Vector2(2, 2)
+
+[node name="MC" parent="." unique_id=1558161574 instance=ExtResource("2_visvt")]
+position = Vector2(118, 20)
+
+[node name="Camera2D" type="Camera2D" parent="MC" unique_id=15535735]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1571833831]
+offset_left = 161.0
+offset_top = -37.0
+offset_right = 194.0
+offset_bottom = 3.0

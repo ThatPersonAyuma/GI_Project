@@ -4,7 +4,7 @@ extends CharacterBody2D
 @onready var anim_player := $AnimationPlayer
 @export var MAX_HEALTH = 1000
 var health = MAX_HEALTH
-var can_be_hurt:=true
+@export var can_be_hurt:=true
 
 var chase_trans_id = -1
 var chase_trans_name = ""
@@ -35,7 +35,6 @@ const SPEED = 125.0
 const WALK_SPEED = 100.0
 
 func _ready() -> void:
-	print("Boss Position: ", global_position)
 	ready_times.resize(STATE_AMOUNT)
 	ready_times.fill(0)
 	STATE_WEIGHT = [
@@ -69,7 +68,6 @@ func _physics_process(delta: float) -> void:
 	pass
 	
 func _process(delta: float) -> void:
-	print("Position: ", self.global_position)
 	pass
 
 func decide_next(options: Array[Global.TransitionOption]):

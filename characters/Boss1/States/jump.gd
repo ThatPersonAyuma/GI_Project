@@ -18,6 +18,10 @@ func enter():
 	await boss.anim_player.animation_finished
 	transition("Wander")
 
+func teleport():
+	var target_pos = Global.aim_smart(boss)
+	boss.global_position = target_pos
+
 func update(delta: float):
 	pass
 	
@@ -26,3 +30,18 @@ func physics_update(delta: float):
 	
 func exit():
 	pass
+
+
+func _on_melee_area_body_entered(body: Node2D) -> void:
+	if (body==Global.Player):
+		print("Player in ",boss.chasing, boss.chase_trans_id==idx)
+		is_player_in = true
+		#boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
+		if (boss.chasing and boss.chase_trans_id==idx):
+			print("Emit")
+			Global.CHASING.emit(idx)
+	
+func _on_melee_area_body_exited(body: Node2D) -> void:
+	if (body==Global.Player):
+		is_player_in = false
+		#boss.STATE_WEIGHT[idx] -= IN_AREA_WEIGHT
