@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d21vekh0gbe45"]
+
+[ext_resource type="Script" uid="uid://bxjj17q4r0wqw" path="res://stages/prestage_evaluator.gd" id="1_t0heh"]
+
+[node name="Node" type="Node" unique_id=169449980]
+script = ExtResource("1_t0heh")

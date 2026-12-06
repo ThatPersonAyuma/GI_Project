@@ -1,0 +1,29 @@
+label stage_1_preboss
+MC: Hutan ini sudah penuh minyak sawit, dan habitat Badag terancam gara-gara ulahmu!
+Mitro: Alam hanya mengambil kembali apa yang dirampas! Rasakan amukanku!
+MC: (Sebelum masuk ke area genangan sawit, jalur mana yang kuambil?)
+
+- Terobos jalur pintas ber-minyak sawit
+	- Ambil getah penyerap di pinggir jalur [if {MitroNyawit.kesiapan_mc} >= 0.3]
+		set {MitroNyawit.kesiapan_mc} += 0.25
+		set {MitroNyawit.bahaya_area} = 0.65
+		MC: Aku melapisi sol sepatu dengan getah penyerap. Agak memakan waktu, tapi pijakan jauh lebih stabil.
+	- Lari lurus menerobos genangan
+		set {MitroNyawit.kesiapan_mc} -= 0.25
+		set {MitroNyawit.bahaya_area} = 0.90
+		MC: Gas penuh menerabas genangan! Licin banget, tapi aku harus cepat mengejarnya!
+- Menyusuri akar pohon tinggi
+	- Gunakan jalur akar tinggi yang aman
+		set {MitroNyawit.bahaya_area} = 0.20
+		set {MitroNyawit.kesiapan_mc} += 0.10
+		MC: Menyusuri akar besar di atas genangan. Lebih aman dari minyak dan panas.
+	- Coba melompat cepat antar dahan
+		set {MitroNyawit.bahaya_area} = 0.35
+		set {MitroNyawit.kesiapan_mc} -= 0.20
+		MC: Lompatan antar dahan hampir bikin terpeleset, tapi jaraknya memangkas waktu!
+
+[signal arg="eval_fuzzy_stage_1"]
+set {MitroNyawit.prestage1} = 1.0
+Narasi: {MitroNyawit.efek_boss}
+[signal arg="start_boss_stage_1"]
+jump stage_2_preboss

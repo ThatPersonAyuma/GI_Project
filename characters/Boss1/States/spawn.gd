@@ -22,7 +22,7 @@ enum SpawnType { BLUE_SLIME, BOMBER, RANDOM }
 var slime_pool: Array = []
 var bomber_pool: Array = []
 var idx: int = -1
-
+var is_player_in = false
 func _ready() -> void:
 	idx = Global.get_idx("Spawn")
 	var root_node := get_tree().current_scene
@@ -44,6 +44,13 @@ func _ready() -> void:
 		root_node.add_child.call_deferred(bomber)
 
 func enter() -> void:
+	if (not is_player_in):
+		print("transition to chase")
+		boss.chase_trans_name = "Spawn"
+		boss.chasing = true
+		boss.chase_trans_id = idx
+		call_deferred("transition", "Chase")
+		return
 	boss.anim_player.play(Global.ANIM_NAMES.SPAWN)
 	execute_spawn()
 	await boss.anim_player.animation_finished
@@ -141,4 +148,15 @@ func _on_pool_item_freed() -> void:
 	slime_pool = slime_pool.filter(func(s): return is_instance_valid(s))
 	bomber_pool = bomber_pool.filter(func(b): return is_instance_valid(b))
 	
-	
+func _on_range_area_body_entered(body: Node2D) -> void:
+	if (body==Global.Player):
+		print("Player range in ",boss.chasing,"id : ",boss.chase_trans_id, boss.chase_trans_id==idx)
+		is_player_in = true
+		#boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
+		if (boss.chasing and boss.chase_trans_id==idx):
+			print("Emit")
+			Global.CHASING.emit(idx)
+
+func _on_range_area_body_exited(body: Node2D) -> void:
+	if (body==Global.Player):
+		is_player_in = false

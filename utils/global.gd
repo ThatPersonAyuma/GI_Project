@@ -12,7 +12,7 @@ class TransitionOption:
 enum STATES {
 	ENTER=0,
 	WANDER=1,
-	EVADE=2,
+	DASH=2,
 	RANGE=3,
 	JUMP=4,
 	MELEE=5,
@@ -28,8 +28,8 @@ static func get_idx(name: String):
 			return STATES.ENTER
 		"Wander":
 			return STATES.WANDER
-		"Evade":
-			return STATES.EVADE
+		"Dash":
+			return STATES.DASH
 		"Range":
 			return STATES.RANGE
 		"Jump":
@@ -52,7 +52,7 @@ class ANIM_NAMES:
 	static var JUMP = "jump" 
 	static var SPAWN = "spawn" 
 	static var SPIT = "spit" 
-	static var EVADE = "evade" 
+	static var DASH = "dash" 
 	
 class BOSS_CONFIG:
 	static var DMG_FIRE_BALL = 20
@@ -62,6 +62,8 @@ class BOSS_CONFIG:
 	static var DUR_EXPLO_CHASE = 6
 	static var NUM_FIREBALL = 6
 	static var DMG_BLUE_SLIME = 10
+	static var NUM_OIL = 3
+	static var VAL_SLOW_OIL = 0.2
 signal CHASING(idx: int)
 static func aim_smart(boss, prediction_weight: float = 1.0):
 	if not is_instance_valid(Global.Player):
