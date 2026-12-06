@@ -1,0 +1,27 @@
+label stage_3_preboss
+Putri Yelena: Hati-hati! Dia memanggil sekutunya dan menyandera Badag!
+Mitro: Majulah kalau berani! Sekarang nyawa penjaga hutan ini ada di tanganku!
+MC: (Para Mitra mengepung dan Badag disandera. Bagaimana aku membuka celah?)
+
+- Pancing Mitra menjauh dari area sandera
+	- Lempar distraksi ke reruntuhan samping
+		set {MitroNyawit.tekanan_mitra} -= 0.35
+		MC: Ledakan distraksi menarik sebagian Mitra menjauh dari posisi Badag.
+	- Serang barisan Mitra secara frontal
+		set {MitroNyawit.tekanan_mitra} += 0.35
+		set {MitroNyawit.ancaman_badag} += 0.25
+		MC: Aku menerjang barisan Mitra—mereka makin rapat dan Mitro memperketat sandera Badag!
+- Cari jalur potong / posisi tinggi menuju Badag
+	- Menyelinap lewat celah bayangan reruntuhan
+		set {MitroNyawit.ancaman_badag} -= 0.35
+		set {MitroNyawit.tekanan_mitra} -= 0.10
+		MC: Aku mendekati sudut arena tanpa terlihat, posisi Badag sedikit lebih longgar.
+	- Melompat langsung ke tengah arena
+		set {MitroNyawit.ancaman_badag} += 0.35
+		set {MitroNyawit.tekanan_mitra} += 0.25
+		MC: Aku mendarat di tengah arena—semua mata langsung mengunci ke arahku dan Badag!
+
+[signal arg="eval_fuzzy_stage_3"]
+set {MitroNyawit.prestage3} = 1.0
+Narasi: {MitroNyawit.efek_boss}
+[signal arg="start_boss_stage_3"]

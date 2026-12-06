@@ -71,7 +71,7 @@ animations = [{
 size = Vector2(19, 20)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1426038399]
-modulate = Color(1, 1, 1, 0.74509805)
+modulate = Color(1, 1, 1, 0.6666667)
 sprite_frames = SubResource("SpriteFrames_hriw8")
 autoplay = "default"
 frame_progress = 0.91007686

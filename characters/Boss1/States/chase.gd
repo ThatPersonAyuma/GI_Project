@@ -9,7 +9,10 @@ func _ready() -> void:
 	Global.CHASING.connect(stop_chasing)
 	available_states = [
 		Global.TransitionOption.new("Melee", Global.get_idx("Melee")),
-		Global.TransitionOption.new("Wander", Global.get_idx("Wander")),
+		Global.TransitionOption.new("Jump", Global.get_idx("Jump")),
+		Global.TransitionOption.new("Range", Global.get_idx("Range")),
+		Global.TransitionOption.new("Spawn", Global.get_idx("Spawn")),
+		Global.TransitionOption.new("Spit", Global.get_idx("Spit")),
 	]
 	noise.seed = randi()
 	noise.frequency = 0.5 # Makin besar makin sering berkelok
@@ -19,12 +22,11 @@ func enter():
 	#boss.anim_player.play("")
 
 func update(delta: float):
-	pass
-	#think_timer -= delta
-	#if think_timer <= 0.0:
-		#thinking()
-		## Reset timer jika keputusan gagal / tetap di state ini
-		#think_timer = 0.2
+	think_timer -= delta
+	if think_timer <= 0.0:
+		thinking()
+		# Reset timer jika keputusan gagal / tetap di state ini
+		think_timer = 0.4
 	
 func physics_update(delta: float):
 	chasing_organic(delta)
@@ -51,15 +53,12 @@ func chasing_organic(delta: float) -> void:
 	
 	boss.velocity = final_dir * boss.SPEED
 	boss.move_and_slide()
-#func thinking():
-	#var next = boss.decide_next(available_states)
-	#
-	## Pastikan tidak transisi ke state yang sedang aktif (misal nama state ini "Idle" / "Wander")
-	#if next != null and next != name:
-		#transition(next)
-	#if ()
-	#if (boss.):
-		#Global.TransitionOption.new("Wander", Global.get_idx("Wander")),
+func thinking():
+	var next = boss.decide_next(available_states)
+	
+	# Pastikan tidak transisi ke state yang sedang aktif (misal nama state ini "Idle" / "Wander")
+	if next != null and next != name:
+		transition(next)
 	
 func stop_chasing(idx):
 	if (boss.chasing):
