@@ -66,4 +66,4 @@ func stop_chasing(idx):
 		var now: float = Time.get_unix_time_from_system()
 		boss.ready_times[idx] = now + boss.COOLDOWN_DURATIONS[idx]
 		transition(boss.chase_trans_name)
-		var chasing = false
+		boss.chasing = false

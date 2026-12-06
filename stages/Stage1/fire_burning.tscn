@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bx7vv0qykdr03"]
 
 [ext_resource type="Texture2D" uid="uid://bda73k5o0ngqj" path="res://assets/boss/stage1/fire_burning.png" id="1_yproh"]
+[ext_resource type="Script" uid="uid://cyqguv6nm4gf4" path="res://stages/Stage1/fire_burning.gd" id="2_barma"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_barma"]
 atlas = ExtResource("1_yproh")
@@ -66,7 +67,21 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cfrw"]
+size = Vector2(19, 20)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1426038399]
 modulate = Color(1, 1, 1, 0.74509805)
 sprite_frames = SubResource("SpriteFrames_hriw8")
-frame_progress = 0.17214686
+autoplay = "default"
+frame_progress = 0.91007686
+script = ExtResource("2_barma")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=436751641]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1114270107]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_1cfrw")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
