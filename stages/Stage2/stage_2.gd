@@ -8,9 +8,19 @@ const MELEE_DAMAGE := 9
 @onready var sprite: AnimatedSprite2D = $MC/AnimatedSprite2D
 @onready var melee_shape: CollisionShape2D = $MC/MeleeArea/CollisionShape2D
 @onready var camera: Camera2D = $Camera2D
+@onready var player_hp_bar: ProgressBar = $"PlayerHUD/Health HP"
+@onready var boss_hp_bar: ProgressBar = $StageHUD/Layout/BossStatus/BossHP
+@onready var attack_label: Label = $StageHUD/Layout/BossStatus/Attack
+@onready var round_label: Label = $StageHUD/Layout/BossStatus/Status
+@onready var result_label: Label = $StageHUD/Layout/Result
 var melee_resolved := false
 
 func _ready() -> void:
+	$"PlayerHUD/mana bar".hide()
+	player_hp_bar.max_value = mc.health
+	player_hp_bar.value = mc.health
+	boss_hp_bar.max_value = boss.boss_hp
+	boss_hp_bar.value = boss.boss_hp
 	get_viewport().size_changed.connect(_fit_camera)
 	_fit_camera()
 
@@ -27,13 +37,17 @@ func _physics_process(_delta: float) -> void:
 	var finished: bool = health <= 0 or boss.boss_hp <= 0
 	if finished:
 		mc.can_move = false
-		$HUD/Result.text = "MITRO KALAH" if boss.boss_hp <= 0 else "PEMAIN KALAH"
-	$HUD/Result.visible = finished
+		result_label.text = "MITRO KALAH" if boss.boss_hp <= 0 else "PEMAIN KALAH"
+	result_label.visible = finished
 	var attack_name: String = boss.ACTION_NAMES[boss.action] if boss.action >= 0 else "Bersiap"
 	if boss.fsm.current_state.name == &"Recovery":
 		attack_name = "Celah serang"
-	$HUD/Health.text = "HP %d     MITRO %d     |     %s" % [health, boss.boss_hp, attack_name]
-	$HUD/Status.text = "%s   |   Bersih %d/%d ronde   |   Update %d   |   Reward %.2f" % [boss.state, boss.recent_rounds.count(true), boss.recent_rounds.size(), boss.updates, boss.last_reward]
+	elif boss.fsm.current_state.name == &"Dash":
+		attack_name = "Mitro dash"
+	player_hp_bar.value = health
+	boss_hp_bar.value = boss.boss_hp
+	attack_label.text = attack_name
+	round_label.text = "Bersih %d/%d  |  Update %d" % [boss.recent_rounds.count(true), boss.PERFORMANCE_WINDOW, boss.updates]
 	if not finished:
 		_check_melee_hit()
 

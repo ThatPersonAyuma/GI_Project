@@ -2,14 +2,16 @@ extends State
 
 @onready var boss = $"../.."
 var remaining := 0.0
+var dash_planned := false
 
 func enter() -> void:
 	boss.begin_round()
 	boss.hide_attack_markers()
-	remaining = boss.WANDER_TIME
+	dash_planned = boss.wants_dash()
+	remaining = boss.WANDER_BEFORE_DASH if dash_planned else boss.WANDER_TIME
 
 func physics_update(delta: float) -> void:
 	boss.wander(delta)
 	remaining -= delta
 	if remaining <= 0.0:
-		transition(boss.attack_state_name())
+		transition("Dash" if dash_planned and boss.wants_dash() else boss.attack_state_name())

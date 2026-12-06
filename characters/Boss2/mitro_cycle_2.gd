@@ -5,8 +5,13 @@ const EFFECT_FRAME_SIZE := 96
 enum Effect { STONE, STOMP, ROCKFALL }
 enum Attack { FALLING_STONE, STOMP, LINE, CROSS }
 const BOUNDS := Rect2(239, 134, 480, 470)
-const WANDER_SPEED := 72.0
+const WANDER_SPEED := 104.0
 const WANDER_TIME := 0.65
+const WANDER_BEFORE_DASH := 0.28
+const DASH_MIN_DISTANCE := 135.0
+const DASH_SPEED := 315.0
+const DASH_WARNING := 0.12
+const DASH_DURATION := 0.24
 const RECOVERY_TIME := 1.1
 const ROCKFALL_ATTACK_END := 2.1
 const ATTACK_WARNING := 0.55
@@ -24,8 +29,8 @@ const ROCKFALL_COOLDOWN_ROUNDS := 2
 const CLEAN_ROUNDS_FOR_ROCKFALL := 2
 const ATTACK_STATES := ["BatuJatuh", "Hentakan", "BatuBerderet", "RetakanSilang"]
 const ACTION_NAMES := [
-	"Batu jatuh", "Hentakan", "Batu berderet", "Retakan silang",
-	"Batu jatuh + guguran", "Hentakan + guguran", "Batu berderet + guguran", "Retakan silang + guguran",
+	"Emas jatuh", "Hentakan emas", "Emas berderet", "Retakan emas silang",
+	"Emas jatuh + guguran", "Hentakan emas + guguran", "Emas berderet + guguran", "Retakan emas silang + guguran",
 ]
 const PRIMARY_RADII := [58.0, 116.0, 40.0, 41.0]
 const PRIMARY_DAMAGE := [16, 16, 11, 17]
@@ -58,6 +63,7 @@ var rockfall_center := Vector2.ZERO
 var next_rockfall_impact := ROCKFALL_WARNING
 var last_reward := 0.0
 var updates := 0
+var dash_ready_round := 0
 var dash_count := 0
 var previous_dash_time := 0.0
 var time_at_range := 0.0
@@ -84,6 +90,9 @@ func wander(delta: float) -> void:
 	var approach := clampf((offset.length() - 112.0) / 55.0, -1.0, 1.0)
 	velocity = (strafe * 0.75 + toward * approach).limit_length() * WANDER_SPEED
 	move_and_slide()
+
+func wants_dash() -> bool:
+	return updates >= dash_ready_round and global_position.distance_to(target.global_position) >= DASH_MIN_DISTANCE
 
 func take_damage(amount: int) -> void:
 	if not is_instance_valid(target) or action < 0 or boss_hp <= 0 or player_hp() <= 0 or amount <= 0:
