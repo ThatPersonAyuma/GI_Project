@@ -2,7 +2,8 @@ extends CharacterBody2D
 
 @onready var anim_player = $AnimationPlayer
 @onready var anim_sprite = $AnimatedSprite2D
-@onready var health := 100
+@export var MAX_HEALTH := 100 
+var health := 100
 var slowed_val = 0 
 const SPEED := 150.0
 const DASH_SPEED_MULTIPLIER := 2.5
@@ -57,6 +58,8 @@ func _ready():
 	Global.Player = self
 	anim_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	print("player position: ", global_position)
+	health = MAX_HEALTH
+	Global.mc_loaded.emit()
 
 func _physics_process(delta: float) -> void:
 	dash_remaining = maxf(0.0, dash_remaining - delta)
@@ -163,6 +166,7 @@ func take_damage(dmg):
 	health-=dmg
 	if (health<=0):
 		print("kalah")
+	Global.mc_health_change.emit(health)
 
 func take_slow(slow_value: float):
 	slowed_val = max(slowed_val, slow_value)

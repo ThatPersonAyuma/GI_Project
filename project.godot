@@ -12,7 +12,7 @@ config_version=5
 
 config/name="GI_Project"
 run/main_scene="uid://cgc4hmmlibmej"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 <<<<<<<HEADrun/main_scene="uid://cgc4hmmlibmej"
 
