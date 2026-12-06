@@ -23,7 +23,7 @@ MC: (Mitro mulai membaca ritme seranganku. Apa langkahku sebelum bentrok?)
 [signal arg="efs_2"]
 
 [signal: eval_fuzzy_stage_2]
-set {prestage1} = 1.0
+set {MitroNyawit.prestage2} = 1.0
 Narasi: {MitroNyawit.efek_boss}
 [signal: start_boss_stage_2]
 jump stage_3_preboss
