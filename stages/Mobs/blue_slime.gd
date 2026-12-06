@@ -11,6 +11,17 @@ signal finished # Sinyal ke Boss saat slime mati dan kembali ke pool
 @export var SPEED: float = 85.0
 @export var attack_cooldown: float = 1.0
 
+@export_group("Steering")
+@export var chase_radius: float = 300.0       # Player lebih dekat dari ini -> seek, selain itu wander
+@export var wander_speed_ratio: float = 0.6   # Kecepatan wander = SPEED * ratio
+@export var wander_interval: float = 0.6      # Detik antar perubahan arah wander
+@export var separation_radius: float = 40.0
+@export var separation_weight: float = 2.5
+
+const MOB_GROUP := &"mobs"
+var wander_velocity := Vector2.ZERO
+var wander_timer: float = 0.0
+
 var health: int = 0
 var is_active: bool = false
 var is_attacking: bool = false
@@ -25,6 +36,13 @@ class AnimName:
 	const DEATH = "death"
 
 func _ready() -> void:
+	# body_exited belum disambung di blue_slime.tscn (lava_slime.tscn tidak punya sambungan sama sekali),
+	# sehingga player_in_trigger tidak pernah kembali false dan slime terus menyerang di tempat.
+	var trigger: Area2D = $Trigger
+	if not trigger.body_entered.is_connected(_on_trigger_body_entered):
+		trigger.body_entered.connect(_on_trigger_body_entered)
+	if not trigger.body_exited.is_connected(_on_trigger_body_exited):
+		trigger.body_exited.connect(_on_trigger_body_exited)
 	# Nonaktifkan saat pertama kali masuk pool
 	end()
 
@@ -40,13 +58,24 @@ func _physics_process(delta: float) -> void:
 		attack()
 		return
 
-	# Kejar player jika sedang tidak menyerang
-	if not is_attacking and is_instance_valid(Global.Player):
-		var dir := global_position.direction_to(Global.Player.global_position)
-		velocity = dir * SPEED
-		move_and_slide()
-	else:
+	if is_attacking:
 		velocity = Vector2.ZERO
+		return
+
+	# Steering: seek kalau player dekat, wander kalau jauh, plus separation antar mob
+	var desired := Vector2.ZERO
+	if is_instance_valid(Global.Player) and global_position.distance_to(Global.Player.global_position) <= chase_radius:
+		desired = Steering.seek(global_position, Global.Player.global_position, SPEED)
+	else:
+		wander_timer -= delta
+		if wander_timer <= 0.0:
+			wander_velocity = Steering.wander(wander_velocity, SPEED * wander_speed_ratio)
+			wander_timer = wander_interval
+		desired = wander_velocity
+
+	desired += Steering.separation(self, MOB_GROUP, separation_radius) * SPEED * separation_weight
+	velocity = desired.limit_length(SPEED)
+	move_and_slide()
 
 # Dipanggil oleh Boss saat men-spawn slime dari pool
 func setup(start_pos: Vector2) -> void:
@@ -57,6 +86,9 @@ func setup(start_pos: Vector2) -> void:
 	is_dead = false
 	player_in_trigger = false
 	cooldown_timer = 0.0
+	wander_velocity = Vector2.ZERO
+	wander_timer = 0.0
+	add_to_group(MOB_GROUP)
 
 	visible = true
 	main_collider.set_deferred("disabled", false)
@@ -69,6 +101,7 @@ func end() -> void:
 	is_attacking = false
 	visible = false
 	velocity = Vector2.ZERO
+	remove_from_group(MOB_GROUP)
 	anim.stop()
 	main_collider.set_deferred("disabled", true)
 	trigger_shape.set_deferred("disabled", true)
@@ -117,6 +150,7 @@ func die() -> void:
 	is_dead = true
 	is_attacking = false
 	velocity = Vector2.ZERO
+	remove_from_group(MOB_GROUP)
 	main_collider.set_deferred("disabled", true)
 	trigger_shape.set_deferred("disabled", true)
 
