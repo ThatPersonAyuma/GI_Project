@@ -44,7 +44,6 @@ func _physics_process(delta: float) -> void:
 		moving()
 	
 func get_idle_key_name()->String:
-	return AnimKeys.IDLE+"_l"
 	match current_face:
 		SIDE.TOP:
 			return AnimKeys.IDLE+"_t"
@@ -60,22 +59,18 @@ func moving():
 	var direction_x := Input.get_axis("move_left", "move_right")
 	if direction_x:
 		velocity.x = direction_x * SPEED
-		if (direction_x==-1):
+		if (direction_x < 0):
 			current_face=SIDE.LEFT
 			key_name=AnimKeys.RUN+"_l"
-			if (not anim_sprite.flip_h):
-				anim_sprite.flip_h = true
 		else:
 			current_face=SIDE.RIGHT
 			key_name=AnimKeys.RUN+"_r"
-			if (anim_sprite.flip_h):
-				anim_sprite.flip_h = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	var direction_y := Input.get_axis("move_up", "move_down")
 	if direction_y:
 		velocity.y = direction_y * SPEED
-		if (direction_y==-1):
+		if (direction_y < 0):
 			current_face=SIDE.TOP
 			key_name=AnimKeys.RUN+"_t"
 		else:
