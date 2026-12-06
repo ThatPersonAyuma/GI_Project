@@ -14,7 +14,7 @@ func enter():
 		print("transition to chase")
 		boss.chase_trans_name = "Melee"
 		boss.chasing = true
-		boss.chase_trans_id=idx
+		boss.chase_trans_id = idx
 		call_deferred("transition", "Chase")
 		return
 	boss.anim_player.play(Global.ANIM_NAMES.MELEE)
@@ -56,7 +56,7 @@ func _on_melee_attack_body_entered(body: Node2D) -> void:
 
 func _on_melee_area_body_entered(body: Node2D) -> void:
 	if (body==Global.Player):
-		print("Player in ",boss.chasing, boss.chase_trans_id==idx)
+		print("Player melee area in ",boss.chasing, boss.chase_trans_id==idx)
 		is_player_in = true
 		#boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
 		if (boss.chasing and boss.chase_trans_id==idx):

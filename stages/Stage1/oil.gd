@@ -18,9 +18,10 @@ func _ready():
 	monitoring = false
 
 	for fire in fires:
-		fire.sprite_frames = fires[0].sprite_frames
-		fire.speed_scale = randf_range(0.85, 1.15)
-		fire.play("default")
+		if (fire is AnimatedSprite2D):
+			fire.sprite_frames = fires[0].sprite_frames
+			fire.speed_scale = randf_range(0.85, 1.15)
+			fire.play("default")
 		fire.visible = false
 
 	duration = Global.BOSS_CONFIG.DUR_OIL
@@ -65,8 +66,6 @@ func set_fire(on_fire: bool):
 
 	for fire in fires:
 		fire.visible = on_fire
-
-	$Node/TextureRect.visible = on_fire
 
 
 func reset():

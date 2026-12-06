@@ -10,8 +10,9 @@
 position = Vector2(-263, -229)
 
 [node name="MC" parent="." unique_id=1558161574 instance=ExtResource("1_pfjju")]
-position = Vector2(129, 234)
+position = Vector2(179, 219)
 
 [node name="Camera2D" type="Camera2D" parent="MC" unique_id=1018443633]
 
 [node name="Boss1" parent="." unique_id=2146386389 instance=ExtResource("2_ayd5p")]
+position = Vector2(174, -113)
