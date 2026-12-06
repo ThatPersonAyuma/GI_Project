@@ -7,8 +7,10 @@ const COLLISION_MASK := 11 # World geometry and enemy bodies.
 
 var direction := Vector2.ZERO
 var distance_left := 0.0
+var shooter: Node
 
-func launch(origin: Vector2, aim: Vector2) -> void:
+func launch(origin: Vector2, aim: Vector2, player: Node = null) -> void:
+	shooter = player
 	global_position = origin
 	direction = aim.normalized()
 	global_rotation = direction.angle()
@@ -21,7 +23,10 @@ func _physics_process(delta: float) -> void:
 	var hit := get_world_2d().direct_space_state.intersect_ray(ray)
 	if not hit.is_empty():
 		var body: Object = hit.collider
-		if body.has_method("take_damage"):
+		if is_instance_valid(shooter):
+			if shooter.deal_attack_damage(body, damage):
+				shooter.restore_attack_energy()
+		elif body.has_method("take_damage"):
 			body.take_damage(damage)
 		queue_free()
 		return

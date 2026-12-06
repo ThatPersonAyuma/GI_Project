@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var anim_player = $AnimationPlayer
 @onready var anim_sprite = $AnimatedSprite2D
+@onready var melee_shape: CollisionShape2D = $MeleeArea/CollisionShape2D
 @onready var health := 100
 var slowed_val = 0 
 const SPEED := 150.0
@@ -9,6 +10,14 @@ const DASH_SPEED_MULTIPLIER := 2.5
 const DASH_DURATION := 0.22
 const ARROW_SCENE := preload("res://characters/mc/projectiles/arrow.tscn")
 const SHOOT_RELEASE_FRAME := 9
+const MELEE_IMPACT_FRAME := 4
+const MELEE_DAMAGE := 15
+const ENEMY_COLLISION_LAYER := 8
+const MAX_ENERGY := 100.0
+const ENERGY_REGEN := 26.0
+const ATTACK_ENERGY_COST := 15.0
+const DASH_ENERGY_COST := 24.0
+const HIT_ENERGY_REFUND := 7.0
 const SHOOT_CLIPS: Dictionary[Vector2i, String] = {
 	Vector2i.UP: "shoot_t",
 	Vector2i(1, -1): "shoot_tr",
@@ -23,6 +32,8 @@ var can_move: bool = true
 var can_take_damage := true
 var action_playing := false
 var arrow_pending := false
+var melee_pending := false
+var energy := MAX_ENERGY
 var shoot_direction := Vector2i.DOWN
 var dash_remaining := 0.0
 var dash_direction := Vector2.ZERO
@@ -60,8 +71,15 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	dash_remaining = maxf(0.0, dash_remaining - delta)
-	if action_playing or not can_move:
+	if health <= 0:
 		return
+	if action_playing:
+		_check_melee_hit()
+		return
+	if not can_move:
+		return
+	if dash_remaining <= 0.0:
+		energy = minf(MAX_ENERGY, energy + ENERGY_REGEN * delta)
 
 	var aim_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if dash_remaining <= 0.0 and aim_input != Vector2.ZERO:
@@ -72,22 +90,26 @@ func _physics_process(delta: float) -> void:
 	var direction_suffix := get_idle_key_name().right(2)
 	match current_action:
 		ACTIONS.MELEE:
-			_play_action("melee" + direction_suffix)
+			if _spend_energy(ATTACK_ENERGY_COST):
+				_play_action("melee" + direction_suffix)
+				return
 		ACTIONS.RANGE:
-			_play_action(SHOOT_CLIPS[shoot_direction])
+			if _spend_energy(ATTACK_ENERGY_COST):
+				_play_action(SHOOT_CLIPS[shoot_direction])
+				return
 		ACTIONS.CAST:
 			_play_action("spellcast" + direction_suffix)
+			return
 		ACTIONS.DASH:
-			if dash_remaining <= 0.0:
+			if dash_remaining <= 0.0 and _spend_energy(DASH_ENERGY_COST):
 				dash_direction = Vector2(shoot_direction).normalized()
 				dash_remaining = DASH_DURATION
-			moving()
-		_:
-			moving()
+	moving()
 	
 func _play_action(clip: String) -> void:
 	action_playing = true
 	arrow_pending = current_action == ACTIONS.RANGE
+	melee_pending = current_action == ACTIONS.MELEE
 	velocity = Vector2.ZERO
 
 	anim_player.play(clip)
@@ -96,6 +118,7 @@ func _play_action(clip: String) -> void:
 
 	await anim_sprite.animation_finished
 	arrow_pending = false
+	melee_pending = false
 	action_playing = false
 	
 func _on_sprite_frame_changed() -> void:
@@ -105,7 +128,47 @@ func _on_sprite_frame_changed() -> void:
 	arrow_pending = false
 	var arrow := ARROW_SCENE.instantiate()
 	get_parent().add_child(arrow)
-	arrow.launch(global_position, Vector2(shoot_direction))
+	arrow.launch(global_position, Vector2(shoot_direction), self)
+
+func _spend_energy(cost: float) -> bool:
+	if energy < cost:
+		return false
+	energy -= cost
+	return true
+
+func restore_attack_energy() -> void:
+	energy = minf(MAX_ENERGY, energy + HIT_ENERGY_REFUND)
+
+func deal_attack_damage(enemy: Object, amount: int) -> bool:
+	if not enemy.has_method("take_damage"):
+		return false
+
+	# Phase 2 keeps its encounter HP in boss_hp. Other enemies expose health.
+	var health_property := &"health"
+	var previous_health: Variant = enemy.get(health_property)
+	if previous_health == null:
+		health_property = &"boss_hp"
+		previous_health = enemy.get(health_property)
+	enemy.take_damage(amount)
+	if previous_health == null or not is_instance_valid(enemy):
+		return false
+	return enemy.get(health_property) < previous_health
+
+func _check_melee_hit() -> void:
+	if not melee_pending or anim_sprite.frame < MELEE_IMPACT_FRAME:
+		return
+
+	melee_pending = false
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = melee_shape.shape
+	query.transform = melee_shape.global_transform
+	query.collision_mask = ENEMY_COLLISION_LAYER
+	var damage_confirmed := false
+	for hit in get_world_2d().direct_space_state.intersect_shape(query):
+		if deal_attack_damage(hit.collider, MELEE_DAMAGE):
+			damage_confirmed = true
+	if damage_confirmed:
+		restore_attack_energy()
 
 func get_idle_key_name()->String:
 	match current_face:
@@ -158,10 +221,13 @@ func _handle_input():
 			break
 	
 func take_damage(dmg):
-	if not can_take_damage:
+	if not can_take_damage or health <= 0 or dmg <= 0:
 		return
-	health-=dmg
-	if (health<=0):
+	health = maxi(0, health - dmg)
+	if health == 0:
+		can_move = false
+		arrow_pending = false
+		melee_pending = false
 		print("kalah")
 
 func take_slow(slow_value: float):

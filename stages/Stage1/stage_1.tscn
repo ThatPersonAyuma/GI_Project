@@ -4,7 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://c6remsrq5i0cu" path="res://characters/mc/mc.tscn" id="1_pfjju"]
 [ext_resource type="PackedScene" uid="uid://dovpf8s0qks16" path="res://characters/Boss1/boss_1.tscn" id="2_ayd5p"]
 
+[ext_resource type="Script" path="res://stages/Stage1/stage_1.gd" id="3_combat"]
+[ext_resource type="PackedScene" path="res://stages/HUD/HUD.tscn" id="4_hud"]
+
 [node name="Stage1" type="Node2D" unique_id=1247086850]
+script = ExtResource("3_combat")
 
 [node name="Stage1Map" parent="." unique_id=792131227 instance=ExtResource("1_ayd5p")]
 position = Vector2(-263, -229)
@@ -16,3 +20,51 @@ position = Vector2(179, 219)
 
 [node name="Boss1" parent="." unique_id=2146386389 instance=ExtResource("2_ayd5p")]
 position = Vector2(174, -113)
+
+[node name="PlayerHUD" parent="." instance=ExtResource("4_hud")]
+offset = Vector2(0, -33)
+
+[node name="StageHUD" type="CanvasLayer" parent="."]
+
+[node name="Layout" type="Control" parent="StageHUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BossName" type="Label" parent="StageHUD/Layout"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -254.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 38.0
+text = "Mitro"
+horizontal_alignment = 1
+
+[node name="BossHP" type="ProgressBar" parent="StageHUD/Layout"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -254.0
+offset_top = 40.0
+offset_right = -20.0
+offset_bottom = 56.0
+mouse_filter = 2
+show_percentage = false
+
+[node name="Result" type="Label" parent="StageHUD/Layout"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -24.0
+offset_right = 185.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 29
+horizontal_alignment = 1
+vertical_alignment = 1
