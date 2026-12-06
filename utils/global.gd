@@ -81,3 +81,8 @@ static func aim_smart(boss, prediction_weight: float = 1.0):
 	var predicted_pos: Vector2 = player_pos + lead_offset
 	
 	return predicted_pos
+
+signal mc_health_change(current_amount: float)
+signal mc_energy_change(current_amount: float)
+
+signal mc_loaded

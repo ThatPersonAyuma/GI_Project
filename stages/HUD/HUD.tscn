@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://ce1oy2xd8n72g"]
 
+[ext_resource type="Script" uid="uid://c8e4prnl3j3br" path="res://stages/HUD/hud.gd" id="1_64clq"]
 [ext_resource type="Texture2D" uid="uid://b6b6ohqccy07t" path="res://assets/mc/MC avatar.png" id="1_vl0yc"]
 [ext_resource type="Texture2D" uid="uid://c7x33trs6wu14" path="res://assets/Background Music/itembox.png" id="2_64clq"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=41441278]
+script = ExtResource("1_64clq")
 
 [node name="Control" type="Control" parent="." unique_id=805770815]
 layout_mode = 3
@@ -29,15 +31,16 @@ layout_mode = 2
 texture = ExtResource("1_vl0yc")
 expand_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1016627432]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=1016627432]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Health HP" type="ProgressBar" parent="Control/MarginContainer/VBoxContainer" unique_id=1537155301]
+[node name="Health HP" type="ProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1537155301]
 self_modulate = Color(1, 0, 0, 1)
 layout_mode = 2
 value = 30.0
 
-[node name="Energy bar" type="ProgressBar" parent="Control/MarginContainer/VBoxContainer" unique_id=27237747]
+[node name="Energy bar" type="ProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer" unique_id=27237747]
 self_modulate = Color(1, 1, 0, 1)
 layout_mode = 2
 value = 20.0
