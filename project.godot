@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Dialogic="*uid://ds2q0uclmolvu"
 Global="*uid://csn68a0cdo45c"
+Dialogic="*uid://ds2q0uclmolvu"
 
 [dialogic]
 
@@ -49,15 +49,6 @@ layout/style_directory={
 glossary/default_case_sensitive=true
 layout/style_list=["res://cutscenes/style.tres"]
 layout/default_style="res://cutscenes/style.tres"
-variables={
-"MitroNyawit": {
-"adaptasi_mitro": 10,
-"efek_boss": "Anda Mendapatkan Berkah"
-},
-"prestage1": 0,
-"prestage2": 0,
-"prestage3": 0
-}
 
 [display]
 
@@ -65,10 +56,6 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/scale=2.0
 window/stretch/scale_mode="integer"
-
-[dotnet]
-
-project/assembly_name="GI_Project"
 
 [editor_plugins]
 

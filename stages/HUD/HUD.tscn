@@ -1,15 +1,89 @@
 [gd_scene format=3 uid="uid://ce1oy2xd8n72g"]
 
+[ext_resource type="Script" uid="uid://c8e4prnl3j3br" path="res://stages/HUD/hud.gd" id="1_64clq"]
+[ext_resource type="Texture2D" uid="uid://b6b6ohqccy07t" path="res://assets/mc/MC avatar.png" id="1_vl0yc"]
+[ext_resource type="Texture2D" uid="uid://c7x33trs6wu14" path="res://assets/Background Music/itembox.png" id="2_64clq"]
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=41441278]
+script = ExtResource("1_64clq")
 
-[node name="Health HP" type="ProgressBar" parent="." unique_id=1537155301]
-offset_left = 35.0
-offset_top = 61.0
-offset_right = 216.0
-offset_bottom = 88.0
+[node name="Control" type="Control" parent="." unique_id=805770815]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 38.0
+offset_right = 362.0
+offset_bottom = 99.0
 
-[node name="mana bar" type="ProgressBar" parent="." unique_id=27237747]
-offset_left = 44.0
-offset_top = 136.0
-offset_right = 207.0
-offset_bottom = 163.0
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1847668266]
+layout_mode = 0
+offset_right = 297.0
+offset_bottom = 58.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer" unique_id=1337423782]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=2016946917]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/MarginContainer/HBoxContainer/PanelContainer" unique_id=140063096]
+layout_mode = 2
+texture = ExtResource("1_vl0yc")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=1016627432]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Health HP" type="ProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1537155301]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+value = 30.0
+
+[node name="Energy bar" type="ProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer" unique_id=27237747]
+self_modulate = Color(1, 1, 0, 1)
+layout_mode = 2
+value = 20.0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2070184122]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 391.0
+offset_top = 572.0
+offset_right = -474.0
+offset_bottom = -46.0
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1853435370]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer" unique_id=1437270083]
+layout_mode = 2
+
+[node name="itembox1" type="PanelContainer" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=151592374]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/itembox1" unique_id=433417744]
+layout_mode = 2
+texture = ExtResource("2_64clq")
+
+[node name="itembox2" type="PanelContainer" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=1895896917]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/itembox2" unique_id=707927172]
+layout_mode = 2
+texture = ExtResource("2_64clq")
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=1500694639]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/PanelContainer" unique_id=1690830290]
+layout_mode = 2
+texture = ExtResource("2_64clq")
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=1123067538]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/PanelContainer2" unique_id=1052799480]
+layout_mode = 2
+texture = ExtResource("2_64clq")

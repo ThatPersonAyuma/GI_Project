@@ -40,6 +40,7 @@ func _ready() -> void:
 		Global.TransitionOption.new("Melee", Global.get_idx("Melee")),
 		Global.TransitionOption.new("Spawn", Global.get_idx("Spawn")),
 		Global.TransitionOption.new("Spit", Global.get_idx("Spit")),
+		Global.TransitionOption.new("Dash", Global.get_idx("Dash")),
 	]
 func enter() -> void:
 	print("From Wander")
