@@ -136,6 +136,7 @@ func take_damage(amount: int) -> void:
 		return
 
 	health = max(0, health - amount)
+	_flash_hit()
 	if health <= 0:
 		die()
 	else:
@@ -145,6 +146,13 @@ func take_damage(amount: int) -> void:
 			await anim.animation_finished
 			if is_active and not is_dead and not is_attacking:
 				anim.play(AnimName.DEFAULT)
+
+## Kedip putih tiap kena hit. Animasi hurt dilewati saat slime sedang menyerang,
+## jadi tanpa ini pukulan dari jarak dekat terlihat tidak berefek.
+func _flash_hit() -> void:
+	var sprite: CanvasItem = $AnimatedSprite2D
+	sprite.modulate = Color(2.0, 2.0, 2.0)
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.15)
 
 func die() -> void:
 	is_dead = true

@@ -1,0 +1,79 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://characters/Boss3/boss_3.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/boss/stage3/phase_3_129x129.png" id="3"]
+[ext_resource type="Script" path="res://addons/finite_state_machine/finite_state_machine.gd" id="4"]
+[ext_resource type="Script" path="res://characters/Boss3/States/enter.gd" id="5"]
+[ext_resource type="Script" path="res://characters/Boss3/States/wander.gd" id="6"]
+[ext_resource type="Script" path="res://characters/Boss3/States/spawn_minions.gd" id="7"]
+[ext_resource type="Script" path="res://characters/Boss3/States/phase_change.gd" id="8"]
+[ext_resource type="Script" path="res://characters/Boss3/States/meteor_rain.gd" id="9"]
+[ext_resource type="Script" path="res://characters/Boss3/States/exit.gd" id="10"]
+[ext_resource type="PackedScene" path="res://stages/Mobs/blue_slime.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://stages/Stage1/bomber.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://stages/Mobs/lava_slime.tscn" id="13"]
+
+[sub_resource type="CircleShape2D" id="BodyShape"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="ContactShape"]
+radius = 36.0
+
+[node name="Boss3" type="CharacterBody2D"]
+texture_filter = 1
+collision_layer = 8
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1")
+texture_phase_1 = ExtResource("3")
+texture_phase_2 = ExtResource("3")
+
+[node name="BodyCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("BodyShape")
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+position = Vector2(0, 10)
+shape = SubResource("ContactShape")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("3")
+
+[node name="FiniteStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4")
+initial_state = NodePath("Enter")
+
+[node name="Enter" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("5")
+
+[node name="Wander" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("6")
+
+[node name="SpawnAntek" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("7")
+move = 0
+minion_scenes = Array[PackedScene]([ExtResource("11"), ExtResource("12")])
+pool_sizes = Array[int]([6, 3])
+count_ranges = Array[Vector2i]([Vector2i(2, 3), Vector2i(1, 1)])
+
+[node name="PhaseChange" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("8")
+
+[node name="MeteorRain" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("9")
+
+[node name="SpawnLava" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("7")
+move = 2
+minion_scenes = Array[PackedScene]([ExtResource("13")])
+pool_sizes = Array[int]([6])
+count_ranges = Array[Vector2i]([Vector2i(2, 3)])
+
+[node name="Exit" type="Node" parent="FiniteStateMachine"]
+script = ExtResource("10")
