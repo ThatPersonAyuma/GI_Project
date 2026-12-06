@@ -222,11 +222,15 @@ func _handle_input():
 		if InputMap.has_action(key_action.name) and Input.is_action_just_pressed(key_action.name):
 			current_action = key_action.action
 			break
-	
+func hit_effect():
+	var tween = create_tween()
+	tween.tween_property(anim_sprite, "modulate", Color.RED, 0.05)
+	tween.tween_property(anim_sprite, "modulate", Color.WHITE, 0.15)
 func take_damage(dmg):
 	if not can_take_damage or health <= 0 or dmg <= 0:
 		return
 	health = maxi(0, health - dmg)
+	hit_effect()
 	if health == 0:
 		can_move = false
 		arrow_pending = false

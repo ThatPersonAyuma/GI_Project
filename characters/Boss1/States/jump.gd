@@ -2,7 +2,7 @@ extends State
 @onready var boss := $"../.."
 var is_player_in:=false
 var idx = -1
-
+var IN_AREA_WEIGHT = 4
 func _ready() -> void:
 	idx = Global.get_idx("Jump")
 
@@ -44,7 +44,7 @@ func _on_range_area_body_entered(body: Node2D) -> void:
 	if (body==Global.Player):
 		print("Player range in ",boss.chasing,"id : ",boss.chase_trans_id, boss.chase_trans_id==idx)
 		is_player_in = true
-		#boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
+		boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
 		if (boss.chasing and boss.chase_trans_id==idx):
 			print("Emit")
 			Global.CHASING.emit(idx)
@@ -52,3 +52,4 @@ func _on_range_area_body_entered(body: Node2D) -> void:
 func _on_range_area_body_exited(body: Node2D) -> void:
 	if (body==Global.Player):
 		is_player_in = false
+		boss.STATE_WEIGHT[idx] -= IN_AREA_WEIGHT

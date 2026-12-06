@@ -18,7 +18,7 @@ enum SpawnType { BLUE_SLIME, BOMBER, RANDOM }
 @export var bomber_count_range := Vector2i(1, 2) # Jumlah bomber per sekali spawn
 
 @export var spawn_radius: float = 45.0
-
+@export var IN_AREA_WEIGHT = 1
 var slime_pool: Array = []
 var bomber_pool: Array = []
 var idx: int = -1
@@ -152,6 +152,7 @@ func _on_range_area_body_entered(body: Node2D) -> void:
 	if (body==Global.Player):
 		print("Player range in ",boss.chasing,"id : ",boss.chase_trans_id, boss.chase_trans_id==idx)
 		is_player_in = true
+		boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
 		#boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
 		if (boss.chasing and boss.chase_trans_id==idx):
 			print("Emit")
@@ -160,3 +161,4 @@ func _on_range_area_body_entered(body: Node2D) -> void:
 func _on_range_area_body_exited(body: Node2D) -> void:
 	if (body==Global.Player):
 		is_player_in = false
+		boss.STATE_WEIGHT[idx] -= IN_AREA_WEIGHT

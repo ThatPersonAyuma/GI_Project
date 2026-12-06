@@ -8,11 +8,11 @@ var time_passed: float = 0.0
 func _ready() -> void:
 	Global.CHASING.connect(stop_chasing)
 	available_states = [
-		Global.TransitionOption.new("Melee", Global.get_idx("Melee")),
-		Global.TransitionOption.new("Jump", Global.get_idx("Jump")),
-		Global.TransitionOption.new("Range", Global.get_idx("Range")),
-		Global.TransitionOption.new("Spawn", Global.get_idx("Spawn")),
-		Global.TransitionOption.new("Spit", Global.get_idx("Spit")),
+		#Global.TransitionOption.new("Melee", Global.get_idx("Melee")),
+		#Global.TransitionOption.new("Jump", Global.get_idx("Jump")),
+		#Global.TransitionOption.new("Range", Global.get_idx("Range")),
+		#Global.TransitionOption.new("Spawn", Global.get_idx("Spawn")),
+		#Global.TransitionOption.new("Spit", Global.get_idx("Spit")),
 	]
 	noise.seed = randi()
 	noise.frequency = 0.5 # Makin besar makin sering berkelok
