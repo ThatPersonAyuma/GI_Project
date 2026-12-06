@@ -2,8 +2,10 @@ extends CharacterBody2D
 
 @onready var anim_player = $AnimationPlayer
 @onready var anim_sprite = $AnimatedSprite2D
+@onready var health := 100
 const SPEED := 150.0
 var can_move: bool = true
+var can_take_damage := true
 enum ACTIONS {NOTHING, MELEE, RANGE, CAST, USEITEM, DASH}
 var current_action := ACTIONS.NOTHING
 class KeyAction:
@@ -91,3 +93,9 @@ func _handle_input():
 			current_action = key_action.action
 			break
 	
+func take_damage(dmg):
+	if (not can_take_damage):
+		return
+	health-=dmg
+	if (health<=0):
+		print("kalah")

@@ -23,7 +23,9 @@ Global="*uid://csn68a0cdo45c"
 [dialogic]
 
 directories/dch_directory={}
-directories/dtl_directory={}
+directories/dtl_directory={
+"prolog": "res://cutscenes/prolog.dtl"
+}
 layout/style_directory={}
 
 [display]

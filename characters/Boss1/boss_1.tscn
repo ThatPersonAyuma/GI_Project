@@ -99,6 +99,18 @@ tracks/4/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:can_be_hurt")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_luikf"]
 resource_name = "jump"
@@ -162,6 +174,32 @@ tracks/4/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:can_be_hurt")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("FiniteStateMachine/Jump")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"teleport"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_n6ldc"]
 resource_name = "melee"
@@ -189,7 +227,7 @@ _data = {
 radius = 75.026665
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ftvk1"]
-radius = 264.15335
+radius = 200.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0d37"]
 radius = 40.0
@@ -281,7 +319,6 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 libraries/ = SubResource("AnimationLibrary_idoaj")
 
 [node name="MeleeArea" type="Area2D" parent="." unique_id=763665196]
-visible = false
 collision_layer = 0
 collision_mask = 4
 
@@ -289,7 +326,6 @@ collision_mask = 4
 shape = SubResource("CircleShape2D_luikf")
 
 [node name="RangeArea" type="Area2D" parent="." unique_id=514800308]
-visible = false
 collision_layer = 0
 collision_mask = 4
 
@@ -317,3 +353,5 @@ texture = ExtResource("15_oae5f")
 [connection signal="body_exited" from="MeleeAttack" to="FiniteStateMachine/Melee" method="_on_melee_attack_body_exited"]
 [connection signal="body_entered" from="MeleeArea" to="FiniteStateMachine/Melee" method="_on_melee_area_body_entered"]
 [connection signal="body_exited" from="MeleeArea" to="FiniteStateMachine/Melee" method="_on_melee_area_body_exited"]
+[connection signal="body_entered" from="RangeArea" to="FiniteStateMachine/Jump" method="_on_range_area_body_entered"]
+[connection signal="body_exited" from="RangeArea" to="FiniteStateMachine/Jump" method="_on_range_area_body_exited"]

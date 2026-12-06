@@ -35,7 +35,7 @@ var available_states: Array[Global.TransitionOption] = []
 func _ready() -> void:
 	available_states = [
 		#Global.TransitionOption.new("Range", Global.get_idx("Range")),
-		#Global.TransitionOption.new("Jump", Global.get_idx("Jump")),
+		Global.TransitionOption.new("Jump", Global.get_idx("Jump")),
 		Global.TransitionOption.new("Melee", Global.get_idx("Melee")),
 		#Global.TransitionOption.new("Spawn", Global.get_idx("Spawn")),
 		#Global.TransitionOption.new("Spit", Global.get_idx("Spit")),
