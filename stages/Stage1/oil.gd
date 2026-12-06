@@ -93,8 +93,10 @@ func _on_timer_end():
 func _on_body_entered(body: Node2D) -> void:
 	if body == Global.Player:
 		player_in = true
+		
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body == Global.Player:
 		player_in = false
+		

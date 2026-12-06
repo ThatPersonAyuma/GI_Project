@@ -10,9 +10,6 @@ radius = 10.049875
 [sub_resource type="CircleShape2D" id="CircleShape2D_gsjdk"]
 radius = 14.035668
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_uovq0"]
-radius = 7.071068
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_7stbt"]
 atlas = ExtResource("2_qpdvi")
 region = Rect2(0, 0, 32, 32)
@@ -614,7 +611,12 @@ animations = [{
 "speed": 16.0
 }]
 
-[node name="bomber" type="Node2D" unique_id=2131255089]
+[sub_resource type="CircleShape2D" id="CircleShape2D_uovq0"]
+radius = 7.071068
+
+[node name="bomber" type="CharacterBody2D" unique_id=101943828]
+collision_layer = 8
+collision_mask = 8
 script = ExtResource("1_gsjdk")
 
 [node name="TriggerArea" type="Area2D" parent="." unique_id=2068740066]
@@ -633,13 +635,6 @@ monitorable = false
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="HitBox" unique_id=447671440]
 shape = SubResource("CircleShape2D_gsjdk")
 
-[node name="HurtBox" type="StaticBody2D" parent="." unique_id=458285992]
-collision_layer = 8
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1328355154]
-shape = SubResource("CircleShape2D_uovq0")
-
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=2025427049]
 z_index = 1
 sprite_frames = SubResource("SpriteFrames_2uo8n")
@@ -654,6 +649,9 @@ offset_top = -12.0
 offset_right = 16.0
 offset_bottom = -8.0
 show_percentage = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1328355154]
+shape = SubResource("CircleShape2D_uovq0")
 
 [connection signal="body_entered" from="TriggerArea" to="." method="_on_trigger_area_body_entered"]
 [connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

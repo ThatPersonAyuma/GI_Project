@@ -43,8 +43,9 @@ animations = [{
 }]
 
 [node name="FireBall" type="Area2D" unique_id=626180896]
+scale = Vector2(3, 3)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 5
 monitorable = false
 script = ExtResource("1_emf24")
 
