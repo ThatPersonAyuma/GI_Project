@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="GI_Project"
+<<<<<<< HEAD
+run/main_scene="uid://cgc4hmmlibmej"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+=======
 run/main_scene="res://stages/Stage1/stage_1.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+>>>>>>> ffac92fa978ba6f91f3f92095004be343c7f2bc3
 config/icon="res://icon.svg"
 
 [autoload]
