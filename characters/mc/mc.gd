@@ -120,7 +120,8 @@ func get_idle_key_name()->String:
 	
 func moving():
 	var dashing := dash_remaining > 0.0
-	var movement_speed := SPEED * DASH_SPEED_MULTIPLIER if dashing else SPEED
+	var speed := get_current_speed()
+	var movement_speed := speed * DASH_SPEED_MULTIPLIER if dashing else speed
 	var key_name = get_idle_key_name()
 	var direction_x := dash_direction.x if dashing else Input.get_axis("move_left", "move_right")
 	if direction_x:
