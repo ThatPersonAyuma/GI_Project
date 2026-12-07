@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://fkswoqtioipo"]
 
-[ext_resource type="Texture2D" path="res://stages/Stage2/assets/beyonderboy_lava.png" id="1"]
-[ext_resource type="Texture2D" path="res://stages/Stage2/assets/tepi_kolam_lava.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/stages/stage_2/tileset/beyonderboy_lava.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/stages/stage_2/tileset/tepi_kolam_lava.png" id="2"]
 
 [sub_resource type="TileSetAtlasSource" id="BeyonderBoy"]
 texture = ExtResource("1")
