@@ -15,16 +15,17 @@ script = ExtResource("1")
 [node name="MC" parent="." unique_id=761623109 instance=ExtResource("3")]
 position = Vector2(480, 490)
 
+[node name="Camera2D" type="Camera2D" parent="MC" unique_id=457667520]
+
 [node name="Boss2" parent="." unique_id=160971442 node_paths=PackedStringArray("target") instance=ExtResource("4")]
 position = Vector2(480, 345)
 target = NodePath("../MC")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=457667520]
-position = Vector2(480, 350)
+log_q_learning = true
 
 [node name="PlayerHUD" parent="." unique_id=1512578016 instance=ExtResource("5")]
 offset = Vector2(0, -33)
 transform = Transform2D(1, 0, 0, 1, 0, -33)
+script = null
 
 [node name="StageHUD" type="CanvasLayer" parent="." unique_id=1422484178]
 

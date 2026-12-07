@@ -2,9 +2,8 @@ extends Node2D
 
 @onready var mc = $MC
 @onready var boss = $Boss2
-@onready var camera: Camera2D = $Camera2D
-@onready var player_hp_bar: ProgressBar = $"PlayerHUD/Health HP"
-@onready var player_energy_bar: ProgressBar = $"PlayerHUD/mana bar"
+@onready var player_hp_bar: ProgressBar = $"PlayerHUD/Control/MarginContainer/HBoxContainer/VBoxContainer/Health HP"
+@onready var player_energy_bar: ProgressBar = $"PlayerHUD/Control/MarginContainer/HBoxContainer/VBoxContainer/Energy bar"
 @onready var boss_hp_bar: ProgressBar = $StageHUD/Layout/BossStatus/BossHP
 @onready var attack_label: Label = $StageHUD/Layout/BossStatus/Attack
 @onready var round_label: Label = $StageHUD/Layout/BossStatus/Status
@@ -19,12 +18,6 @@ func _ready() -> void:
 	player_hp_bar.value = mc.health
 	boss_hp_bar.max_value = boss.boss_hp
 	boss_hp_bar.value = boss.boss_hp
-	get_viewport().size_changed.connect(_fit_camera)
-	_fit_camera()
-
-func _fit_camera() -> void:
-	var viewport_size := get_viewport_rect().size
-	camera.zoom = Vector2.ONE * minf(viewport_size.x / 960.0, viewport_size.y / 700.0)
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R:
