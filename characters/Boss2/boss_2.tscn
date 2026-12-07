@@ -117,16 +117,16 @@ script = ExtResource("11_wander")
 [node name="Dash" type="Node" parent="FiniteStateMachine" unique_id=344227951]
 script = ExtResource("16_dash")
 
-[node name="BatuJatuh" type="Node" parent="FiniteStateMachine" unique_id=1130122517]
+[node name="GoldenImpact" type="Node" parent="FiniteStateMachine" unique_id=1130122517]
 script = ExtResource("12_attack")
 
-[node name="Hentakan" type="Node" parent="FiniteStateMachine" unique_id=930676954]
+[node name="CavernQuake" type="Node" parent="FiniteStateMachine" unique_id=930676954]
 script = ExtResource("12_attack")
 
-[node name="BatuBerderet" type="Node" parent="FiniteStateMachine" unique_id=441364998]
+[node name="GoldBarrage" type="Node" parent="FiniteStateMachine" unique_id=441364998]
 script = ExtResource("12_attack")
 
-[node name="RetakanSilang" type="Node" parent="FiniteStateMachine" unique_id=486542437]
+[node name="CrossRift" type="Node" parent="FiniteStateMachine" unique_id=486542437]
 script = ExtResource("12_attack")
 
 [node name="Recovery" type="Node" parent="FiniteStateMachine" unique_id=378404048]

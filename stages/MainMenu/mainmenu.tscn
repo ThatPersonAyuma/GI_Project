@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bcc3vnv8fdpcl"]
 
+[ext_resource type="Script" uid="uid://clwyy5vcvifkf" path="res://stages/MainMenu/mainmenu.gd" id="1_8q6pn"]
 [ext_resource type="Texture2D" uid="uid://cjicll64dv5ji" path="res://assets/Main Menu/UI/MainMenu Background.png" id="1_ne0d2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxm7v"]
@@ -27,6 +28,7 @@ border_width_bottom = 3
 border_color = Color(1, 1, 1, 1)
 
 [node name="MainMenu" type="CanvasLayer" unique_id=2105850041]
+script = ExtResource("1_8q6pn")
 
 [node name="Control" type="Control" parent="." unique_id=197950347]
 layout_mode = 3
@@ -73,3 +75,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxFlat_l54hs")
 text = "Quit"
+
+[connection signal="pressed" from="Control/CenterContainer/MenuContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Control/CenterContainer/MenuContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Control/CenterContainer/MenuContainer/Quit" to="." method="_on_quit_pressed"]

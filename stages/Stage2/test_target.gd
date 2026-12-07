@@ -74,4 +74,3 @@ func step(delta: float, arena: Rect2) -> bool:
 	$TargetSprite.modulate = Color("#aaf8de") if dash > 0 else Color.WHITE
 	$SwingSprite.visible = swing > 0
 	return dodging
-

@@ -101,3 +101,86 @@ func configure_stage(stage_id,mods):
 				filename = ""
 		get_tree().change_scene_to_file(filename)
 	
+
+# Audio Players
+var music_player: AudioStreamPlayer
+var sfx_player: AudioStreamPlayer
+
+# Settings
+var music_volume := 0.8
+var sfx_volume := 1.0
+
+func _ready() -> void:
+	music_player = AudioStreamPlayer.new()
+	sfx_player = AudioStreamPlayer.new()
+
+	add_child(music_player)
+	add_child(sfx_player)
+
+	music_player.bus = "Music"
+	sfx_player.bus = "SFX"
+
+
+# =========================
+# MUSIC
+# =========================
+
+func play_music(stream: AudioStream, fade_duration := 0.5) -> void:
+	if music_player.stream == stream and music_player.playing:
+		return
+
+	if music_player.playing:
+		if fade_duration > 0:
+			var tween = create_tween()
+			tween.tween_property(
+				music_player,
+				"volume_db",
+				-40.0,
+				fade_duration
+			)
+			await tween.finished
+
+	music_player.stream = stream
+	music_player.volume_db = linear_to_db(music_volume)
+	music_player.play()
+
+	if fade_duration > 0:
+		music_player.volume_db = -40.0
+		var tween = create_tween()
+		tween.tween_property(
+			music_player,
+			"volume_db",
+			linear_to_db(music_volume),
+			fade_duration
+		)
+
+
+func stop_music(fade_duration := 0.5) -> void:
+	if not music_player.playing:
+		return
+
+	if fade_duration > 0:
+		var tween = create_tween()
+		tween.tween_property(music_player, "volume_db", -40.0, fade_duration)
+		await tween.finished
+
+	music_player.stop()
+
+
+func set_music_volume(value: float) -> void:
+	music_volume = clampf(value, 0.0, 1.0)
+	music_player.volume_db = linear_to_db(music_volume) if music_volume > 0 else -80.0
+
+
+# =========================
+# SFX
+# =========================
+
+func play_sfx(stream: AudioStream, volume := 1.0) -> void:
+	sfx_player.stream = stream
+	sfx_player.volume_db = linear_to_db(clampf(volume, 0.0, 1.0))
+	sfx_player.play()
+
+
+func set_sfx_volume(value: float) -> void:
+	sfx_volume = clampf(value, 0.0, 1.0)
