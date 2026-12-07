@@ -51,6 +51,14 @@ func enter() -> void:
 func update(delta: float):
 	think_timer -= delta
 	if think_timer <= 0.0:
+		if (boss.health <30 and boss.boss_phase <3):
+			boss.boss_phase = 3
+			transition("PhaseChange")
+			return
+		elif (boss.health <70 and boss.boss_phase <2):
+			boss.boss_phase = 2
+			transition("PhaseChange")
+			return
 		thinking()
 		# Reset timer jika keputusan gagal / tetap di state ini
 		think_timer = 0.5

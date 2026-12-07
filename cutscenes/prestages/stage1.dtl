@@ -1,29 +1,34 @@
 label stage_1_preboss
-MC: Hutan ini sudah penuh minyak sawit, dan habitat Badag terancam gara-gara ulahmu!
-Mitro: Alam hanya mengambil kembali apa yang dirampas! Rasakan amukanku!
-MC: (Sebelum masuk ke area genangan sawit, jalur mana yang kuambil?)
+[background arg="res://assets/Scenery Timelines/preboss/stage_1/01_pembuka.png" fade="0.0"]
+"MC Mr G": Hutan ini sudah penuh minyak sawit, dan habitat Badag terancam gara-gara ulahmu!
+"Mitro boss": Alam hanya mengambil kembali apa yang dirampas! Rasakan amukanku!
+"MC Mr G": (Sebelum masuk ke area genangan sawit, jalur mana yang kuambil?)
 
 - Terobos jalur pintas ber-minyak sawit
-	- Ambil getah penyerap di pinggir jalur [if {MitroNyawit.kesiapan_mc} >= 0.3]
+	- Ambil getah penyerap di pinggir jalur | [if {MitroNyawit.kesiapan_mc} >= 0.3]
+		[background arg="res://assets/Scenery Timelines/preboss/stage_1/02_getah_penyerap.png" fade="0.0"]
 		set {MitroNyawit.kesiapan_mc} += 0.25
 		set {MitroNyawit.bahaya_area} = 0.65
-		MC: Aku melapisi sol sepatu dengan getah penyerap. Agak memakan waktu, tapi pijakan jauh lebih stabil.
+		"MC Mr G": Aku melapisi sol sepatu dengan getah penyerap. Agak memakan waktu, tapi pijakan jauh lebih stabil.
 	- Lari lurus menerobos genangan
+		[background arg="res://assets/Scenery Timelines/preboss/stage_1/03_terobos_genangan.png" fade="0.0"]
 		set {MitroNyawit.kesiapan_mc} -= 0.25
 		set {MitroNyawit.bahaya_area} = 0.90
-		MC: Gas penuh menerabas genangan! Licin banget, tapi aku harus cepat mengejarnya!
+		"MC Mr G": Gas penuh menerabas genangan! Licin banget, tapi aku harus cepat mengejarnya!
 - Menyusuri akar pohon tinggi
 	- Gunakan jalur akar tinggi yang aman
+		[background arg="res://assets/Scenery Timelines/preboss/stage_1/04_jalur_akar_tinggi.png" fade="0.0"]
 		set {MitroNyawit.bahaya_area} = 0.20
 		set {MitroNyawit.kesiapan_mc} += 0.10
-		MC: Menyusuri akar besar di atas genangan. Lebih aman dari minyak dan panas.
+		"MC Mr G": Menyusuri akar besar di atas genangan. Lebih aman dari minyak dan panas.
 	- Coba melompat cepat antar dahan
+		[background arg="res://assets/Scenery Timelines/preboss/stage_1/05_lompat_antar_dahan.png" fade="0.0"]
 		set {MitroNyawit.bahaya_area} = 0.35
 		set {MitroNyawit.kesiapan_mc} -= 0.20
-		MC: Lompatan antar dahan hampir bikin terpeleset, tapi jaraknya memangkas waktu!
+		"MC Mr G": Lompatan antar dahan hampir bikin terpeleset, tapi jaraknya memangkas waktu!
+[background arg="res://assets/Scenery Timelines/preboss/stage_1/06_mitro_menghadang.png" fade="0.0"]
 
 [signal arg="eval_fuzzy_stage_1"]
 set {MitroNyawit.prestage1} = 1.0
 Narasi: {MitroNyawit.efek_boss}
 [signal arg="start_boss_stage_1"]
-jump stage_2_preboss
