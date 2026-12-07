@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cpnyntapio3wl"]
+
+[ext_resource type="Texture2D" uid="uid://bo5u24oqops5w" path="res://assets/minigame/image 4.png" id="1_1115f"]
+[ext_resource type="Texture2D" uid="uid://d3obpbuv0qip2" path="res://assets/minigame/image 3.png" id="2_c2kak"]
+[ext_resource type="Script" uid="uid://44qykb5latug" path="res://stages/Run N Avoid/Scripts/game_manager.gd" id="3_1115f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cge20"]
+radius = 28.01785
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_symaq"]
+radius = 61.073727
+
+[node name="Run N Avoid" type="Node2D" unique_id=1507573216]
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=88924387]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="Backdrop" unique_id=1503122962]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -641.0
+offset_bottom = -354.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.035, 0.06, 1)
+
+[node name="ArenaFloor" type="ColorRect" parent="Backdrop" unique_id=1938944034]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0.075, 0.095, 0.13, 1)
+
+[node name="BorderTop" type="ColorRect" parent="Backdrop" unique_id=1410193920]
+offset_left = 1.0
+offset_right = 643.0
+offset_bottom = 9.0
+mouse_filter = 2
+color = Color(0.77061546, 0.6820977, 0.2353653, 1)
+
+[node name="BorderBottom" type="ColorRect" parent="Backdrop" unique_id=1189130292]
+anchors_preset = -1
+anchor_right = 0.50200003
+anchor_bottom = 0.514
+offset_left = 3.0
+offset_top = 362.0
+offset_right = 0.4399414
+offset_bottom = -0.07998657
+mouse_filter = 2
+color = Color(0.76862746, 0.68235296, 0.23529412, 1)
+
+[node name="BorderLeft" type="ColorRect" parent="Backdrop" unique_id=106807410]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 369.0
+mouse_filter = 2
+color = Color(0.76862746, 0.68235296, 0.23529412, 1)
+
+[node name="BorderRight" type="ColorRect" parent="Backdrop" unique_id=602941327]
+offset_left = 633.0
+offset_top = 1.0
+offset_right = 643.0
+offset_bottom = 367.0
+mouse_filter = 2
+color = Color(0.76862746, 0.68235296, 0.23529412, 1)
+
+[node name="Gilang MC" type="CharacterBody2D" parent="." unique_id=1845164927]
+position = Vector2(135, 167)
+
+[node name="Sprite2D" type="Sprite2D" parent="Gilang MC" unique_id=1283807829]
+scale = Vector2(0.038676254, 0.036882006)
+texture = ExtResource("1_1115f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gilang MC" unique_id=2028064291]
+shape = SubResource("CircleShape2D_cge20")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1225818275]
+position = Vector2(320, 180)
+
+[node name="Demon" type="CharacterBody2D" parent="." unique_id=1950598463]
+position = Vector2(467, 213)
+
+[node name="Sprite2D" type="Sprite2D" parent="Demon" unique_id=1855952341]
+scale = Vector2(0.04866561, 0.05250104)
+texture = ExtResource("2_c2kak")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Demon" unique_id=910093985]
+shape = SubResource("CircleShape2D_symaq")
+debug_color = Color(0.972549, 0, 0, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1257466007]
+
+[node name="WarningLabel" type="Label" parent="CanvasLayer" unique_id=235708119]
+offset_left = 19.0
+offset_top = 30.0
+offset_right = 459.0
+offset_bottom = 62.0
+text = "VERY COOL - VERY FAR"
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer" unique_id=1486088721]
+offset_left = 20.0
+offset_top = 56.0
+offset_right = 260.0
+offset_bottom = 88.0
+text = "Survive: 45"
+
+[node name="GameManager" type="Node" parent="." unique_id=72230019]
+script = ExtResource("3_1115f")

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cutkslod0uk27"]
+
+[ext_resource type="Texture2D" uid="uid://daas6sy8ldo47" path="res://assets/Chessgame/chessboard.png" id="1_oex5r"]
+
+[node name="Minigame chess" type="Node2D" unique_id=304268778]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1653411502]
+
+[node name="board" type="Sprite2D" parent="TileMapLayer" unique_id=194338460]
+position = Vector2(165, 131)
+texture = ExtResource("1_oex5r")
