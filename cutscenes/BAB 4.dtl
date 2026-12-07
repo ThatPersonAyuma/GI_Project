@@ -12,3 +12,4 @@ join "MC Mr G" (heroic idle) center
 join "Putri Yelena" (cemas idle) right
 "Putri Yelena" (cemas talk): "Tolong Selamatkan aku!!!"
 join "Putri Yelena" (cemas idle) center
+jump stage1/

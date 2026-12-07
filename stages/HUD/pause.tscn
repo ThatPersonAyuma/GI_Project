@@ -39,6 +39,7 @@ layout_mode = 2
 text = "Exit"
 
 [node name="CenterContainer2" type="CenterContainer" parent="ColorRect" unique_id=1170400638]
+visible = false
 custom_minimum_size = Vector2(640, 320)
 layout_mode = 0
 offset_right = 40.0

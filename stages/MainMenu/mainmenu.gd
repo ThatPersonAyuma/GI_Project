@@ -1,24 +1,39 @@
+
 extends CanvasLayer
 
+@onready var audio_slider: HSlider = $ColorRect/CenterContainer/VBoxContainer/HSlider
+@onready var overlay: ColorRect = $ColorRect
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.play_music(preload("res://assets/audios/menu.mp3"))
-	pass # Replace with function body.
 
+	# Ambil volume dari Global
+	audio_slider.value = Global.music_volume * 100.0
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	# Overlay settings disembunyikan saat awal
+	overlay.visible = false
 
 
 func _on_start_pressed() -> void:
-	pass # Replace with function body.
+	# Ganti dengan scene gameplay
+	#get_tree().change_scene_to_file("res://scenes/game.tscn")
+	pass
 
 
 func _on_settings_pressed() -> void:
-	pass # Replace with function body.
+	overlay.visible = true
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit() 
+	get_tree().quit()
+
+
+func _on_back_pressed() -> void:
+	overlay.visible = false
+
+
+func _on_h_slider_drag_ended(value_changed: bool) -> void:
+	if not value_changed:
+		return
+
+	Global.set_music_volume(audio_slider.value / 100.0)

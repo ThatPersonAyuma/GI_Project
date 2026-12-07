@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var state_machine := $FiniteStateMachine
 @onready var anim_player := $AnimationPlayer
 @onready var sprite := $AnimatedSprite2D
-@export var MAX_HEALTH = 1000
+@export var MAX_HEALTH = 1000.0
 var health = MAX_HEALTH
 @export var can_be_hurt:=true
 var boss_phase = 1
@@ -18,6 +18,7 @@ static var COOLDOWN_DURATIONS = []
 
 static var CAN_TRANSTITION_TO:=[]
 static var STATE_WEIGHT = []
+static var CAN_TRANSTITION_TO_FIXED := []
 var ready_times: Array[int] = []
 
 const SPEED = 125.0
@@ -76,10 +77,12 @@ const WALK_SPEED = 100.0
 @export var chase_weight: float = 1.0
 @export var chase_cooldown: float = 0.0
 @export var chase_can_transition: bool = true
+
 func _ready() -> void:
 	ready_times.resize(STATE_AMOUNT)
 	ready_times.fill(0.0)
-
+	health = MAX_HEALTH
+	print("Health: ", health)
 	STATE_WEIGHT = [
 		enter_weight,
 		wondering_weight,
@@ -93,7 +96,6 @@ func _ready() -> void:
 		exit_weight,
 		dash_weight,
 	]
-
 	COOLDOWN_DURATIONS = [
 		enter_cooldown,
 		wondering_cooldown,
@@ -109,6 +111,19 @@ func _ready() -> void:
 	]
 
 	CAN_TRANSTITION_TO = [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+	]
+	CAN_TRANSTITION_TO_FIXED = [
 		enter_can_transition,
 		wondering_can_transition,
 		dash_can_transition,
@@ -121,6 +136,7 @@ func _ready() -> void:
 		exit_can_transition,
 		dash_can_transition,
 	]
+	print("data awal transition to: ", CAN_TRANSTITION_TO)
 func _physics_process(delta: float) -> void:
 	pass
 	
@@ -128,15 +144,25 @@ func _process(delta: float) -> void:
 	pass
 
 func decide_next(options: Array[Global.TransitionOption]):
-	print("State Weight: ",STATE_WEIGHT)
+	var now: float = Time.get_unix_time_from_system()
+	for option in options:
+		var idx = option.idx
+
+		print(
+			option.state_name,
+			" | ENABLED: ", CAN_TRANSTITION_TO[idx],
+			" | FIXED: ", CAN_TRANSTITION_TO_FIXED[idx],
+			" | READY: ", now >= ready_times[idx],
+			" | WEIGHT: ", STATE_WEIGHT[idx]
+		)
 	if (options.size()==0):
 		return null
 	var total_weight:float = 0;
-	var now: float = Time.get_unix_time_from_system()
+	
 	
 	for option: Global.TransitionOption in options:
 		var idx = option.idx;
-		if not CAN_TRANSTITION_TO[idx]:
+		if not (CAN_TRANSTITION_TO[idx] and CAN_TRANSTITION_TO_FIXED[idx]):
 			continue
 		if now >= ready_times[idx]:
 			total_weight += STATE_WEIGHT[idx];
@@ -147,11 +173,12 @@ func decide_next(options: Array[Global.TransitionOption]):
 	print("total weight: ", total_weight)
 	for option in options:
 		var idx: int = option.idx
-
+		if not (CAN_TRANSTITION_TO[idx] and CAN_TRANSTITION_TO_FIXED[idx]):
+			continue
 		if now >= ready_times[idx]:
 			roll -= STATE_WEIGHT[idx]
 
-			if roll <= 0.0:
+			if roll <= 0.0 and STATE_WEIGHT[idx]>0:
 				ready_times[idx] = now + COOLDOWN_DURATIONS[idx]
 				return option.state_name
 
@@ -167,7 +194,8 @@ func take_damage(amount: int):
 		return
 	hit_effect()
 	health = max(0, health-amount)
-	# Play get hurt
+	Global.boss_health_change.emit(health)
+	print("health: ", health, "Dmg: ", amount)
 
 func _on_melee_attack_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.

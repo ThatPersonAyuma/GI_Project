@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var anim_sprite = $AnimatedSprite2D
 @onready var melee_shape: CollisionShape2D = $MeleeArea/CollisionShape2D
 @export var MAX_HEALTH := 100 
+@export var camera: Camera2D
 var health := 100
 var slowed_val = 0 
 const SPEED := 150.0
@@ -29,6 +30,9 @@ const SHOOT_CLIPS: Dictionary[Vector2i, String] = {
 	Vector2i.LEFT: "shoot_l",
 	Vector2i(-1, -1): "shoot_lt",
 }
+static var slash_hit_audio = preload("res://assets/audios/slicing_flesh.mp3")
+static var slash_not_hit_audio = preload("res://assets/audios/slicing.mp3")
+static var shoot_audio = preload("res://assets/audios/bow_faster.mp3")
 var can_move: bool = true
 var can_take_damage := true
 var action_playing := false
@@ -79,10 +83,11 @@ func _physics_process(delta: float) -> void:
 	if action_playing:
 		_check_melee_hit()
 		return
-	if not can_move:
+	if not can_move or Global.running_scene:
 		return
 	if dash_remaining <= 0.0:
 		energy = minf(MAX_ENERGY, energy + ENERGY_REGEN * delta)
+		Global.mc_energy_change.emit(energy)
 
 	var aim_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if dash_remaining <= 0.0 and aim_input != Vector2.ZERO:
@@ -137,6 +142,7 @@ func _spend_energy(cost: float) -> bool:
 	if energy < cost:
 		return false
 	energy -= cost
+	Global.mc_energy_change.emit(energy)
 	return true
 
 func restore_attack_energy() -> void:
@@ -171,7 +177,10 @@ func _check_melee_hit() -> void:
 		if deal_attack_damage(hit.collider, MELEE_DAMAGE):
 			damage_confirmed = true
 	if damage_confirmed:
+		Global.play_sfx(slash_hit_audio)
 		restore_attack_energy()
+	else:
+		Global.play_sfx(slash_not_hit_audio)
 
 func get_idle_key_name()->String:
 	match current_face:
@@ -265,3 +274,6 @@ func _recalculate_slow() -> void:
 # Saat menghitung kecepatan jalan player di _physics_process:
 func get_current_speed() -> float:
 	return SPEED * (1.0 - slowed_val)
+
+func play_bow_audio():
+	Global.play_sfx(shoot_audio)

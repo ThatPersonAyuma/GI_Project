@@ -1,7 +1,7 @@
 extends Node
 
 var Player: CharacterBody2D = null
-
+signal boss_health_change
 class TransitionOption:
 	var state_name: String
 	var idx: int
@@ -109,7 +109,7 @@ var sfx_player: AudioStreamPlayer
 # Settings
 var music_volume := 0.8
 var sfx_volume := 1.0
-
+var running_scene = false
 func _ready() -> void:
 	music_player = AudioStreamPlayer.new()
 	sfx_player = AudioStreamPlayer.new()
@@ -119,6 +119,7 @@ func _ready() -> void:
 
 	music_player.bus = "Music"
 	sfx_player.bus = "SFX"
+	Dialogic.timeline_ended.connect(_on_timeline_ended)
 
 
 # =========================
@@ -184,3 +185,42 @@ func play_sfx(stream: AudioStream, volume := 1.0) -> void:
 
 func set_sfx_volume(value: float) -> void:
 	sfx_volume = clampf(value, 0.0, 1.0)
+
+
+# Timeline -> Scene tujuan
+var cutscene_routes: Dictionary = {
+	"boss1": "res://characters/Boss1/boss_1.tscn",
+	"boss2": "res://characters/Boss2/boss_2.tscn",
+	#"boss3": ,
+}
+
+var active_cutscene: String = ""
+
+
+func play_cutscene(cutscene_id: String) -> void:
+	if not cutscene_routes.has(cutscene_id):
+		push_warning("Cutscene tidak ditemukan: " + cutscene_id)
+		return
+
+	active_cutscene = cutscene_id
+
+	var timeline_path := "res://dialogic/timelines/%s.dtl" % cutscene_id
+	Dialogic.start(timeline_path)
+
+
+func _on_timeline_ended() -> void:
+	running_scene = false
+	if active_cutscene.is_empty():
+		return
+
+	var next_scene: String = cutscene_routes.get(active_cutscene, "")
+
+	print("Cutscene selesai: ", active_cutscene)
+	if (next_scene==""):
+		return
+	active_cutscene = ""
+
+	if next_scene.is_empty():
+		return
+
+	get_tree().change_scene_to_file(next_scene)
