@@ -9,6 +9,7 @@ extends Node2D
 
 func _ready() -> void:
 	await Global.mc_loaded
+	Global.play_music(preload("res://assets/audios/stage1.mp3"))
 	#player_hp_bar.max_value = mc.health
 	#player_hp_bar.value = mc.health
 	#player_energy_bar.max_value = mc.MAX_ENERGY

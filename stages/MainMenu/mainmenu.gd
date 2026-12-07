@@ -3,6 +3,7 @@ extends CanvasLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.play_music(preload("res://assets/audios/menu.mp3"))
 	pass # Replace with function body.
 
 
