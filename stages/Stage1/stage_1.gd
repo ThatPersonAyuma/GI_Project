@@ -2,8 +2,8 @@ extends Node2D
 
 @onready var mc = $MC
 @onready var boss = $Boss1
-@onready var player_hp_bar: ProgressBar = $"PlayerHUD/Health HP"
-@onready var player_energy_bar: ProgressBar = $"PlayerHUD/mana bar"
+@onready var player_hp_bar: ProgressBar = $"PlayerHUD/Control/MarginContainer/HBoxContainer/VBoxContainer/Health HP"
+@onready var player_energy_bar: ProgressBar = $"PlayerHUD/Control/MarginContainer/HBoxContainer/VBoxContainer/Energy bar"
 @onready var boss_hp_bar: ProgressBar = $StageHUD/Layout/BossHP
 @onready var result_label: Label = $StageHUD/Layout/Result
 

@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://ce1oy2xd8n72g" path="res://stages/HUD/HUD.tscn" id="3_4nwxq"]
 
 [ext_resource type="Script" path="res://stages/Stage1/stage_1.gd" id="3_combat"]
-[ext_resource type="PackedScene" path="res://stages/HUD/HUD.tscn" id="4_hud"]
 
 [node name="Stage1" type="Node2D" unique_id=1247086850]
 script = ExtResource("3_combat")
@@ -19,15 +18,12 @@ position = Vector2(179, 219)
 
 [node name="Camera2D" type="Camera2D" parent="MC" unique_id=1018443633]
 
-[node name="CanvasLayer" parent="MC/Camera2D" unique_id=41441278 instance=ExtResource("3_4nwxq")]
-scale = Vector2(0.5, 0.5)
-transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
-
 [node name="Boss1" parent="." unique_id=2146386389 instance=ExtResource("2_ayd5p")]
 position = Vector2(174, -113)
 
-[node name="PlayerHUD" parent="." instance=ExtResource("4_hud")]
-offset = Vector2(0, -33)
+[node name="PlayerHUD" parent="." instance=ExtResource("3_4nwxq")]
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
 
 [node name="StageHUD" type="CanvasLayer" parent="."]
 
