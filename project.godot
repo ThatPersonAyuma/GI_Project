@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Global="*uid://csn68a0cdo45c"
 Dialogic="*uid://ds2q0uclmolvu"
 PrestageEvaluator="*uid://bxjj17q4r0wqw"
+FuzzyLogic="*uid://d1tp50rs381bp"
 
 [dialogic]
 
