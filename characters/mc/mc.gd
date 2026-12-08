@@ -10,6 +10,7 @@ extends CharacterBody2D
 var health := 100
 var slowed_val = 0 
 const SPEED := 150.0
+var stage_speed_mult := 1.0
 const DASH_SPEED_MULTIPLIER := 2.5
 const DASH_DURATION := 0.22
 const ARROW_SCENE := preload("res://characters/mc/projectiles/arrow.tscn")
@@ -72,6 +73,7 @@ static var KEY_ACTIONS: Array[KeyAction] = [
 ]
 
 func _ready():
+	stage_speed_mult = clampf(float(Global.stage_modifiers.get("mc_speed_mult", 1.0)), 0.5, 1.5)
 	Global.Player = self
 	anim_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	print("player position: ", global_position)
@@ -277,7 +279,7 @@ func _recalculate_slow() -> void:
 
 # Saat menghitung kecepatan jalan player di _physics_process:
 func get_current_speed() -> float:
-	return SPEED * (1.0 - slowed_val)
+	return SPEED * (1.0 - slowed_val) * stage_speed_mult
 
 func play_bow_audio():
 	Global.play_sfx(shoot_audio)

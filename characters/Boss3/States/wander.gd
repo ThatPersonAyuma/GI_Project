@@ -6,7 +6,8 @@ var think := 0.0
 
 func enter() -> void:
 	boss.current_move_label = "Mengintai"
-	think = randf_range(boss.think_delay.x, boss.think_delay.y)
+	think = 0.05 if boss.first_strike_pending else randf_range(boss.think_delay.x, boss.think_delay.y)
+	boss.first_strike_pending = false
 
 func physics_update(delta: float) -> void:
 	if boss.phase_change_pending:

@@ -45,7 +45,8 @@ func _ready() -> void:
 func enter() -> void:
 	print("From Wander")
 	# Beri jeda sebelum boss memutuskan serangan berikutnya (agar wandering terlihat)
-	think_timer = randf_range(1.0, 2.0)
+	think_timer = 0.05 if boss.first_strike_pending else randf_range(1.0, 2.0)
+	boss.first_strike_pending = false
 	wander_timer = 0.0 # Langsung tentukan arah jalan saat masuk state
 
 func update(delta: float):

@@ -8,22 +8,30 @@ audio music "res://assets/audios/prestage.mp3"
 - Rebut tumpukan emas utama di tengah reruntuhan
 	- Pakai umpan suara lalu sambar emas
 		[background arg="res://assets/Scenery Timelines/preboss/stage_2/02_umpan_suara.png" fade="0.0"]
+		set {MitroNyawit.bahaya_area} = 0.55
+		set {MitroNyawit.kesiapan_mc} = 0.65
 		set {MitroNyawit.emas} += 0.45
 		set {MitroNyawit.adaptasi_mitro} += 0.25
 		"MC Mr G" (normal talk): Emas berhasil kuamankan, meski Mitro sempat melirik arah seranganku.
 	- Serbu langsung mengambil emas
 		[background arg="res://assets/Scenery Timelines/preboss/stage_2/03_serbu_emas.png" fade="0.0"]
+		set {MitroNyawit.bahaya_area} = 0.90
+		set {MitroNyawit.kesiapan_mc} = 0.35
 		set {MitroNyawit.emas} += 0.55
 		set {MitroNyawit.adaptasi_mitro} += 0.45
 		"MC Mr G" (heroic talk): Emas di tangan, tapi Mitro memperhatikan setiap ayunan senjataku!
 - Samarkan pola gerak sambil ambil sisa emas di sisi luar
 	- Gunakan tipuan jarak dan ritme serangan
 		[background arg="res://assets/Scenery Timelines/preboss/stage_2/04_tipuan_ritme.png" fade="0.0"]
+		set {MitroNyawit.bahaya_area} = 0.35
+		set {MitroNyawit.kesiapan_mc} = 0.75
 		set {MitroNyawit.emas} += 0.25
 		set {MitroNyawit.adaptasi_mitro} -= 0.15
 		"MC Mr G" (heroic talk): Aku mengacak ritme langkah agar Mitro tidak bisa menebak pola utamaku.
 	- Mengintai saja tanpa mengambil emas
 		[background arg="res://assets/Scenery Timelines/preboss/stage_2/05_mengintai.png" fade="0.0"]
+		set {MitroNyawit.bahaya_area} = 0.20
+		set {MitroNyawit.kesiapan_mc} = 0.80
 		set {MitroNyawit.adaptasi_mitro} -= 0.20
 		"MC Mr G" (normal talk): Aku menahan diri, membaca celah gerak Mitro tanpa memancing perhatiannya.
 [signal arg="eval_fuzzy_stage_2"]

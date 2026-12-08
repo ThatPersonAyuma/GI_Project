@@ -72,8 +72,10 @@ var dash_ready_round := 0
 var dash_count := 0
 var previous_dash_time := 0.0
 var time_at_range := 0.0
+var first_strike_pending := false
 
 func _ready() -> void:
+	first_strike_pending = Global.stage_modifiers.get("mitro_first_strike", false) == true
 	fsm.disabled = target == null
 	var boss_hp := MAX_HEALTH
 
