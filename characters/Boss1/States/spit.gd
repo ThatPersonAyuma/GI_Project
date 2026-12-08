@@ -11,6 +11,7 @@ var is_player_in: bool = false
 var idx: int = -1
 
 func _ready() -> void:
+	print("Spit transition")
 	idx = Global.get_idx("Spit")
 	max_oil = Global.BOSS_CONFIG.NUM_OIL
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 		oil_instance.finished.connect(_update_transition_availability)
 		oil_instance.tree_exiting.connect(_on_oil_freed)
 		root_node.add_child.call_deferred(oil_instance)
+	
 
 func enter() -> void:
 	if not is_player_in:

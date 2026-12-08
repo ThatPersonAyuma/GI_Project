@@ -142,7 +142,7 @@ func _update_transition_availability() -> void:
 		SpawnType.RANDOM:
 			is_available = _can_spawn_slime() or _can_spawn_bomber()
 
-	boss.CAN_TRANSTITION_TO[idx] = is_available
+	boss.CAN_TRANSTITION_TO[idx] = is_available  
 
 func _on_pool_item_freed() -> void:
 	slime_pool = slime_pool.filter(func(s): return is_instance_valid(s))

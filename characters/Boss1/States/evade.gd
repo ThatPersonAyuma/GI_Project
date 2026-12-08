@@ -15,7 +15,7 @@ func enter():
 
 	# Tentukan arah dash menjauhi player
 	dash_direction = (
-		boss.global_position - Global.Player.global_position
+		Global.Player.global_position
 	).normalized()
 
 	if dash_direction == Vector2.ZERO:

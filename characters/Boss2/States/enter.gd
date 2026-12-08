@@ -1,4 +1,5 @@
 extends State
 
 func physics_update(_delta: float) -> void:
-	transition("Wander")
+	if (not Global.running_scene):
+		transition("Wander")
