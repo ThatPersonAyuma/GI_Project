@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Dialogic="*uid://ds2q0uclmolvu"
 Global="*uid://csn68a0cdo45c"
+Dialogic="*uid://ds2q0uclmolvu"
 
 [dialogic]
 
