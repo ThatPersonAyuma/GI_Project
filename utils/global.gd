@@ -1,7 +1,7 @@
 extends Node
 
 var Player: CharacterBody2D = null
-
+signal boss_health_change
 class TransitionOption:
 	var state_name: String
 	var idx: int
@@ -90,6 +90,7 @@ signal mc_loaded
 signal boss_stage_configured(stage_id, mods)
 
 func configure_stage(stage_id,mods):
+	print("Goooo")
 	if (stage_id>=1 and stage_id<=3):
 		var filename = ""
 		match  stage_id:
@@ -98,6 +99,154 @@ func configure_stage(stage_id,mods):
 			2:
 				filename = "res://stages/Stage2/stage_2.tscn"
 			3:
-				filename = ""
+				filename = "res://stages/Stage3/stage_3.tscn"
 		get_tree().change_scene_to_file(filename)
 	
+
+# Audio Players
+var music_player: AudioStreamPlayer
+var sfx_player: AudioStreamPlayer
+
+# Settings
+var music_volume := 0.8
+var sfx_volume := 1.0
+var running_scene = false
+const PAUSE_MENU = preload("res://stages/HUD/pause.tscn")
+
+var pause_menu: CanvasLayer
+
+func _ready():
+	boss_stage_configured.connect(configure_stage)
+	pause_menu = PAUSE_MENU.instantiate()
+	get_tree().root.add_child.call_deferred(pause_menu)
+	pause_menu.hide()
+
+	music_player = AudioStreamPlayer.new()
+	sfx_player = AudioStreamPlayer.new()
+
+	add_child(music_player)
+	add_child(sfx_player)
+
+	music_player.bus = "Music"
+	sfx_player.bus = "SFX"
+	Dialogic.timeline_ended.connect(_on_timeline_ended)
+
+
+# =========================
+# MUSIC
+# =========================
+
+func play_music(stream: AudioStream, fade_duration := 0.5) -> void:
+	if music_player.stream == stream and music_player.playing:
+		return
+
+	if music_player.playing:
+		if fade_duration > 0:
+			var tween = create_tween()
+			tween.tween_property(
+				music_player,
+				"volume_db",
+				-40.0,
+				fade_duration
+			)
+			await tween.finished
+
+	music_player.stream = stream
+	music_player.volume_db = linear_to_db(music_volume)
+	music_player.play()
+
+	if fade_duration > 0:
+		music_player.volume_db = -40.0
+		var tween = create_tween()
+		tween.tween_property(
+			music_player,
+			"volume_db",
+			linear_to_db(music_volume),
+			fade_duration
+		)
+
+
+func stop_music(fade_duration := 0.5) -> void:
+	if not music_player.playing:
+		return
+
+	if fade_duration > 0:
+		var tween = create_tween()
+		tween.tween_property(music_player, "volume_db", -40.0, fade_duration)
+		await tween.finished
+
+	music_player.stop()
+
+
+func set_music_volume(value: float) -> void:
+	music_volume = clampf(value, 0.0, 1.0)
+	music_player.volume_db = linear_to_db(music_volume) if music_volume > 0 else -80.0
+
+
+# =========================
+# SFX
+# =========================
+
+func play_sfx(stream: AudioStream, volume := 1.0) -> void:
+	sfx_player.stream = stream
+	sfx_player.volume_db = linear_to_db(clampf(volume, 0.0, 1.0))
+	sfx_player.play()
+
+
+func set_sfx_volume(value: float) -> void:
+	sfx_volume = clampf(value, 0.0, 1.0)
+
+
+# Timeline -> Scene tujuan
+var cutscene_routes: Dictionary = {
+	"boss1": "res://characters/Boss1/boss_1.tscn",
+	"boss2": "res://characters/Boss2/boss_2.tscn",
+	"boss3": "res://characters/Boss3/boss_3.tscn"
+}
+
+var active_cutscene: String = ""
+
+
+func play_cutscene(cutscene_id: String) -> void:
+	if not cutscene_routes.has(cutscene_id):
+		push_warning("Cutscene tidak ditemukan: " + cutscene_id)
+		return
+
+	active_cutscene = cutscene_id
+
+	var timeline_path := "res://dialogic/timelines/%s.dtl" % cutscene_id
+	Dialogic.start(timeline_path)
+
+static var current_scene = ""
+func _on_timeline_ended() -> void:
+	running_scene = false
+	print("Current scene: ", current_scene)
+	match current_scene:
+		"start_boss_stage_1":
+			PrestageEvaluator.emit_stage_modifiers(1)
+		"start_boss_stage_2":
+			PrestageEvaluator.emit_stage_modifiers(2)
+		"start_boss_stage_3":
+			PrestageEvaluator.emit_stage_modifiers(3)
+	current_scene = ""
+	return
+	#var next_scene: String = cutscene_routes.get(active_cutscene, "")
+#
+	#print("Cutscene selesai: ", active_cutscene)
+	#if (next_scene==""):
+		#return
+	#active_cutscene = ""
+#
+	#if next_scene.is_empty():
+		#return
+#
+	#get_tree().change_scene_to_file.call_deferred(next_scene)
+
+func go_to(path: String):
+	get_tree().change_scene_to_file(path)
+
+func pause():
+	pause_menu.open()
+func unpause():
+	pause_menu.close()
+# Handle pause

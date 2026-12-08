@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://1so7aeg6fw3o" path="res://characters/Boss1/States/finite_state_machine.gd" id="3_ftvk1"]
 [ext_resource type="Script" uid="uid://drachbyk554q3" path="res://characters/Boss1/States/enter.gd" id="3_jx07e"]
 [ext_resource type="Script" uid="uid://c3t0vqkvuow5e" path="res://characters/Boss1/States/wandering.gd" id="4_arqqe"]
+[ext_resource type="Texture2D" uid="uid://dtjffg7aiij6f" path="res://assets/boss/stage1/batang_sawit.png" id="4_vogp0"]
 [ext_resource type="Script" uid="uid://c7w2wucr57up1" path="res://characters/Boss1/States/evade.gd" id="5_luikf"]
 [ext_resource type="Script" uid="uid://ed7syn0oi7st" path="res://characters/Boss1/States/range.gd" id="6_ftvk1"]
 [ext_resource type="Script" uid="uid://br13clchcmx6v" path="res://characters/Boss1/States/jump.gd" id="7_oae5f"]
@@ -38,7 +39,7 @@ animations = [{
 size = Vector2(66, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jx07e"]
-size = Vector2(50, 92)
+size = Vector2(92, 50)
 
 [sub_resource type="Animation" id="Animation_rf5an"]
 length = 0.001
@@ -256,7 +257,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_luikf"]
-radius = 75.026665
+radius = 71.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ftvk1"]
 radius = 200.0
@@ -265,6 +266,15 @@ radius = 200.0
 collision_layer = 8
 collision_mask = 3
 script = ExtResource("1_87py5")
+MAX_HEALTH = 230.0
+dash_can_transition = false
+jump_cooldown = 8.0
+jump_can_transition = false
+meele_cooldown = 6.0
+spawn_cooldown = 16.0
+spawn_can_transition = false
+spit_cooldown = 20.0
+spit_can_transition = false
 
 [node name="JumpHitbox" type="Area2D" parent="." unique_id=1616495260]
 collision_layer = 0
@@ -291,9 +301,12 @@ position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_idoaj")
 
 [node name="MeleeAttack" type="Area2D" parent="." unique_id=272879344]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttack" unique_id=1238416646]
-position = Vector2(1, 45)
+position = Vector2(46, 0)
 shape = SubResource("RectangleShape2D_jx07e")
 
 [node name="ColorRect" type="ColorRect" parent="MeleeAttack" unique_id=1627958417]
@@ -311,6 +324,15 @@ grow_vertical = 2
 rotation = -1.5707964
 pivot_offset = Vector2(25, 0)
 color = Color(1, 0, 0, 0.60784316)
+
+[node name="TextureRect" type="TextureRect" parent="MeleeAttack" unique_id=1064063265]
+visible = false
+offset_left = -27.0
+offset_top = 30.0
+offset_right = 36.0
+offset_bottom = 152.27274
+rotation = 4.712389
+texture = ExtResource("4_vogp0")
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=425954790 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_ftvk1")
@@ -366,6 +388,7 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 libraries/ = SubResource("AnimationLibrary_idoaj")
 
 [node name="MeleeArea" type="Area2D" parent="." unique_id=763665196]
+visible = false
 collision_layer = 0
 collision_mask = 4
 monitorable = false
@@ -374,6 +397,7 @@ monitorable = false
 shape = SubResource("CircleShape2D_luikf")
 
 [node name="RangeArea" type="Area2D" parent="." unique_id=514800308]
+visible = false
 collision_layer = 0
 collision_mask = 4
 monitorable = false
@@ -381,8 +405,6 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea" unique_id=134956710]
 shape = SubResource("CircleShape2D_ftvk1")
 
-[connection signal="body_entered" from="MeleeAttack" to="FiniteStateMachine/Melee" method="_on_melee_attack_body_entered"]
-[connection signal="body_exited" from="MeleeAttack" to="FiniteStateMachine/Melee" method="_on_melee_attack_body_exited"]
 [connection signal="body_entered" from="MeleeArea" to="FiniteStateMachine/Melee" method="_on_melee_area_body_entered"]
 [connection signal="body_exited" from="MeleeArea" to="FiniteStateMachine/Melee" method="_on_melee_area_body_exited"]
 [connection signal="body_entered" from="RangeArea" to="FiniteStateMachine/Range" method="_on_range_area_body_entered"]

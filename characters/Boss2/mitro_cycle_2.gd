@@ -27,10 +27,13 @@ const CLEAN_ROUND_DAMAGE := 9
 const FIRST_ROCKFALL_ACTION := Attack.CROSS + 1
 const ROCKFALL_COOLDOWN_ROUNDS := 2
 const CLEAN_ROUNDS_FOR_ROCKFALL := 2
-const ATTACK_STATES := ["BatuJatuh", "Hentakan", "BatuBerderet", "RetakanSilang"]
+const ATTACK_STATES := ["GoldenImpact", "CavernQuake", "GoldBarrage", "CrossRift"]
 const ACTION_NAMES := [
-	"Emas jatuh", "Hentakan emas", "Emas berderet", "Retakan emas silang",
-	"Emas jatuh + guguran", "Hentakan emas + guguran", "Emas berderet + guguran", "Retakan emas silang + guguran",
+	"Golden Impact", "Cavern Quake", "Gold Barrage", "Cross Rift",
+	"Golden Impact + Cave-In",
+	"Cavern Quake + Cave-In",
+	"Gold Barrage + Cave-In",
+	"Cross Rift + Cave-In",
 ]
 const PRIMARY_RADII := [58.0, 116.0, 40.0, 41.0]
 const PRIMARY_DAMAGE := [16, 16, 11, 17]
@@ -38,8 +41,10 @@ const LINE_SPACING := 72.0
 const LINE_INTERVAL := 0.18
 const CROSS_DISTANCE := 86.0
 const CROSS_IMPACT_TIME := 0.65
-
+# Change this MAX HEALTH to Change The actual health
+const MAX_HEALTH := 180
 @export var target: CharacterBody2D
+@export var log_q_learning := false
 @onready var fsm: FiniteStateMachine = $FiniteStateMachine
 @onready var primary_markers: Array[Sprite2D] = [$Attack, $Attack2, $Attack3, $Attack4]
 
@@ -70,6 +75,7 @@ var time_at_range := 0.0
 
 func _ready() -> void:
 	fsm.disabled = target == null
+	var boss_hp := MAX_HEALTH
 
 func player_hp() -> int:
 	return maxi(0, int(target.health))
@@ -100,7 +106,8 @@ func take_damage(amount: int) -> void:
 	boss_hp = maxi(0, boss_hp - amount)
 	if boss_hp == 0:
 		fsm.transition("Evaluate")
-
+	Global.boss_health_change.emit(boss_hp)
+	
 func advance_attack(delta: float) -> bool:
 	observe_player(delta)
 	var previous := elapsed
@@ -124,9 +131,7 @@ func begin_round() -> void:
 	if state.is_empty():
 		state = _observe_state("normal", false)
 	var rockfall_ready := next_action_count > FIRST_ROCKFALL_ACTION
-	var rockfall_due := not rockfall_started or skipped_ready_rockfall
-	var first_action := FIRST_ROCKFALL_ACTION if rockfall_ready and rockfall_due else 0
-	action = policy.choose(state, next_action_count, first_action)
+	action = policy.choose(state, next_action_count, _first_available_action())
 	if rockfall_ready and action < FIRST_ROCKFALL_ACTION:
 		skipped_ready_rockfall = true
 	round_start_hp = player_hp()
@@ -134,6 +139,11 @@ func begin_round() -> void:
 	dash_count = 0
 	previous_dash_time = float(target.dash_remaining)
 	time_at_range = 0.0
+
+func _first_available_action() -> int:
+	var rockfall_ready := next_action_count > FIRST_ROCKFALL_ACTION
+	var rockfall_due := not rockfall_started or skipped_ready_rockfall
+	return FIRST_ROCKFALL_ACTION if rockfall_ready and rockfall_due else 0
 
 func attack_state_name() -> String:
 	return ATTACK_STATES[action % FIRST_ROCKFALL_ACTION]
@@ -209,13 +219,18 @@ func evaluate_round(terminal: bool) -> void:
 	last_reward = damage_taken / 16.0 - damage_dealt / 36.0
 	if action >= FIRST_ROCKFALL_ACTION:
 		last_reward -= 0.1
-	policy.learn(state, action, last_reward, next_state, 0 if terminal else next_action_count)
+	var q_before := policy.get_q_value(state, action) if log_q_learning else 0.0
+	policy.learn(state, action, last_reward, next_state, 0 if terminal else next_action_count, _first_available_action())
 	updates += 1
+	if log_q_learning:
+		print("[Q-table] Ronde %d | state=%s | aksi=%d (%s) | reward=%.3f | Q=%.3f -> %.3f" % [
+			updates, state, action, ACTION_NAMES[action], last_reward, q_before, policy.get_q_value(state, action),
+		])
 	state = next_state
 
 func _observe_state(habit: String, can_use_rockfall: bool) -> String:
 	var distance := "dekat" if target.global_position.distance_to(global_position) <= 116 else "jauh"
-	return "%s/%s/%s" % [habit, distance, "guguran siap" if can_use_rockfall else "guguran terkunci"]
+	return "%s/%s/%s" % [habit, distance, "Cave-In ready" if can_use_rockfall else "Cave-In locked"]
 
 func hide_attack_markers() -> void:
 	for marker in primary_markers:

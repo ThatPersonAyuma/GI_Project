@@ -1,0 +1,42 @@
+[gd_resource type="TileSet" format=3 uid="uid://lhwivuosk3lo"]
+
+[ext_resource type="Texture2D" uid="uid://dm4ognyh6vnts" path="res://assets/stages/stage_2/tileset/tepi_kolam_lava.png" id="1_p1ba7"]
+[ext_resource type="Texture2D" uid="uid://bcpf6p38b6t8c" path="res://assets/stages/stage_2/tileset/beyonderboy_lava.png" id="2_gn5oy"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pmmec"]
+texture = ExtResource("1_p1ba7")
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xylgh"]
+texture = ExtResource("2_gn5oy")
+margins = Vector2i(0, 4)
+1:10/animation_separation = Vector2i(7, 0)
+1:10/animation_frame_0/duration = 0.16
+1:10/animation_frame_1/duration = 0.16
+1:10/animation_frame_2/duration = 0.16
+1:10/animation_frame_3/duration = 0.16
+1:10/animation_frame_4/duration = 0.16
+1:10/animation_frame_5/duration = 0.16
+1:10/animation_frame_6/duration = 0.16
+1:10/0 = 0
+7:10/animation_separation = Vector2i(7, 0)
+7:10/animation_frame_0/duration = 0.16
+7:10/animation_frame_1/duration = 0.16
+7:10/animation_frame_2/duration = 0.16
+7:10/animation_frame_3/duration = 0.16
+7:10/animation_frame_4/duration = 0.16
+7:10/animation_frame_5/duration = 0.16
+7:10/animation_frame_6/duration = 0.16
+7:10/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_pmmec")
+sources/1 = SubResource("TileSetAtlasSource_xylgh")

@@ -2,7 +2,7 @@ extends State
 
 @onready var boss := $"../.."
 @onready var oil_blueprint: PackedScene = preload("res://stages/Stage1/oil.tscn")
-
+@export var IN_AREA_WEIGHT = 3
 @export var spit_offset_distance: float = 35.0 # Jarak genangan muncul di depan Boss ke arah Player
 
 var oil_pool: Array = []
@@ -11,6 +11,7 @@ var is_player_in: bool = false
 var idx: int = -1
 
 func _ready() -> void:
+	print("Spit transition")
 	idx = Global.get_idx("Spit")
 	max_oil = Global.BOSS_CONFIG.NUM_OIL
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 		oil_instance.finished.connect(_update_transition_availability)
 		oil_instance.tree_exiting.connect(_on_oil_freed)
 		root_node.add_child.call_deferred(oil_instance)
+	
 
 func enter() -> void:
 	if not is_player_in:
@@ -82,9 +84,11 @@ func _on_oil_freed() -> void:
 func _on_range_area_body_entered(body: Node2D) -> void:
 	if body == Global.Player:
 		is_player_in = true
+		boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
 		if boss.chasing and boss.chase_trans_id == idx:
 			Global.CHASING.emit(idx)
 
 func _on_range_area_body_exited(body: Node2D) -> void:
 	if body == Global.Player:
 		is_player_in = false
+		boss.STATE_WEIGHT[idx] -= IN_AREA_WEIGHT

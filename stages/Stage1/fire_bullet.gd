@@ -4,7 +4,7 @@ extends Area2D
 @onready var sprite := $AnimatedSprite2D
 @export var speed: float = 350.0
 @export var max_lifetime: float = 3.0
-
+static var audio = preload("res://assets/audios/fireball.mp3")
 var direction_deg: float = 0.0
 var velocity_dir: Vector2 = Vector2.RIGHT
 var life_timer: float = 0.0
@@ -62,6 +62,7 @@ func check_current():
 
 # Ubah fungsi end() menjadi:
 func end() -> void:
+	Global.play_sfx(audio)
 	is_active = false
 	visible = false
 	sprite.stop()

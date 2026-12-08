@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bodymrjmtmwfb"]
+
+[ext_resource type="Script" uid="uid://drbcsuum5pbmk" path="res://stages/transition/transition_2.gd" id="1_ldog5"]
+
+[node name="Transition2" type="Node2D" unique_id=2064038005]
+script = ExtResource("1_ldog5")

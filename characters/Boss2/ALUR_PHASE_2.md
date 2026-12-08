@@ -28,7 +28,7 @@ Stage 2
 | `Enter` | [enter.gd](States/enter.gd), `physics_update()` | Pada tick fisika pertama, masuk ke `Wander`. |
 | `Wander` | [wander.gd](States/wander.gd), `enter()` dan `physics_update()` | `enter()` memanggil `boss.begin_round()`, lalu controller memanggil **`policy.choose()`**. `physics_update()` menjalankan gerak menyamping atau mendekat. Saat waktunya habis, masuk ke `Dash` jika syarat jarak dan cooldown terpenuhi, atau langsung masuk ke serangan terpilih. |
 | `Dash` | [dash.gd](States/dash.gd), `enter()`, `physics_update()`, `exit()` | Mengunci arah ke pemain, menampilkan aba-aba, bergerak cepat, lalu masuk ke serangan yang dipilih sebelumnya. Sprite dash disembunyikan saat keluar. |
-| `BatuJatuh`, `Hentakan`, `BatuBerderet`, `RetakanSilang` | [attack.gd](States/attack.gd), `enter()` dan `physics_update()` | Keempat node memakai script yang sama. `begin_attack()` memanggil `_prepare_primary_impacts()` untuk mengatur posisi dan waktu benturan. `advance_attack()` menangani benturan, susulan, dan guguran tambahan jika aksi memuatnya. |
+| `GoldenImpact` (Golden Impact), `CavernQuake` (Cavern Quake), `GoldBarrage` (Gold Barrage), `CrossRift` (Cross Rift) | [attack.gd](States/attack.gd), `enter()` dan `physics_update()` | Keempat node memakai script yang sama. `begin_attack()` memanggil `_prepare_primary_impacts()` untuk mengatur posisi dan waktu benturan. `advance_attack()` menangani benturan, susulan, dan Cave-In jika aksi memuatnya. |
 | `Recovery` | [recovery.gd](States/recovery.gd), `enter()` dan `physics_update()` | Menghentikan gerak Mitro dan menyembunyikan penanda. Pemain punya 1,1 detik untuk menyerang sebelum `Evaluate`. Damage balasan selama jeda masuk ke hasil ronde. |
 | `Evaluate` | [evaluate.gd](States/evaluate.gd), `enter()` | `boss.evaluate_round()` menghitung reward, memperbarui syarat A1, lalu memanggil **`policy.learn()`** sekali. Jika pertarungan masih berjalan, FSM kembali ke `Wander`. Jika HP salah satu habis, FSM masuk `Exit`. |
 | `Exit` | [exit.gd](States/exit.gd), `enter()` | Menyembunyikan penanda serangan yang tersisa. Tampilan hasil diatur oleh script Stage 2. |
@@ -37,12 +37,12 @@ Kalau MC tumbang selama kombo, `attack.gd` mengarahkan FSM langsung ke `Evaluate
 
 ## Contoh satu keputusan Q-table
 
-1. Di akhir ronde, `evaluate_round()` membentuk situasi berikutnya lewat `_observe_state()`. Contoh kuncinya `dash/jauh/guguran siap`. Kunci itu menggabungkan kebiasaan gerak, jarak, dan ketersediaan guguran.
-2. Saat `Wander` berikutnya mulai, `begin_round()` memanggil `policy.choose(state, next_action_count, first_action)`. Q-table biasanya memilih nilai tertinggi di antara aksi yang tersedia dan punya peluang 20% untuk mencoba aksi acak. Indeks 0–3 adalah empat pola dasar. Indeks 4–7 memakai pola yang sama dengan guguran tambahan.
-3. Misalnya Q-table memilih indeks **6**, yaitu **Emas Berderet + guguran**. `attack_state_name()` menghitung `6 % 4 = 2`, sehingga FSM masuk ke `BatuBerderet`. Controller juga melihat bahwa indeks 6 termasuk kelompok guguran dan mengaktifkan hazard tambahan.
-4. Di `Evaluate`, reward naik jika Mitro memberi damage dan turun jika Mitro terkena damage. Aksi guguran mendapat pengurang kecil. `learn()` memperbarui kolom **6** pada baris situasi awal, dengan mempertimbangkan pilihan terbaik di situasi berikutnya. HUD **Update** naik satu.
+1. Di akhir ronde, `evaluate_round()` membentuk situasi berikutnya lewat `_observe_state()`. Contoh kuncinya `dash/jauh/Cave-In ready`. Kunci itu menggabungkan kebiasaan gerak, jarak, dan ketersediaan Cave-In.
+2. Saat `Wander` berikutnya mulai, `begin_round()` memanggil `policy.choose(state, next_action_count, first_action)`. Q-table biasanya memilih nilai tertinggi di antara aksi yang tersedia dan punya peluang 20% untuk mencoba aksi acak. Indeks 0–3 adalah empat pola dasar. Indeks 4–7 memakai pola yang sama dengan Cave-In.
+3. Misalnya Q-table memilih indeks **6**, yaitu **Gold Barrage + Cave-In**. `attack_state_name()` menghitung `6 % 4 = 2`, sehingga FSM masuk ke `GoldBarrage`. Controller juga memicu Cave-In sebagai bahaya tambahan di arena.
+4. Di `Evaluate`, reward naik jika Mitro memberi damage dan turun jika Mitro terkena damage. Aksi dengan Cave-In mendapat penalti reward 0,1. `learn()` memperbarui kolom **6** pada baris situasi awal, dengan mempertimbangkan pilihan terbaik di situasi berikutnya. HUD **Update** naik satu.
 
-**Aturan A1.** Guguran tersedia jika dua dari empat ronde terakhir bersih dan cooldown habis. Ronde bersih berarti MC memberi minimal 9 damage tanpa terkena damage. Guguran pertama muncul begitu syarat terpenuhi. Setelah itu Q-table boleh melewatkan guguran sekali ketika tersedia. Setelah guguran dipakai, cooldown berjalan selama dua ronde biasa.
+**Aturan Cave-In.** Bahaya ini tersedia jika dua dari empat ronde terakhir bersih dan cooldown habis. Ronde bersih berarti MC memberi minimal 9 damage tanpa terkena damage. Cave-In pertama muncul begitu syarat terpenuhi. Setelah itu Q-table boleh melewatkannya sekali ketika tersedia. Setelah Cave-In dipicu, cooldown berjalan selama dua ronde biasa.
 
 ## File pendukung pertarungan
 
