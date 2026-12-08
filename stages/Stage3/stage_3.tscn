@@ -16,83 +16,17 @@ script = ExtResource("1")
 [node name="LavaField" type="Node2D" parent="." unique_id=1644703276]
 script = ExtResource("3")
 
-[node name="PlayerHUD" parent="." unique_id=1689807435 instance=ExtResource("4")]
-offset = Vector2(0, -33)
-transform = Transform2D(1, 0, 0, 1, 0, -33)
+[node name="MC" parent="." unique_id=1129420995 node_paths=PackedStringArray("camera") instance=ExtResource("5")]
+position = Vector2(465, 475)
+camera = NodePath("")
 
-[node name="MC" parent="." unique_id=1129420995 instance=ExtResource("5")]
-position = Vector2(480, 500)
+[node name="Camera2D" type="Camera2D" parent="MC" unique_id=1205641009]
+
+[node name="PlayerHUD" parent="MC/Camera2D" unique_id=1689807435 node_paths=PackedStringArray("mc", "boss") instance=ExtResource("4")]
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
+mc = NodePath("../..")
+boss = NodePath("../../../Boss3")
 
 [node name="Boss3" parent="." unique_id=1236224282 instance=ExtResource("6")]
 position = Vector2(480, 260)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=642757966]
-position = Vector2(480, 350)
-
-[node name="StageHUD" type="CanvasLayer" parent="." unique_id=592069482]
-
-[node name="Layout" type="Control" parent="StageHUD" unique_id=1594895276]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="BossStatus" type="VBoxContainer" parent="StageHUD/Layout" unique_id=1960122597]
-layout_mode = 0
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -254.0
-offset_top = 16.0
-offset_right = -20.0
-mouse_filter = 2
-
-[node name="BossName" type="Label" parent="StageHUD/Layout/BossStatus" unique_id=1935870358]
-layout_mode = 2
-text = "Mitro"
-horizontal_alignment = 1
-
-[node name="BossHP" type="ProgressBar" parent="StageHUD/Layout/BossStatus" unique_id=673893663]
-custom_minimum_size = Vector2(0, 16)
-layout_mode = 2
-mouse_filter = 2
-show_percentage = false
-
-[node name="Attack" type="Label" parent="StageHUD/Layout/BossStatus" unique_id=1860271023]
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Bersiap"
-horizontal_alignment = 1
-
-[node name="Status" type="Label" parent="StageHUD/Layout/BossStatus" unique_id=1364869346]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-horizontal_alignment = 1
-
-[node name="Controls" type="Label" parent="StageHUD/Layout" unique_id=117446063]
-layout_mode = 0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -27.0
-offset_bottom = -7.0
-theme_override_font_sizes/font_size = 13
-text = "WASD Gerak  /  Space Dash  /  J Melee  /  K Shoot  /  L Spellcast  /  R Ulang"
-horizontal_alignment = 1
-
-[node name="Result" type="Label" parent="StageHUD/Layout" unique_id=194935690]
-visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -185.0
-offset_top = -24.0
-offset_right = 185.0
-offset_bottom = 24.0
-theme_override_font_sizes/font_size = 29
-horizontal_alignment = 1
-vertical_alignment = 1

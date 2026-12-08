@@ -7,7 +7,7 @@ signal finished # Sinyal ke Boss saat slime mati dan kembali ke pool
 @onready var trigger_shape: CollisionShape2D = $Trigger/CollisionShape2D
 @onready var main_collider: CollisionShape2D = $CollisionShape2D
 
-@export var MAX_HEALTH: int = 100
+@export var MAX_HEALTH: int = 1
 @export var SPEED: float = 85.0
 @export var attack_cooldown: float = 1.0
 

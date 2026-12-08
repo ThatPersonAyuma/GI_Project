@@ -10,21 +10,25 @@
 script = ExtResource("3_combat")
 
 [node name="Stage1Map" parent="." unique_id=792131227 instance=ExtResource("1_ayd5p")]
-position = Vector2(-263, -229)
 
 [node name="MC" parent="." unique_id=1558161574 node_paths=PackedStringArray("camera") instance=ExtResource("1_pfjju")]
-position = Vector2(-112, 169)
+position = Vector2(298, 422)
 camera = NodePath("Camera2D")
 
 [node name="Camera2D" type="Camera2D" parent="MC" unique_id=1018443633]
+limit_left = 0
+limit_top = 0
+limit_right = 512
+limit_bottom = 512
 
-[node name="PlayerHUD" parent="MC/Camera2D" unique_id=1459655807 node_paths=PackedStringArray("boss") instance=ExtResource("3_4nwxq")]
+[node name="PlayerHUD" parent="MC/Camera2D" unique_id=1459655807 node_paths=PackedStringArray("mc", "boss") instance=ExtResource("3_4nwxq")]
 scale = Vector2(0.5, 0.5)
 transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
+mc = NodePath("../..")
 boss = NodePath("../../../Boss1")
 
 [node name="Boss1" parent="." unique_id=2146386389 instance=ExtResource("2_ayd5p")]
-position = Vector2(174, -113)
+position = Vector2(274, 228)
 jump_weight = 0.0
 spawn_weight = 0.0
 spit_weight = 0.0

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://4bocu7ur0mqd" path="res://stages/HUD/pause.gd" id="1_tg1au"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=2072866719]
+process_mode = 3
 script = ExtResource("1_tg1au")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=181045600]
@@ -34,9 +35,14 @@ layout_mode = 2
 layout_mode = 2
 text = "Cheat Code"
 
-[node name="Exit" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1544809418]
+[node name="MainMenu" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1544809418]
 layout_mode = 2
-text = "Exit"
+text = "Main Menu
+"
+
+[node name="Lanjut" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1423570234]
+layout_mode = 2
+text = "Lanjut"
 
 [node name="CenterContainer2" type="CenterContainer" parent="ColorRect" unique_id=1170400638]
 visible = false
@@ -57,6 +63,10 @@ layout_mode = 2
 layout_mode = 2
 text = "Masukkan Cheat Code"
 
+[node name="CheatCodeStatus" type="Label" parent="ColorRect/CenterContainer2/VBoxContainer" unique_id=1492072064]
+visible = false
+layout_mode = 2
+
 [node name="LineEdit" type="LineEdit" parent="ColorRect/CenterContainer2/VBoxContainer" unique_id=1139085944]
 layout_mode = 2
 placeholder_text = "Code"
@@ -71,6 +81,7 @@ text = "Kembali"
 
 [connection signal="drag_ended" from="ColorRect/CenterContainer/VBoxContainer/HSlider" to="." method="_on_h_slider_drag_ended"]
 [connection signal="pressed" from="ColorRect/CenterContainer/VBoxContainer/CheatCode" to="." method="_on_cheat_code_pressed"]
-[connection signal="pressed" from="ColorRect/CenterContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="ColorRect/CenterContainer/VBoxContainer/MainMenu" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="ColorRect/CenterContainer/VBoxContainer/Lanjut" to="." method="_on_lanjut_pressed"]
 [connection signal="pressed" from="ColorRect/CenterContainer2/VBoxContainer/Submit" to="." method="_on_submit_pressed"]
 [connection signal="pressed" from="ColorRect/CenterContainer2/VBoxContainer/Kembali" to="." method="_on_kembali_pressed"]

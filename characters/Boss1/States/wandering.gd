@@ -51,29 +51,29 @@ func enter() -> void:
 func update(delta: float):
 	think_timer -= delta
 	if think_timer <= 0.0:
-		var health_percentage = boss.get_hp_percentage()
-
-		print("Health:", health_percentage)
-
-		if health_percentage <= 0.0:
-			transition("PhaseChange")
-			return
-
-		var target_phase = boss.boss_phase
-
-		if health_percentage < 0.3:
-			target_phase = 3
-		elif health_percentage < 0.7:
-			target_phase = 2
-
-		if target_phase > boss.boss_phase:
-			boss.boss_phase = target_phase
-			transition("PhaseChange")
-			return
+		#var health_percentage = boss.get_hp_percentage()
+#
+		#print("Health:", health_percentage)
+#
+		#if health_percentage <= 0.0:
+			#transition("PhaseChange")
+			#return
+#
+		#var target_phase = boss.boss_phase
+#
+		#if health_percentage < 0.3:
+			#target_phase = 3
+		#elif health_percentage < 0.7:
+			#target_phase = 2
+#
+		#if target_phase > boss.boss_phase:
+			#boss.boss_phase = target_phase
+			#transition("PhaseChange")
+			#return
 
 		thinking()
 		# Reset timer jika keputusan gagal / tetap di state ini
-		think_timer = 0.5
+		think_timer = 0.3
 	
 func physics_update(delta: float):
 	#print("FIsik")

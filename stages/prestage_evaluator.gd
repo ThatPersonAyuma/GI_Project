@@ -15,8 +15,10 @@ var state: Dictionary = {
 var _last_modifiers: Dictionary = {}
 
 func _ready() -> void:
+	print("setup")
 	_sync_from_dialogic()
 	if Dialogic and Dialogic.signal_event:
+		print("Print connected")
 		Dialogic.signal_event.connect(_on_dialogic_signal)
 
 func reset_state() -> void:
@@ -36,6 +38,7 @@ func get_state_snapshot() -> Dictionary:
 	return state.duplicate(true)
 
 func _on_dialogic_signal(argument: String) -> void:
+	print("Dialogic signal: ", argument)
 	match argument:
 		"eval_fuzzy_stage_1":
 			_eval_stage_1()
@@ -128,7 +131,8 @@ func _emit_stage_modifiers(stage_id: int) -> void:
 			3:
 				_eval_stage_3()
 		mods = _last_modifiers.get(stage_id, {})
-	emit_signal("boss_stage_configured", stage_id, mods)
+
+	Global.boss_stage_configured.emit(stage_id, mods)
 
 func _eval_stage_1() -> void:
 	var bahaya := _read_clamped("bahaya_area", 0.5)

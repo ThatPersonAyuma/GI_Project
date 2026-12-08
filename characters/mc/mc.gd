@@ -5,6 +5,8 @@ extends CharacterBody2D
 @onready var melee_shape: CollisionShape2D = $MeleeArea/CollisionShape2D
 @export var MAX_HEALTH := 100 
 @export var camera: Camera2D
+
+
 var health := 100
 var slowed_val = 0 
 const SPEED := 150.0
@@ -13,7 +15,7 @@ const DASH_DURATION := 0.22
 const ARROW_SCENE := preload("res://characters/mc/projectiles/arrow.tscn")
 const SHOOT_RELEASE_FRAME := 9
 const MELEE_IMPACT_FRAME := 4
-const MELEE_DAMAGE := 15
+var MELEE_DAMAGE := 300
 const ENEMY_COLLISION_LAYER := 8
 const MAX_ENERGY := 100.0
 const ENERGY_REGEN := 26.0
@@ -240,12 +242,14 @@ func take_damage(dmg):
 		return
 	health = maxi(0, health - dmg)
 	hit_effect()
+	Global.mc_health_change.emit(health)
 	if health == 0:
 		can_move = false
 		arrow_pending = false
 		melee_pending = false
 		print("kalah")
-	Global.mc_health_change.emit(health)
+		
+
 
 func take_slow(slow_value: float):
 	slowed_val = max(slowed_val, slow_value)

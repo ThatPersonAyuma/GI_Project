@@ -39,7 +39,7 @@ texture = ExtResource("1_ne0d2")
 [node name="MenuContainer" type="VBoxContainer" parent="." unique_id=774856281]
 offset_left = 58.0
 offset_top = 120.0
-offset_right = 374.0
+offset_right = 408.0
 offset_bottom = 476.0
 scale = Vector2(0.383, 0.383)
 

@@ -15,7 +15,7 @@ const PHASE_MOVES := {
 }
 const MOB_GROUP := &"mobs"
 
-@export var MAX_HEALTH := 1200
+@export var MAX_HEALTH := 400
 @export_range(0.1, 0.9) var phase_2_threshold := 0.5 ## Berubah wujud saat HP <= persentase ini.
 @export var arena := Rect2(239, 134, 480, 470) ## Batas arena untuk gerak, meteor, dan lava.
 
@@ -156,6 +156,7 @@ func take_damage(amount: int) -> void:
 		return
 	if phase == 1 and not phase_change_pending and get_hp_percentage() <= phase_2_threshold:
 		phase_change_pending = true
+	Global.boss_health_change.emit(health)
 
 func become_krakatau() -> void:
 	phase = 2

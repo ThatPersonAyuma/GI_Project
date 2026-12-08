@@ -90,6 +90,7 @@ signal mc_loaded
 signal boss_stage_configured(stage_id, mods)
 
 func configure_stage(stage_id,mods):
+	print("Goooo")
 	if (stage_id>=1 and stage_id<=3):
 		var filename = ""
 		match  stage_id:
@@ -98,7 +99,7 @@ func configure_stage(stage_id,mods):
 			2:
 				filename = "res://stages/Stage2/stage_2.tscn"
 			3:
-				filename = ""
+				filename = "res://stages/Stage3/stage_3.tscn"
 		get_tree().change_scene_to_file(filename)
 	
 
@@ -110,7 +111,16 @@ var sfx_player: AudioStreamPlayer
 var music_volume := 0.8
 var sfx_volume := 1.0
 var running_scene = false
-func _ready() -> void:
+const PAUSE_MENU = preload("res://stages/HUD/pause.tscn")
+
+var pause_menu: CanvasLayer
+
+func _ready():
+	boss_stage_configured.connect(configure_stage)
+	pause_menu = PAUSE_MENU.instantiate()
+	get_tree().root.add_child.call_deferred(pause_menu)
+	pause_menu.hide()
+
 	music_player = AudioStreamPlayer.new()
 	sfx_player = AudioStreamPlayer.new()
 
@@ -191,7 +201,7 @@ func set_sfx_volume(value: float) -> void:
 var cutscene_routes: Dictionary = {
 	"boss1": "res://characters/Boss1/boss_1.tscn",
 	"boss2": "res://characters/Boss2/boss_2.tscn",
-	#"boss3": ,
+	"boss3": "res://characters/Boss3/boss_3.tscn"
 }
 
 var active_cutscene: String = ""
@@ -223,4 +233,13 @@ func _on_timeline_ended() -> void:
 	if next_scene.is_empty():
 		return
 
-	get_tree().change_scene_to_file(next_scene)
+	get_tree().change_scene_to_file.call_deferred(next_scene)
+
+func go_to(path: String):
+	get_tree().change_scene_to_file(path)
+
+func pause():
+	pause_menu.open()
+func unpause():
+	pause_menu.close()
+# Handle pause

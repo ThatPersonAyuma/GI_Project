@@ -194,8 +194,28 @@ func take_damage(amount: int):
 		return
 	hit_effect()
 	health = max(0, health-amount)
+	eval_hp()
 	Global.boss_health_change.emit(health)
-	print("health: ", health, "Dmg: ", amount)
+	if (health == 0):
+		Global.Player.can_take_damage = false
+		
+func eval_hp():
+	var health_percentage = get_hp_percentage()
+
+	print("Health:", health_percentage)
+
+	if health_percentage <= 0.0:
+		state_machine.transition("PhaseChange")
+		return
+
+	var target_phase = boss_phase
+
+	if health_percentage < 0.3:
+		target_phase = 3
+	elif health_percentage < 0.7:
+		target_phase = 2
+	if (target_phase!=boss_phase):
+		state_machine.transition("PhaseChange")
 
 func _on_melee_attack_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.

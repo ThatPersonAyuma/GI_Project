@@ -2,8 +2,9 @@ extends State
 @onready var boss := $"../.."
 
 func enter():
+	print("HP Boss : ", boss.health)
 	if boss.health <= 0:
-		transition("Exit")
+		transition.call_deferred("Exit")
 		return
 
 	if boss.boss_phase >= 2:
