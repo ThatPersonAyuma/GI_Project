@@ -34,7 +34,6 @@ func _ready() -> void:
 
 func enter() -> void:
 	if not is_player_in:
-		print("transition to chase")
 		boss.chase_trans_name = "Melee"
 		boss.chasing = true
 		boss.chase_trans_id = idx
@@ -120,12 +119,10 @@ func _check_hit_overlap() -> void:
 
 	melee_area.force_update_transform()
 	var bodies := melee_area.get_overlapping_bodies()
-	print("check damage, bodies: ", bodies)
 
 	for body in bodies:
 		if body == Global.Player:
 			_has_dealt_damage = true
-			print("take damage")
 			if body.has_method("take_damage"):
 				body.take_damage(damage_amount)
 			break
@@ -160,12 +157,10 @@ func _kill_tween() -> void:
 
 func _on_melee_area_body_entered(body: Node2D) -> void:
 	if body == Global.Player:
-		print("Player melee area in ", boss.chasing, boss.chase_trans_id == idx)
 		is_player_in = true
 		boss.STATE_WEIGHT[idx] += IN_AREA_WEIGHT
 		boss.STATE_WEIGHT[dash_idx] += IN_AREA_WEIGHT
 		if boss.chasing and boss.chase_trans_id == idx:
-			print("Emit")
 			Global.CHASING.emit(idx)
 		if _is_attack_active:
 			_check_hit_overlap()

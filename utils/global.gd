@@ -55,15 +55,16 @@ class ANIM_NAMES:
 	static var DASH = "dash" 
 	
 class BOSS_CONFIG:
-	static var DMG_FIRE_BALL = 20
+	static var DMG_FIRE_BALL = 10
 	static var DMG_OIL_BURNING = 3
 	static var DUR_OIL = 6 
-	static var DMG_EXPLOSION = 30
+	static var DMG_EXPLOSION = 13
 	static var DUR_EXPLO_CHASE = 6
 	static var NUM_FIREBALL = 6
-	static var DMG_BLUE_SLIME = 10
+	static var DMG_BLUE_SLIME = 3
 	static var NUM_OIL = 3
 	static var VAL_SLOW_OIL = 0.2
+	static var DMG_JUMP = 13
 signal CHASING(idx: int)
 static func aim_smart(boss, prediction_weight: float = 1.0):
 	if not is_instance_valid(Global.Player):

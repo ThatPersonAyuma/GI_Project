@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cr0s18w0nf4l"]
+
+[ext_resource type="Texture2D" uid="uid://ctoaw4a5dahh2" path="res://assets/status_icons/PNG/Debuff/Movement Speed Down.png" id="1_fxeok"]
+
+[node name="Status" type="Control" unique_id=2142430716]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=959670597]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_fxeok")

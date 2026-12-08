@@ -29,6 +29,3 @@ boss = NodePath("../../../Boss1")
 
 [node name="Boss1" parent="." unique_id=2146386389 instance=ExtResource("2_ayd5p")]
 position = Vector2(274, 228)
-jump_weight = 0.0
-spawn_weight = 0.0
-spit_weight = 0.0

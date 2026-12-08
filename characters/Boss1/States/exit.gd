@@ -11,7 +11,6 @@ var original_camera_position: Vector2
 
 
 func enter() -> void:
-	print("Exit")
 	# Escape untuk Boss 1 & 2 dan defeated pada Boss 3
 	run_cutscene()
 

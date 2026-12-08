@@ -4,19 +4,17 @@ extends State
 
 @export_group("Dash")
 @export var dash_speed := 450.0
-@export var dash_duration := 0.35
+@export var dash_duration := 1.0
 
 var dash_direction: Vector2 = Vector2.ZERO
 var dash_elapsed := 0.0
 
 
-func enter():
+func enter() -> void:
 	dash_elapsed = 0.0
 
-	# Tentukan arah dash menjauhi player
-	dash_direction = (
-		Global.Player.global_position
-	).normalized()
+	# Hitung arah dari posisi boss menuju posisi pemain
+	dash_direction = boss.global_position.direction_to(Global.Player.global_position)
 
 	if dash_direction == Vector2.ZERO:
 		dash_direction = Vector2.RIGHT
@@ -25,22 +23,17 @@ func enter():
 	boss.can_be_hurt = false
 
 
-func physics_update(delta: float):
+func physics_update(delta: float) -> void:
+	dash_elapsed += delta
 	if dash_elapsed >= dash_duration:
 		boss.velocity = Vector2.ZERO
 		transition("Wander")
 		return
 
-	dash_elapsed += delta
-
 	boss.velocity = dash_direction * dash_speed
 	boss.move_and_slide()
 
 
-func update(delta: float):
-	pass
-
-
-func exit():
+func exit() -> void:
 	boss.velocity = Vector2.ZERO
 	boss.can_be_hurt = true
