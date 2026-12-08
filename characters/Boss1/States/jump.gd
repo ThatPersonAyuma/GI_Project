@@ -8,7 +8,6 @@ func _ready() -> void:
 
 func enter():
 	if (not is_player_in):
-		print("transition to chase, idx: ", idx)
 		boss.chase_trans_name = "Jump"
 		boss.chasing = true
 		boss.chase_trans_id = idx

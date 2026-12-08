@@ -15,7 +15,7 @@ const DASH_DURATION := 0.22
 const ARROW_SCENE := preload("res://characters/mc/projectiles/arrow.tscn")
 const SHOOT_RELEASE_FRAME := 9
 const MELEE_IMPACT_FRAME := 4
-var MELEE_DAMAGE := 300
+var MELEE_DAMAGE := 15
 const ENEMY_COLLISION_LAYER := 8
 const MAX_ENERGY := 100.0
 const ENERGY_REGEN := 26.0
@@ -242,6 +242,7 @@ func take_damage(dmg):
 		return
 	health = maxi(0, health - dmg)
 	hit_effect()
+	print("Current Health", health)
 	Global.mc_health_change.emit(health)
 	if health == 0:
 		can_move = false

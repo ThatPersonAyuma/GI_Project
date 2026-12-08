@@ -1,12 +1,12 @@
 extends State
 @onready var boss : CharacterBody2D= $"../.."
 @export_group("Wander")
-@export var wander_radius := 0.7
+@export var wander_radius := 0.3
 @export var wander_interval := Vector2(1.0, 3.0)
 @export var wander_weight := 0.7
 
 @export_group("Steering")
-@export var flee_weight := 1.5
+@export var flee_weight := 0.5
 @export var avoidance_weight := 3.0
 @export var look_ahead := 100.0
 @export var feeler_angle := 35.0
@@ -51,32 +51,12 @@ func enter() -> void:
 func update(delta: float):
 	think_timer -= delta
 	if think_timer <= 0.0:
-		#var health_percentage = boss.get_hp_percentage()
-#
-		#print("Health:", health_percentage)
-#
-		#if health_percentage <= 0.0:
-			#transition("PhaseChange")
-			#return
-#
-		#var target_phase = boss.boss_phase
-#
-		#if health_percentage < 0.3:
-			#target_phase = 3
-		#elif health_percentage < 0.7:
-			#target_phase = 2
-#
-		#if target_phase > boss.boss_phase:
-			#boss.boss_phase = target_phase
-			#transition("PhaseChange")
-			#return
 
 		thinking()
 		# Reset timer jika keputusan gagal / tetap di state ini
 		think_timer = 0.3
 	
 func physics_update(delta: float):
-	#print("FIsik")
 	wandering(delta)
 	
 func exit():

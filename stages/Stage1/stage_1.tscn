@@ -21,7 +21,7 @@ limit_top = 0
 limit_right = 512
 limit_bottom = 512
 
-[node name="PlayerHUD" parent="MC/Camera2D" unique_id=1459655807 node_paths=PackedStringArray("mc", "boss") instance=ExtResource("3_4nwxq")]
+[node name="PlayerHUD" parent="MC/Camera2D" unique_id=1459655807 node_paths=PackedStringArray("mc", "boss") instance=ExtResource("4_hud")]
 scale = Vector2(0.5, 0.5)
 transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
 mc = NodePath("../..")
@@ -29,6 +29,3 @@ boss = NodePath("../../../Boss1")
 
 [node name="Boss1" parent="." unique_id=2146386389 instance=ExtResource("2_ayd5p")]
 position = Vector2(274, 228)
-jump_weight = 0.0
-spawn_weight = 0.0
-spit_weight = 0.0

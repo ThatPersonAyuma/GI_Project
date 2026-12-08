@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var state_machine := $FiniteStateMachine
 @onready var anim_player := $AnimationPlayer
 @onready var sprite := $AnimatedSprite2D
+@onready var jump_area := $JumpHitbox
 @export var MAX_HEALTH = 1000.0
 var health = MAX_HEALTH
 @export var can_be_hurt:=true
@@ -82,7 +83,6 @@ func _ready() -> void:
 	ready_times.resize(STATE_AMOUNT)
 	ready_times.fill(0.0)
 	health = MAX_HEALTH
-	print("Health: ", health)
 	STATE_WEIGHT = [
 		enter_weight,
 		wondering_weight,
@@ -210,12 +210,17 @@ func eval_hp():
 
 	var target_phase = boss_phase
 
-	if health_percentage < 0.3:
+	if health_percentage < 0.5:
 		target_phase = 3
-	elif health_percentage < 0.7:
+	elif health_percentage < 0.75:
 		target_phase = 2
 	if (target_phase!=boss_phase):
+		boss_phase = target_phase
 		state_machine.transition("PhaseChange")
 
 func _on_melee_attack_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
+
+func check_damage_jump():
+	if jump_area.overlaps_body(Global.Player):
+		Global.Player.take_damage(Global.BOSS_CONFIG.DMG_JUMP)
