@@ -82,4 +82,5 @@ func fade_boss() -> void:
 
 func play_next_stage() -> void:
 	# Sesuaikan dengan sistem pergantian stage milikmu
+	Global.stop_music(1)
 	get_tree().change_scene_to_file("res://stages/transition/transition_2.tscn")

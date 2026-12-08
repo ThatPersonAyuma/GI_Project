@@ -31,7 +31,7 @@ audio music "res://assets/audios/prestage.mp3"
 
 [signal arg="eval_fuzzy_stage_1"]
 set {MitroNyawit.prestage1} = 1.0
+[signal arg="start_boss_stage_1"]
 Narasi: {MitroNyawit.efek_boss}
 audio music -
 [background fade="0.0"]
-[signal arg="start_boss_stage_1"]

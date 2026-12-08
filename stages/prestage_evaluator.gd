@@ -38,7 +38,7 @@ func get_state_snapshot() -> Dictionary:
 	return state.duplicate(true)
 
 func _on_dialogic_signal(argument: String) -> void:
-	print("Dialogic signal: ", argument)
+	print("Argument: ", argument)
 	match argument:
 		"eval_fuzzy_stage_1":
 			_eval_stage_1()
@@ -47,11 +47,11 @@ func _on_dialogic_signal(argument: String) -> void:
 		"eval_fuzzy_stage_3":
 			_eval_stage_3()
 		"start_boss_stage_1":
-			_emit_stage_modifiers(1)
+			Global.current_scene = "start_boss_stage_1"
 		"start_boss_stage_2":
-			_emit_stage_modifiers(2)
+			Global.current_scene = "start_boss_stage_2"
 		"start_boss_stage_3":
-			_emit_stage_modifiers(3)
+			Global.current_scene = "start_boss_stage_3"
 
 # Fungsi keanggotaan segitiga (0.0 .. 1.0)
 func _tri(x: float, a: float, b: float, c: float) -> float:
@@ -120,7 +120,7 @@ func _record_history(stage_id: int, mods: Dictionary) -> void:
 		"modifiers": mods.duplicate(true)
 	})
 
-func _emit_stage_modifiers(stage_id: int) -> void:
+func emit_stage_modifiers(stage_id: int) -> void:
 	var mods: Dictionary = _last_modifiers.get(stage_id, {})
 	if mods.is_empty():
 		match stage_id:

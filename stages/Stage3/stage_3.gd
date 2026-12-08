@@ -9,8 +9,8 @@ extends Node2D
 var finished := false
 
 func _ready() -> void:
-	#Global.running_scene = true
-	#Dialogic.start("Stage 3")
+	Global.running_scene = true
+	Dialogic.start("Stage 3")
 	Global.play_music(preload("res://assets/audios/stage3.mp3"))
 	lava_field.blocked = $GuaLava.obstacles
 	boss.transformed.connect(_on_boss_transformed)

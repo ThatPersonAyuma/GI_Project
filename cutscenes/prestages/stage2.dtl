@@ -29,5 +29,5 @@ audio music "res://assets/audios/prestage.mp3"
 [signal arg="eval_fuzzy_stage_2"]
 set {MitroNyawit.prestage2} = 1.0
 [background arg="res://assets/Scenery Timelines/preboss/stage_2/06_mitro_menjaga_emas.png" fade="0.0"]
-Narasi: {MitroNyawit.efek_boss}
 [signal arg="start_boss_stage_2"]
+Narasi: {MitroNyawit.efek_boss}

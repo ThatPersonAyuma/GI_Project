@@ -5,6 +5,8 @@ extends CanvasLayer
 @export var image_fade_duration := 1.5
 
 func _ready() -> void:
+	Global.stop_music()
+	Global.play_sfx(preload("res://assets/audios/YouDied.mp3"))
 	#black_bg.modulate.a = 0.0
 	game_over_image.modulate.a = 0.0
 

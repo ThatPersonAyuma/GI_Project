@@ -16,6 +16,7 @@ func _ready() -> void:
 
 func _on_start_pressed() -> void:
 	# Ganti dengan scene gameplay
+	Global.stop_music()
 	get_tree().change_scene_to_file("res://stages/MainMenu/game_start.tscn")
 	
 

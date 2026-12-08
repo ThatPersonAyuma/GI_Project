@@ -10,4 +10,7 @@ func enter() -> void:
 	boss.defeated.emit()
 	var tween := boss.create_tween()
 	tween.tween_property(boss.sprite, "modulate:a", 0.0, 1.2)
-	get_tree().change_scene_to_file("res://stages/transition/ending.tscn")
+	Global.stop_music()
+	Dialogic.start("good ending")
+	await Dialogic.timeline_ended
+	Global.go_to("res://stages/MainMenu/mainmenu.tscn")

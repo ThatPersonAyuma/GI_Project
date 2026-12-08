@@ -10,8 +10,9 @@ extends Node2D
 #@onready var result_label: Label = $StageHUD/Layout/Result
 
 func _ready() -> void:
-	#Global.running_scene = true
-	#Dialogic.start("Stage 2")
+	Global.running_scene = true
+	print("Setup running")
+	Dialogic.start("Stage 2")
 	Global.play_music(preload("res://assets/audios/stage2.mp3"))
 	#player_energy_bar.max_value = mc.MAX_ENERGY
 	#player_energy_bar.value = mc.energy

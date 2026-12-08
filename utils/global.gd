@@ -217,23 +217,30 @@ func play_cutscene(cutscene_id: String) -> void:
 	var timeline_path := "res://dialogic/timelines/%s.dtl" % cutscene_id
 	Dialogic.start(timeline_path)
 
-
+static var current_scene = ""
 func _on_timeline_ended() -> void:
 	running_scene = false
-	if active_cutscene.is_empty():
-		return
-
-	var next_scene: String = cutscene_routes.get(active_cutscene, "")
-
-	print("Cutscene selesai: ", active_cutscene)
-	if (next_scene==""):
-		return
-	active_cutscene = ""
-
-	if next_scene.is_empty():
-		return
-
-	get_tree().change_scene_to_file.call_deferred(next_scene)
+	print("Current scene: ", current_scene)
+	match current_scene:
+		"start_boss_stage_1":
+			PrestageEvaluator.emit_stage_modifiers(1)
+		"start_boss_stage_2":
+			PrestageEvaluator.emit_stage_modifiers(2)
+		"start_boss_stage_3":
+			PrestageEvaluator.emit_stage_modifiers(3)
+	current_scene = ""
+	return
+	#var next_scene: String = cutscene_routes.get(active_cutscene, "")
+#
+	#print("Cutscene selesai: ", active_cutscene)
+	#if (next_scene==""):
+		#return
+	#active_cutscene = ""
+#
+	#if next_scene.is_empty():
+		#return
+#
+	#get_tree().change_scene_to_file.call_deferred(next_scene)
 
 func go_to(path: String):
 	get_tree().change_scene_to_file(path)
