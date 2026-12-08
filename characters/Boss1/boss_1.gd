@@ -11,6 +11,7 @@ var boss_phase = 1
 var chase_trans_id = -1
 var chase_trans_name = ""
 var chasing = false
+var first_strike_pending := false
 
 func get_hp_percentage():
 	return health/MAX_HEALTH
@@ -80,6 +81,7 @@ const WALK_SPEED = 100.0
 @export var chase_can_transition: bool = true
 
 func _ready() -> void:
+	first_strike_pending = Global.stage_modifiers.get("mitro_first_strike", false) == true
 	ready_times.resize(STATE_AMOUNT)
 	ready_times.fill(0.0)
 	health = MAX_HEALTH

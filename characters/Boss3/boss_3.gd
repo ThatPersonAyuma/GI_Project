@@ -57,6 +57,7 @@ var _wander_timer := 0.0
 var _strafe_sign := 1.0
 var _contact_timer := 0.0
 var _player_in_contact := false
+var first_strike_pending := false
 
 @onready var fsm: FiniteStateMachine = $FiniteStateMachine
 @onready var sprite: Sprite2D = $Sprite
@@ -64,6 +65,7 @@ var _player_in_contact := false
 
 func _ready() -> void:
 	health = MAX_HEALTH
+	first_strike_pending = Global.stage_modifiers.get("mitro_first_strike", false) == true
 	sprite_base_scale = sprite.scale
 	if texture_phase_1:
 		sprite.texture = texture_phase_1

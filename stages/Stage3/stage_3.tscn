@@ -16,9 +16,8 @@ script = ExtResource("1")
 [node name="LavaField" type="Node2D" parent="." unique_id=1644703276]
 script = ExtResource("3")
 
-[node name="MC" parent="." unique_id=1129420995 node_paths=PackedStringArray("camera") instance=ExtResource("5")]
+[node name="MC" parent="." unique_id=1129420995 instance=ExtResource("5")]
 position = Vector2(465, 475)
-camera = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="MC" unique_id=1205641009]
 

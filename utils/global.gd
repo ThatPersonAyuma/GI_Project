@@ -74,7 +74,7 @@ static func aim_smart(boss, prediction_weight: float = 1.0):
 	var player_vel: Vector2 = Global.Player.velocity
 	var distance: float = boss.global_position.distance_to(player_pos)
 	
-	# Semakin jauh jaraknya, semakin besar waktu antisipasinya (maksimal 0.5 detik)
+	# Saakin jauh jaraknya, semakin besar waktu antisipasinya (maksimal 0.5 detik)
 	var lead_time: float = clamp(distance / 800.0, 0.1, 0.5)
 	
 	# Hitung offset prediksi dan batasi maksimal sejauh 120 pixel agar tidak terlalu ekstrem
@@ -90,19 +90,28 @@ signal mc_loaded
 
 signal boss_stage_configured(stage_id, mods)
 
-func configure_stage(stage_id,mods):
-	print("Goooo")
-	if (stage_id>=1 and stage_id<=3):
-		var filename = ""
-		match  stage_id:
-			1:
-				filename = "res://stages/Stage1/stage_1.tscn"
-			2:
-				filename = "res://stages/Stage2/stage_2.tscn"
-			3:
-				filename = "res://stages/Stage3/stage_3.tscn"
-		get_tree().change_scene_to_file(filename)
-	
+var stage_modifiers: Dictionary = {}
+
+func configure_stage(stage_id: int, mods: Dictionary) -> void:
+	var filename: String
+	match stage_id:
+		1:
+			filename = "res://stages/Stage1/stage_1.tscn"
+		2:
+			filename = "res://stages/Stage2/stage_2.tscn"
+		3:
+			filename = "res://stages/Stage3/stage_3.tscn"
+		_:
+			return
+
+	var previous_modifiers := stage_modifiers
+	stage_modifiers = mods.duplicate(true)
+
+	var error := get_tree().change_scene_to_file(filename)
+	if error != OK:
+		stage_modifiers = previous_modifiers
+		push_error("Gagal membuka stage %d (%d)" % [stage_id, error])
+		return
 
 # Audio Players
 var music_player: AudioStreamPlayer

@@ -1,5 +1,5 @@
 @tool
-@icon("res://addons/dialogic/Editor/Images/Resources/character.svg")
+@icon("uid://bbea0efx0ybu7")
 extends "res://addons/dialogic/Resources/dialogic_identifiable_resource.gd"
 class_name DialogicCharacter
 
