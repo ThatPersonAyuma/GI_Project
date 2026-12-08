@@ -19,7 +19,7 @@ const MOB_GROUP := &"mobs"
 @onready var hitbox: Area2D = $HitBox
 @onready var hurtbox: CollisionShape2D = $CollisionShape2D
 @onready var progress_bar: ProgressBar = $ProgressBar
-
+static var audio = preload("res://assets/audios/explosion.mp3")
 class ANIMATION_NAME:
 	static var DEFAULT = "default"
 	static var EXPLOSION = "explosion"
@@ -160,7 +160,7 @@ func explode() -> void:
 	hurtbox.set_deferred("disabled", true)
 	hitbox.set_deferred("monitoring", true)
 	progress_bar.visible = false
-
+	Global.play_sfx(audio)
 	animate_sprite.play(ANIMATION_NAME.EXPLOSION)
 	explosion_timer.start(EXPLOSION_DURATION)
 

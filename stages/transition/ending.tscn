@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ctrsxiiog4o4k"]
+
+[ext_resource type="Script" uid="uid://dyh3ns4bxdfx6" path="res://stages/transition/ending.gd" id="1_31xnk"]
+
+[node name="Ending" type="Node2D" unique_id=738965648]
+script = ExtResource("1_31xnk")

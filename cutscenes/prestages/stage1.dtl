@@ -1,4 +1,5 @@
 label stage_1_preboss
+audio music "res://assets/audios/prestage.mp3"
 [background arg="res://assets/Scenery Timelines/preboss/stage_1/01_pembuka.png" fade="0.0"]
 "MC Mr G": Hutan ini sudah penuh minyak sawit, dan habitat Badag terancam gara-gara ulahmu!
 "Mitro boss": Alam hanya mengambil kembali apa yang dirampas! Rasakan amukanku!
@@ -30,5 +31,7 @@ label stage_1_preboss
 
 [signal arg="eval_fuzzy_stage_1"]
 set {MitroNyawit.prestage1} = 1.0
-Narasi: {MitroNyawit.efek_boss}
 [signal arg="start_boss_stage_1"]
+Narasi: {MitroNyawit.efek_boss}
+audio music -
+[background fade="0.0"]

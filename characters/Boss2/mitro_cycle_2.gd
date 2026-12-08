@@ -41,7 +41,8 @@ const LINE_SPACING := 72.0
 const LINE_INTERVAL := 0.18
 const CROSS_DISTANCE := 86.0
 const CROSS_IMPACT_TIME := 0.65
-
+# Change this MAX HEALTH to Change The actual health
+const MAX_HEALTH := 180
 @export var target: CharacterBody2D
 @export var log_q_learning := false
 @onready var fsm: FiniteStateMachine = $FiniteStateMachine
@@ -74,6 +75,7 @@ var time_at_range := 0.0
 
 func _ready() -> void:
 	fsm.disabled = target == null
+	var boss_hp := MAX_HEALTH
 
 func player_hp() -> int:
 	return maxi(0, int(target.health))
@@ -104,7 +106,8 @@ func take_damage(amount: int) -> void:
 	boss_hp = maxi(0, boss_hp - amount)
 	if boss_hp == 0:
 		fsm.transition("Evaluate")
-
+	Global.boss_health_change.emit(boss_hp)
+	
 func advance_attack(delta: float) -> bool:
 	observe_player(delta)
 	var previous := elapsed
