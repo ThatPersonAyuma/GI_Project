@@ -82,6 +82,8 @@ const WALK_SPEED = 100.0
 
 func _ready() -> void:
 	first_strike_pending = Global.stage_modifiers.get("mitro_first_strike", false) == true
+	if (first_strike_pending):
+		PrestageEvaluator.boss_debuf = true
 	ready_times.resize(STATE_AMOUNT)
 	ready_times.fill(0.0)
 	health = MAX_HEALTH

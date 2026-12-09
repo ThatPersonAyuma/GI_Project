@@ -12,6 +12,9 @@ var state: Dictionary = {
 	"history": []
 }
 
+var boss_debuf = false
+var mc_speed_buff = false
+
 var _last_modifiers: Dictionary = {}
 
 func _ready() -> void:
@@ -31,6 +34,9 @@ func reset_state() -> void:
 		"tekanan_mitra": 0.5,
 		"history": []
 	}
+	
+	boss_debuf = false
+	mc_speed_buff = false
 	_last_modifiers.clear()
 	_sync_to_dialogic()
 
@@ -52,6 +58,8 @@ func _on_dialogic_signal(argument: String) -> void:
 			Global.current_scene = "start_boss_stage_2"
 		"start_boss_stage_3":
 			Global.current_scene = "start_boss_stage_3"
+		"start_bonus_stage_3":
+			Global.current_scene = "start_bonus_stage_3"
 
 # Fungsi keanggotaan segitiga (0.0 .. 1.0)
 func _tri(x: float, a: float, b: float, c: float) -> float:

@@ -14,7 +14,6 @@ config/name="GI_Project"
 run/main_scene="uid://bcc3vnv8fdpcl"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
-<<<<<<<HEADrun/main_scene="uid://cgc4hmmlibmej"
 
 [autoload]
 
@@ -39,6 +38,7 @@ directories/dtl_directory={
 "Stage 2": "res://cutscenes/Stage 2.dtl",
 "Stage 3": "res://cutscenes/Stage 3.dtl",
 "good ending": "res://cutscenes/good ending.dtl",
+"minigame_catch": "res://stages/Stage3/minigame_catch.dtl",
 "poststage1": "res://assets/Scenery Timelines/poststage/poststage1.dtl",
 "prolog": "res://cutscenes/prolog.dtl",
 "stage1": "res://cutscenes/prestages/stage1.dtl",
@@ -65,6 +65,7 @@ variables={
 "prestage3": 0,
 "tekanan_mitra": 0.5
 },
+"WinRunGame": false,
 "prestage1": 0,
 "prestage2": 0,
 "prestage3": 0
@@ -76,7 +77,6 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/scale=2.0
-window/stretch/scale_mode="integer"
 
 [dotnet]
 

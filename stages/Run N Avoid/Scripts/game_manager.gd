@@ -99,6 +99,10 @@ func _finish_game(result: GameState) -> void:
 	if result == GameState.WIN:
 		warning_label.text = "SAFE - YOU SURVIVED!"
 		timer_label.text = "MINIGAME COMPLETE"
+		Dialogic.VAR.set_variable("WinRunGame", true)
+		PrestageEvaluator.state["kesiapan_mc"]+=2
 	else:
 		warning_label.text = "CAUGHT!"
 		timer_label.text = "TRY AGAIN"
+		Dialogic.VAR.set_variable("WinRunGame", false)
+	Dialogic.start("minigame_catch")

@@ -1,0 +1,7 @@
+[signal arg="start_boss_stage_3"]
+if {WinRunGame} == true:
+	Anda Berhasil
+	Anda Mendapatkan Buff. Lanjutkan Permainan
+else:
+	Anda Gagal
+	Lanjutkan Permainan
