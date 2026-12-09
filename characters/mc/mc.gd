@@ -73,6 +73,10 @@ static var KEY_ACTIONS: Array[KeyAction] = [
 ]
 
 func _ready():
+	if float(Global.stage_modifiers.get("mc_speed_mult", 1.0))>1:
+		PrestageEvaluator.mc_speed_buff = true
+	else:
+		PrestageEvaluator.mc_speed_buff = false
 	stage_speed_mult = clampf(float(Global.stage_modifiers.get("mc_speed_mult", 1.0)), 0.5, 1.5)
 	Global.Player = self
 	anim_sprite.frame_changed.connect(_on_sprite_frame_changed)

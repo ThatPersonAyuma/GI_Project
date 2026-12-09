@@ -66,6 +66,8 @@ var first_strike_pending := false
 func _ready() -> void:
 	health = MAX_HEALTH
 	first_strike_pending = Global.stage_modifiers.get("mitro_first_strike", false) == true
+	if (first_strike_pending):
+		PrestageEvaluator.boss_debuf = true
 	sprite_base_scale = sprite.scale
 	if texture_phase_1:
 		sprite.texture = texture_phase_1
@@ -178,6 +180,8 @@ func become_krakatau() -> void:
 func apply_stage_modifiers(mods: Dictionary) -> void:
 	var tekanan: float = mods.get("tekanan_mitra", 0.5)
 	var safety: float = mods.get("badag_safety_mult", 1.0)
+	if (tekanan > 0.5 and safety > 2):
+		PrestageEvaluator.boss_debuf = true
 	minion_mult = lerpf(0.75, 1.5, tekanan)
 	meteor_damage_mult = clampf(2.0 - safety, 0.7, 1.35)
 

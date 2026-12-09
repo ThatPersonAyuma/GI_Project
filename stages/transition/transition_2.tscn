@@ -2,9 +2,5 @@
 
 [ext_resource type="Script" uid="uid://drbcsuum5pbmk" path="res://stages/transition/transition_2.gd" id="1_ldog5"]
 
-[ext_resource type="PackedScene" path="res://stages/transition/suit_minigame.tscn" id="2_suit"]
-
 [node name="Transition2" type="Node2D" unique_id=2064038005]
 script = ExtResource("1_ldog5")
-
-[node name="SuitMinigame" parent="." instance=ExtResource("2_suit")]

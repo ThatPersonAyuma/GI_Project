@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://lhwivuosk3lo"]
 
-[ext_resource type="Texture2D" uid="uid://babf211b3ay7c" path="res://assets/stages/stage_2/tileset/tepi_kolam_lava.png" id="1_p1ba7"]
-[ext_resource type="Texture2D" uid="uid://61orwb1bsqvg" path="res://assets/stages/stage_2/tileset/beyonderboy_lava.png" id="2_gn5oy"]
+[ext_resource type="Texture2D" uid="uid://dm4ognyh6vnts" path="res://assets/stages/stage_2/tileset/tepi_kolam_lava.png" id="1_p1ba7"]
+[ext_resource type="Texture2D" uid="uid://bcpf6p38b6t8c" path="res://assets/stages/stage_2/tileset/beyonderboy_lava.png" id="2_gn5oy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pmmec"]
 texture = ExtResource("1_p1ba7")

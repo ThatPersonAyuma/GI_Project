@@ -3,7 +3,10 @@ extends CanvasLayer
 @onready var health_bar = $"Control/MarginContainer/HBoxContainer/VBoxContainer/Health HP"
 @onready var energy_bar = $"Control/MarginContainer/HBoxContainer/VBoxContainer/Energy bar"
 @onready var healt_boss = $"Health Boss"
-
+@onready var boss_buff = $Buffs/BossBuff
+@onready var mc_buff = $Buffs/Speed
+@onready var slow_icon = $Buffs/Slow
+@onready var burn_icon = $Buffs/Burn
 @export var mc: CharacterBody2D
 @export var boss: CharacterBody2D
 
@@ -25,6 +28,10 @@ func _ready() -> void:
 
 	healt_boss.max_value = boss.MAX_HEALTH
 	healt_boss.value = boss.MAX_HEALTH
+	if (PrestageEvaluator.boss_debuf):
+		boss_buff.visible = true
+	if (PrestageEvaluator.mc_speed_buff):
+		mc_buff.visible = true
 
 
 func on_health_change(current_amount):
@@ -41,6 +48,9 @@ func on_energy_change(current_amount):
 func on_boss_health_change(current_amount):
 	healt_boss.value = current_amount
 
+func _update():
+	slow_icon.visible = Global.Player.slowed_val>0
+	#burn_icon.visible = 
 
 func show_death_screen() -> void:
 	if is_dead:

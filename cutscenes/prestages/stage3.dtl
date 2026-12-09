@@ -38,5 +38,8 @@ audio music "res://assets/audios/prestage.mp3"
 [signal arg="eval_fuzzy_stage_3"]
 set {MitroNyawit.prestage3} = 1.0
 [background arg="res://assets/Scenery Timelines/preboss/stage_3/06_mitro_dan_mitra.png" fade="0.0"]
-[signal arg="start_boss_stage_3"]
+[signal arg="start_bonus_stage_3"]
 Narasi: {MitroNyawit.efek_boss}
+[background arg="#000000ff" fade="0.5"]
+Bonus Minigame
+[background arg="#000000ff" fade="0.5"]
