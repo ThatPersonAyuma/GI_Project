@@ -7,6 +7,8 @@ signal mc_energy_change(current_amount: float)
 signal mc_loaded
 signal boss_stage_configured(stage_id, mods)
 
+const MUSIC_ENABLED := false
+
 class TransitionOption:
 	var state_name: String
 	var idx: int
@@ -128,15 +130,15 @@ func configure_stage(stage_id: int, mods: Dictionary) -> void:
 	var previous_modifiers := stage_modifiers
 	stage_modifiers = mods.duplicate(true)
 
+	_kill_music_tween()
+
 	var error := _safe_change_scene(filename)
 	if error != OK:
 		stage_modifiers = previous_modifiers
-		push_error("Gagal membuka stage %d (%d)" % [stage_id, error])
 
 
 func play_cutscene(cutscene_id: String) -> void:
 	if not cutscene_routes.has(cutscene_id):
-		push_warning("Cutscene tidak ditemukan: " + cutscene_id)
 		return
 
 	active_cutscene = cutscene_id
@@ -147,7 +149,6 @@ func play_cutscene(cutscene_id: String) -> void:
 
 func _on_timeline_ended() -> void:
 	running_scene = false
-	print("Current scene: ", current_scene)
 	PrestageEvaluator.boss_debuf = false
 	match current_scene:
 		"start_boss_stage_1":
@@ -166,50 +167,11 @@ func go_to(path: String) -> void:
 
 
 func _safe_change_scene(path: String) -> Error:
-	if not is_inside_tree():
+	if path.is_empty() or not is_inside_tree():
 		return ERR_UNCONFIGURED
 	if not ResourceLoader.exists(path):
-		push_error("Scene tidak ditemukan: " + path)
 		return ERR_FILE_NOT_FOUND
 	return get_tree().change_scene_to_file(path)
-
-
-func _on_scene_changed() -> void:
-	_load_bus_layout_if_exists()
-	_refresh_audio_buses()
-	_sanitize_tree_audio_buses()
-
-
-func _sanitize_tree_audio_buses() -> void:
-	if not is_inside_tree() or AudioServer.bus_count <= 0:
-		return
-
-	var fallback_bus := _get_fallback_bus_name()
-	if fallback_bus.is_empty():
-		return
-
-	var root := get_tree().root
-	if not is_instance_valid(root):
-		return
-
-	_sanitize_node_recursive(root, fallback_bus)
-
-
-func _sanitize_node_recursive(node: Node, fallback_bus: String) -> void:
-	if not is_instance_valid(node):
-		return
-
-	if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
-		var current_bus: String = node.bus
-		if OS.has_feature("web"):
-			if current_bus != fallback_bus:
-				node.bus = fallback_bus
-		else:
-			if AudioServer.get_bus_index(current_bus) == -1:
-				node.bus = fallback_bus
-
-	for child in node.get_children():
-		_sanitize_node_recursive(child, fallback_bus)
 
 
 func pause() -> void:
@@ -223,7 +185,7 @@ func unpause() -> void:
 
 
 # =========================
-# AUDIO (WEB-SAFE)
+# AUDIO (WEB-SAFE / MUSIC DISABLED)
 # =========================
 
 var music_player: AudioStreamPlayer
@@ -232,39 +194,124 @@ var sfx_player: AudioStreamPlayer
 var music_volume := 0.8
 var sfx_volume := 1.0
 var _audio_unlocked := false
+var _music_tween: Tween = null
+var _pending_music_stream: AudioStream = null
+var _pending_music_fade := 0.5
 
 
 func _ready() -> void:
-	boss_stage_configured.connect(configure_stage)
+	if not boss_stage_configured.is_connected(configure_stage):
+		boss_stage_configured.connect(configure_stage)
 
-	if get_tree() and not get_tree().scene_changed.is_connected(_on_scene_changed):
-		get_tree().scene_changed.connect(_on_scene_changed)
+	if get_tree():
+		if not get_tree().scene_changed.is_connected(_on_scene_changed):
+			get_tree().scene_changed.connect(_on_scene_changed)
+		if not get_tree().node_added.is_connected(_on_tree_node_added):
+			get_tree().node_added.connect(_on_tree_node_added)
 
-	pause_menu = PAUSE_MENU.instantiate()
-	get_tree().root.add_child.call_deferred(pause_menu)
-	pause_menu.hide()
+	if PAUSE_MENU and get_tree() and is_instance_valid(get_tree().root):
+		pause_menu = PAUSE_MENU.instantiate()
+		if is_instance_valid(pause_menu):
+			get_tree().root.add_child.call_deferred(pause_menu)
+			if pause_menu.has_method("hide"):
+				pause_menu.call_deferred("hide")
 
-	_load_bus_layout_if_exists()
+	_load_bus_layout_silent()
 
-	music_player = AudioStreamPlayer.new()
+	if MUSIC_ENABLED:
+		music_player = AudioStreamPlayer.new()
+		add_child(music_player)
+
 	sfx_player = AudioStreamPlayer.new()
-	add_child(music_player)
 	add_child(sfx_player)
 
-	_refresh_audio_buses()
-	_sanitize_tree_audio_buses()
+	_sanitize_audio_system_silent()
 
 	if Dialogic and not Dialogic.timeline_ended.is_connected(_on_timeline_ended):
 		Dialogic.timeline_ended.connect(_on_timeline_ended)
 
 
-func _load_bus_layout_if_exists() -> void:
-	if not ResourceLoader.exists(BUS_LAYOUT_PATH):
+func _load_bus_layout_silent() -> void:
+	if OS.has_feature("web"):
+		return
+	if BUS_LAYOUT_PATH.is_empty() or not ResourceLoader.exists(BUS_LAYOUT_PATH):
 		return
 
 	var layout := ResourceLoader.load(BUS_LAYOUT_PATH)
-	if layout is AudioBusLayout:
+	if layout is AudioBusLayout and AudioServer.bus_count > 0:
 		AudioServer.set_bus_layout(layout)
+
+
+func _on_scene_changed() -> void:
+	_sanitize_audio_system_silent()
+	call_deferred("_sanitize_audio_system_silent")
+
+
+func _on_tree_node_added(node: Node) -> void:
+	if not is_instance_valid(node):
+		return
+	if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+		_sanitize_single_audio_node(node)
+
+
+func sanitize_audio_now() -> void:
+	_sanitize_audio_system_silent()
+
+
+func _is_bus_valid(bus_name: String) -> bool:
+	if bus_name.is_empty() or AudioServer.bus_count <= 0:
+		return false
+	return AudioServer.get_bus_index(bus_name) >= 0
+
+
+func _get_safe_bus_name(preferred: String = "") -> String:
+	if AudioServer.bus_count <= 0:
+		return ""
+	if not OS.has_feature("web") and not preferred.is_empty() and AudioServer.get_bus_index(preferred) >= 0:
+		return preferred
+	if AudioServer.get_bus_index("Master") >= 0:
+		return "Master"
+	return AudioServer.get_bus_name(0)
+
+
+func _sanitize_single_audio_node(node: Node) -> void:
+	if not is_instance_valid(node):
+		return
+	var safe_bus := _get_safe_bus_name(String(node.bus))
+	if safe_bus.is_empty() or not _is_bus_valid(safe_bus):
+		if node.playing:
+			node.stop()
+		return
+	if String(node.bus) != safe_bus:
+		node.bus = safe_bus
+
+
+func _sanitize_audio_system_silent() -> void:
+	if not is_inside_tree() or AudioServer.bus_count <= 0:
+		return
+
+	var fallback_bus := _get_safe_bus_name()
+	if fallback_bus.is_empty() or not _is_bus_valid(fallback_bus):
+		return
+
+	_refresh_audio_buses_silent()
+
+	var root := get_tree().root
+	if not is_instance_valid(root):
+		return
+
+	_sanitize_node_recursive(root)
+
+
+func _sanitize_node_recursive(node: Node) -> void:
+	if not is_instance_valid(node):
+		return
+
+	if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+		_sanitize_single_audio_node(node)
+
+	for child in node.get_children():
+		_sanitize_node_recursive(child)
 
 
 func _input(event: InputEvent) -> void:
@@ -278,117 +325,84 @@ func _input(event: InputEvent) -> void:
 	)
 	if is_gesture:
 		_audio_unlocked = true
-		_refresh_audio_buses()
-		_sanitize_tree_audio_buses()
+		_sanitize_audio_system_silent()
 
 
-func _get_fallback_bus_name() -> String:
-	if AudioServer.bus_count <= 0:
-		return ""
-	if AudioServer.get_bus_index("Master") != -1:
-		return "Master"
-	return AudioServer.get_bus_name(0)
-
-
-func _refresh_audio_buses() -> void:
+func _refresh_audio_buses_silent() -> void:
 	if OS.has_feature("web"):
-		_apply_master_bus(music_player)
-		_apply_master_bus(sfx_player)
+		if MUSIC_ENABLED:
+			_apply_safe_bus_silent(music_player, "Master")
+		_apply_safe_bus_silent(sfx_player, "Master")
 		return
 
-	_apply_bus_safely(music_player, "Music")
-	_apply_bus_safely(sfx_player, "SFX")
+	if MUSIC_ENABLED:
+		_apply_safe_bus_silent(music_player, "Music")
+	_apply_safe_bus_silent(sfx_player, "SFX")
 
 
-func _apply_master_bus(player: AudioStreamPlayer) -> void:
-	var fallback := _get_fallback_bus_name()
-	if not is_instance_valid(player) or fallback.is_empty():
+func _apply_safe_bus_silent(player: AudioStreamPlayer, preferred_bus: String) -> void:
+	if not is_instance_valid(player):
 		return
-	player.bus = fallback
-
-
-func _apply_bus_safely(player: AudioStreamPlayer, bus_name: String) -> void:
-	var fallback := _get_fallback_bus_name()
-	if not is_instance_valid(player) or fallback.is_empty():
+	var safe_bus := _get_safe_bus_name(preferred_bus)
+	if safe_bus.is_empty() or not _is_bus_valid(safe_bus):
+		if player.playing:
+			player.stop()
 		return
-
-	if AudioServer.get_bus_index(bus_name) != -1:
-		player.bus = bus_name
-	else:
-		player.bus = fallback
-		push_warning("Audio bus '%s' tidak ditemukan, menggunakan '%s'." % [bus_name, fallback])
+	if String(player.bus) != safe_bus:
+		player.bus = safe_bus
 
 
-func _can_play_audio(player: AudioStreamPlayer) -> bool:
+func _ensure_web_safe_player(player: AudioStreamPlayer) -> bool:
 	if not is_inside_tree() or not is_instance_valid(player) or AudioServer.bus_count <= 0:
-		return false
-	if AudioServer.get_bus_index(player.bus) == -1:
-		if OS.has_feature("web"):
-			_apply_master_bus(player)
-		else:
-			_apply_bus_safely(player, player.bus)
-	if AudioServer.get_bus_index(player.bus) == -1:
 		return false
 	if OS.has_feature("web") and not _audio_unlocked:
 		return false
-	return true
+
+	var preferred := "Master" if OS.has_feature("web") else String(player.bus)
+	var safe_bus := _get_safe_bus_name(preferred)
+	if safe_bus.is_empty() or not _is_bus_valid(safe_bus):
+		return false
+
+	if String(player.bus) != safe_bus:
+		player.bus = safe_bus
+
+	return _is_bus_valid(String(player.bus))
 
 
 func _linear_to_safe_db(linear_value: float) -> float:
-	var clamped := clampf(linear_value, 0.0001, 1.0)
-	return linear_to_db(clamped) if linear_value > 0.0001 else -80.0
+	if not is_finite(linear_value) or linear_value <= 0.0001:
+		return -80.0
+	return linear_to_db(clampf(linear_value, 0.0001, 1.0))
+
+
+func _kill_music_tween() -> void:
+	if _music_tween != null and _music_tween.is_valid():
+		_music_tween.kill()
+	_music_tween = null
 
 
 # =========================
-# MUSIC
+# MUSIC (DISABLED)
 # =========================
 
-func play_music(stream: AudioStream, fade_duration := 0.5) -> void:
-	if stream == null or not is_inside_tree() or not is_instance_valid(music_player):
-		return
-	if music_player.stream == stream and music_player.playing:
-		return
-	if not _can_play_audio(music_player):
-		return
-
-	if music_player.playing and fade_duration > 0.0:
-		var fade_out := create_tween()
-		fade_out.tween_property(music_player, "volume_db", -40.0, fade_duration)
-		await fade_out.finished
-		if not is_inside_tree() or not is_instance_valid(music_player):
-			return
-
-	music_player.stream = stream
-	var target_db := _linear_to_safe_db(music_volume)
-
-	if fade_duration > 0.0:
-		music_player.volume_db = -40.0
-		music_player.play()
-		var fade_in := create_tween()
-		fade_in.tween_property(music_player, "volume_db", target_db, fade_duration)
-	else:
-		music_player.volume_db = target_db
-		music_player.play()
+func play_music(_stream: AudioStream, _fade_duration := 0.5) -> void:
+	_pending_music_stream = null
+	_kill_music_tween()
+	if is_instance_valid(music_player) and music_player.playing:
+		music_player.stop()
 
 
-func stop_music(fade_duration := 0.5) -> void:
-	if not is_inside_tree() or not is_instance_valid(music_player) or not music_player.playing:
-		return
-
-	if fade_duration > 0.0:
-		var tween := create_tween()
-		tween.tween_property(music_player, "volume_db", -40.0, fade_duration)
-		await tween.finished
-		if not is_inside_tree() or not is_instance_valid(music_player):
-			return
-
-	music_player.stop()
+func stop_music(_fade_duration := 0.5) -> void:
+	_pending_music_stream = null
+	_kill_music_tween()
+	if is_instance_valid(music_player) and music_player.playing:
+		music_player.stop()
 
 
 func set_music_volume(value: float) -> void:
+	if not is_finite(value):
+		return
 	music_volume = clampf(value, 0.0, 1.0)
-	if is_inside_tree() and is_instance_valid(music_player):
-		music_player.volume_db = _linear_to_safe_db(music_volume)
 
 
 # =========================
@@ -396,14 +410,17 @@ func set_music_volume(value: float) -> void:
 # =========================
 
 func play_sfx(stream: AudioStream, volume := 1.0) -> void:
-	if stream == null or not _can_play_audio(sfx_player):
+	if stream == null or not _ensure_web_safe_player(sfx_player):
 		return
 
-	var combined_vol := clampf(sfx_volume * clampf(volume, 0.0, 1.0), 0.0, 1.0)
+	var safe_vol := clampf(volume, 0.0, 1.0) if is_finite(volume) else 0.0
+	var combined_vol := clampf(sfx_volume * safe_vol, 0.0, 1.0)
 	sfx_player.stream = stream
 	sfx_player.volume_db = _linear_to_safe_db(combined_vol)
 	sfx_player.play()
 
 
 func set_sfx_volume(value: float) -> void:
+	if not is_finite(value):
+		return
 	sfx_volume = clampf(value, 0.0, 1.0)

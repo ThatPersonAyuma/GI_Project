@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bhshnope2utwj" path="res://stages/Stage3/lava_field.gd" id="3"]
 [ext_resource type="PackedScene" uid="uid://ce1oy2xd8n72g" path="res://stages/HUD/HUD.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://c6remsrq5i0cu" path="res://characters/mc/mc.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://characters/Boss3/boss_3.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://c7vaqvt4ij6x5" path="res://characters/Boss3/boss_3.tscn" id="6"]
 
 [node name="Stage3" type="Node2D" unique_id=1663334461]
 texture_filter = 1

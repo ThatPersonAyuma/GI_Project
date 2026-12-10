@@ -224,6 +224,24 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_n6ldc"]
 resource_name = "melee"
+length = 0.75
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FiniteStateMachine/Melee")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"run_melee_sequence"
+}, {
+"args": [],
+"method": &"ensure_end"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_ftvk1"]
 resource_name = "range"
