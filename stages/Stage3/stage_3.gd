@@ -14,6 +14,8 @@ func _ready() -> void:
 	Global.play_music(preload("res://assets/audios/stage3.mp3"))
 	lava_field.blocked = $GuaLava.obstacles
 	boss.transformed.connect(_on_boss_transformed)
+	await Dialogic.timeline_ended
+	await Global.mc_loaded
 	#get_viewport().size_changed.connect(_fit_camera)
 	#_fit_camera()
 func _input(event: InputEvent) -> void:

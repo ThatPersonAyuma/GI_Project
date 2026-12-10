@@ -14,6 +14,8 @@ func _ready() -> void:
 	print("Setup running")
 	Dialogic.start("Stage 2")
 	Global.play_music(preload("res://assets/audios/stage2.mp3"))
+	await Dialogic.timeline_ended
+	await Global.mc_loaded
 	#player_energy_bar.max_value = mc.MAX_ENERGY
 	#player_energy_bar.value = mc.energy
 	#player_energy_bar.tooltip_text = "Energi MC"

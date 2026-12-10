@@ -4,7 +4,7 @@ extends State
 @onready var melee_area: Area2D = $"../../MeleeAttack"
 @onready var temp: Control = $"../../MeleeAttack/ColorRect"
 @onready var hand: Control = $"../../MeleeAttack/TextureRect"
-
+@onready var anim_player := $"../../AnimationPlayer"
 @export var IN_AREA_WEIGHT: int = 2
 @export var reveal_duration: float = 0.3
 @export var strike_duration: float = 0.2
@@ -43,8 +43,9 @@ func enter() -> void:
 	_has_dealt_damage = false
 	_is_attack_active = false
 	prepare()
-	await _run_melee_sequence()
-
+	anim_player.play("melee")
+	
+func ensure_end():
 	if get_parent().current_state != self:
 		return
 
@@ -56,7 +57,7 @@ func exit() -> void:
 	_kill_tween()
 	_reset_visuals()
 
-func _run_melee_sequence() -> void:
+func run_melee_sequence() -> void:
 	# 1. Reveal area merah (temp) selama 0.3 detik
 	if temp:
 		temp.visible = true
