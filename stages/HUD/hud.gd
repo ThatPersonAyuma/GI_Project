@@ -16,6 +16,7 @@ var is_dead := false
 
 
 func _ready() -> void:
+	await Global.mc_loaded
 	Global.mc_energy_change.connect(on_energy_change)
 	Global.mc_health_change.connect(on_health_change)
 	Global.boss_health_change.connect(on_boss_health_change)

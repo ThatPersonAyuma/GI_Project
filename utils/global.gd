@@ -386,6 +386,7 @@ func _kill_music_tween() -> void:
 # =========================
 
 func play_music(_stream: AudioStream, _fade_duration := 0.5) -> void:
+	return
 	_pending_music_stream = null
 	_kill_music_tween()
 	if is_instance_valid(music_player) and music_player.playing:
@@ -393,6 +394,7 @@ func play_music(_stream: AudioStream, _fade_duration := 0.5) -> void:
 
 
 func stop_music(_fade_duration := 0.5) -> void:
+	return
 	_pending_music_stream = null
 	_kill_music_tween()
 	if is_instance_valid(music_player) and music_player.playing:
